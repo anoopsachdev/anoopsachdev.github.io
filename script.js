@@ -322,26 +322,59 @@ if (now) {
 }
 
 // Xebia scenes: one element inside each picture can be tapped to play what I learnt that month.
+// A month told in beats steps through them, one narration line each; the others play once.
 // Tapping again, or anywhere on the picture while it plays, ends it early
+const stillMotion = matchMedia("(prefers-reduced-motion: reduce)");
+const monthsPlayed = () => { try { return JSON.parse(sessionStorage.getItem("monthsPlayed") || "[]"); } catch { return []; } };
 document.querySelectorAll(".scene").forEach((fig) => {
   const tap = fig.querySelector(".tap");
   if (!tap) return;
-  let timer;
+  const beats = (tap.dataset.beats || "").split(",").map(Number).filter(Boolean);
+  const lines = [...fig.querySelectorAll(".scene__say li")];
+  let timers = [];
   const playing = () => fig.hasAttribute("data-play");
-  const stop = () => { clearTimeout(timer); fig.removeAttribute("data-play"); };
+  const setBeat = (n) => {
+    if (n) fig.dataset.beat = String(n); else delete fig.dataset.beat;
+    lines.forEach((li, i) => li.classList.toggle("is-on", i + 1 === n));
+  };
+  const stop = () => {
+    timers.forEach(clearTimeout);
+    timers = [];
+    fig.removeAttribute("data-play");
+    fig.classList.remove("is-still");
+    setBeat(0);
+  };
   const play = () => {
     stop();
     void fig.getBoundingClientRect(); // so a replay starts from the beginning
     fig.setAttribute("data-play", "");
-    timer = setTimeout(stop, Number(tap.dataset.ms) || 6500);
+    fig.classList.add("is-played"); // the ripple cue has done its job
+    try {
+      const seen = monthsPlayed();
+      if (!seen.includes(fig.id)) sessionStorage.setItem("monthsPlayed", JSON.stringify([...seen, fig.id]));
+    } catch {}
+    if (!beats.length) { timers.push(setTimeout(stop, Number(tap.dataset.ms) || 6500)); return; }
+    // Reduced motion: the last beat, still, with every line of the story; the next tap clears it
+    if (stillMotion.matches) { fig.classList.add("is-still"); setBeat(beats.length); lines.forEach((li) => li.classList.add("is-on")); return; }
+    let at = 0;
+    beats.forEach((ms, i) => { timers.push(setTimeout(() => setBeat(i + 1), at)); at += ms; });
+    timers.push(setTimeout(stop, at));
   };
+  if (monthsPlayed().includes(fig.id)) fig.classList.add("is-played");
   tap.addEventListener("click", (e) => { e.stopPropagation(); playing() ? stop() : play(); });
   tap.addEventListener("keydown", (e) => {
     if (e.key === "Enter" || e.key === " ") { e.preventDefault(); playing() ? stop() : play(); }
   });
   fig.addEventListener("click", () => { if (playing()) stop(); });
-  new MutationObserver(() => { if (!fig.classList.contains("is-on")) stop(); })
-    .observe(fig, { attributes: true, attributeFilter: ["class"] });
+  // The first time a month opens, its tappable part does one move to say hello
+  new MutationObserver(() => {
+    if (!fig.classList.contains("is-on")) { if (playing()) stop(); return; }
+    if (fig.dataset.greeted === undefined && !stillMotion.matches) {
+      fig.dataset.greeted = "";
+      fig.classList.add("is-greet");
+      setTimeout(() => fig.classList.remove("is-greet"), 2000);
+    }
+  }).observe(fig, { attributes: true, attributeFilter: ["class"] });
 });
 
 // Xebia timeline: which months are done, which is now, and where today's dot sits all follow

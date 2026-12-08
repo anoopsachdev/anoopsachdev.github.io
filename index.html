@@ -105,8 +105,9 @@
         </li>
         <li class="now__stage" role="none">
         <div>
-          <figure class="scene" id="scene-oct">
-            <svg viewBox="0 0 600 140" role="img" aria-label="Code is packed into a Docker container, shipped to an auto-scaling cloud, and talks to the Gemini API with GET and POST requests. Tap the whale to see what I learnt in October, step by step">
+          <figure class="scene has-beats" id="scene-oct">
+            <div class="scene__pic">
+            <svg viewBox="0 0 600 140" role="img" aria-label="Code is packed into a Docker container, shipped to an auto-scaling cloud, and talks to the Gemini API with GET and POST requests. Tap the whale to watch it ship my October, step by step">
               <defs>
                 <linearGradient id="x-grad" x1="0" x2="1"><stop offset="0" stop-color="#ff6d73"/><stop offset=".55" stop-color="#e05bef"/><stop offset="1" stop-color="#6a00ff"/></linearGradient>
               </defs>
@@ -118,57 +119,69 @@
                 <rect class="s-ln" x="38" y="70" width="36" height="5" rx="2.5"/>
                 <rect class="s-ln" x="38" y="80" width="50" height="5" rx="2.5"/>
               </g>
-              <path class="s-flow" d="M108 68 H150"/>
-              <!-- the whale can be tapped: it spouts what I learnt in October -->
-              <g class="tap w-tap" data-ms="6000" tabindex="0" role="button" aria-label="Tap the whale: what I learnt in October">
+              <path class="s-flow w-f1" d="M108 68 H150"/>
+              <!-- the whale can be tapped: it ships my October along this route -->
+              <g class="tap w-tap" data-beats="2400,2200,2200,2000,3200" tabindex="0" role="button" aria-label="Tap the whale: watch it ship what I learnt in October">
+              <g class="w-swim">
               <g class="o-whale">
                 <g class="o-boxes">
                   <rect x="176" y="60" width="11" height="11" rx="1.5"/><rect x="189" y="60" width="11" height="11" rx="1.5"/><rect x="202" y="60" width="11" height="11" rx="1.5"/><rect x="215" y="60" width="11" height="11" rx="1.5"/>
                   <rect x="189" y="47" width="11" height="11" rx="1.5"/><rect x="202" y="47" width="11" height="11" rx="1.5"/>
                   <rect x="202" y="34" width="11" height="11" rx="1.5"/>
+                  <rect class="w-crate" x="215" y="47" width="11" height="11" rx="1.5"/>
                 </g>
                 <path class="s-whale" d="M164 73 H250 C256 73 260 68 261 61 C265 65 270 65 275 61 C273 68 268 72 262 74 C260 92 240 104 206 104 C180 104 164 92 164 73 Z"/>
                 <circle class="s-eye" cx="180" cy="84" r="2.5"/>
                 <path class="w-wink" d="M176.5 85 q3.5 -3.6 7 0"/>
                 <ellipse class="w-blush" cx="191" cy="91" rx="4" ry="2.2"/>
               </g>
-              <circle class="w-puff" cx="170" cy="66" r="2.2"/>
+              </g>
               </g>
               <path class="s-wave" d="M146 114 q10 -6 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0"/>
-              <path class="s-flow" d="M282 68 H322"/>
+              <path class="s-flow w-f2" d="M282 68 H322"/>
               <g class="o-cloud">
                 <path class="s-box" d="M338 98 a18 18 0 0 1 2 -36 a26 26 0 0 1 48 -10 a20 20 0 0 1 22 32 a14 14 0 0 1 -6 14 z"/>
                 <rect class="s-vm" x="350" y="70" width="14" height="20" rx="2"/>
                 <rect class="s-vm s-vm2" x="368" y="70" width="14" height="20" rx="2"/>
                 <rect class="s-vm s-vm3" x="386" y="70" width="14" height="20" rx="2"/>
               </g>
-              <path class="s-lane" d="M424 58 H512"/>
-              <path class="s-lane" d="M424 80 H512"/>
-              <g class="s-pkt o-get"><rect x="424" y="51" width="32" height="14" rx="7"/><text x="440" y="61.5">GET</text></g>
-              <g class="s-pkt o-post"><rect x="424" y="51" width="36" height="14" rx="7"/><text x="442" y="61.5">POST</text></g>
-              <g class="s-pkt s-pkt--back o-json"><rect x="480" y="73" width="32" height="14" rx="7"/><text x="496" y="83.5">{ }</text></g>
+              <path class="s-lane w-api" d="M424 58 H512"/>
+              <path class="s-lane w-api" d="M424 80 H512"/>
+              <g class="s-pkt o-get w-api"><rect x="424" y="51" width="32" height="14" rx="7"/><text x="440" y="61.5">GET</text></g>
+              <g class="s-pkt o-post w-api"><rect x="424" y="51" width="36" height="14" rx="7"/><text x="442" y="61.5">POST</text></g>
+              <g class="s-pkt s-pkt--back o-json w-api"><rect x="480" y="73" width="32" height="14" rx="7"/><text x="496" y="83.5">{ }</text></g>
               <path class="o-star" d="M552 38 C555 58 560 65 580 68 C560 71 555 78 552 98 C549 78 544 71 524 68 C544 65 549 58 552 38 Z" fill="url(#x-grad)"/>
               <text class="s-lbl" x="60" y="132">FastAPI</text>
               <text class="s-lbl" x="216" y="132">Docker · ECR</text>
               <text class="s-lbl" x="375" y="132">EC2 · scaling</text>
               <text class="s-lbl" x="552" y="132">Gemini API</text>
               </g>
-              <!-- Tapping the whale: a spout, then October's steps climb like stairs, in the order I learnt them -->
-              <g class="s-story w-story" aria-hidden="true">
+              <!-- what the whale's trip sets off: scaling arrows, its spout, and sparkles once Gemini lands -->
+              <g class="w-fx" aria-hidden="true">
+                <path class="w-up" d="M353 46 l4 -5 l4 5 M357 41 v10"/>
+                <path class="w-up" d="M371 42 l4 -5 l4 5 M375 37 v10"/>
+                <path class="w-up" d="M389 46 l4 -5 l4 5 M393 41 v10"/>
                 <g class="w-spout">
-                  <circle cx="170" cy="64" r="2.4" style="--dx:-8px;--dy:-30px"/>
-                  <circle cx="170" cy="64" r="2.8" style="--dx:0px;--dy:-40px"/>
-                  <circle cx="170" cy="64" r="2.2" style="--dx:8px;--dy:-30px"/>
+                  <circle cx="243" cy="78" r="2.4" style="--dx:-8px;--dy:-26px"/>
+                  <circle cx="243" cy="78" r="2.8" style="--dx:0px;--dy:-34px"/>
+                  <circle cx="243" cy="78" r="2.2" style="--dx:8px;--dy:-26px"/>
                 </g>
-                <path class="w-path" pathLength="100" d="M262 112 L318 94 L372 76 L440 58 L506 40 L556 20"/>
-                <g class="w-bub" style="--fx:-92px;--fy:-72px;--d:.6s"><rect x="237" y="104" width="50" height="16" rx="8"/><text x="262" y="115.5">Docker</text></g>
-                <g class="w-bub" style="--fx:-148px;--fy:-54px;--d:.95s"><rect x="302" y="86" width="32" height="16" rx="8"/><text x="318" y="97.5">ECR</text></g>
-                <g class="w-bub" style="--fx:-202px;--fy:-36px;--d:1.3s"><rect x="356" y="68" width="32" height="16" rx="8"/><text x="372" y="79.5">EC2</text></g>
-                <g class="w-bub" style="--fx:-270px;--fy:-18px;--d:1.65s"><rect x="397" y="50" width="86" height="16" rx="8"/><text x="440" y="61.5">auto scaling</text></g>
-                <g class="w-bub" style="--fx:-336px;--fy:0px;--d:2s"><rect x="487" y="32" width="38" height="16" rx="8"/><text x="506" y="43.5">REST</text></g>
-                <g class="w-bub w-bub--star" style="--fx:-386px;--fy:20px;--d:2.35s"><rect x="525" y="12" width="62" height="16" rx="8" fill="url(#x-grad)"/><text x="556" y="23.5">Gemini ✦</text></g>
+                <g class="w-spark">
+                  <path d="M440 84 l1.6 4 l4 1.6 l-4 1.6 l-1.6 4 l-1.6 -4 l-4 -1.6 l4 -1.6 z" style="--dx:-12px;--dy:-30px"/>
+                  <path d="M440 84 l1.6 4 l4 1.6 l-4 1.6 l-1.6 4 l-1.6 -4 l-4 -1.6 l4 -1.6 z" style="--dx:2px;--dy:-40px"/>
+                  <path d="M440 84 l1.6 4 l4 1.6 l-4 1.6 l-1.6 4 l-1.6 -4 l-4 -1.6 l4 -1.6 z" style="--dx:14px;--dy:-28px"/>
+                </g>
               </g>
+              <g class="s-ripple" aria-hidden="true"><circle cx="220" cy="78" r="34"/><circle cx="220" cy="78" r="34"/></g>
             </svg>
+            <ol class="scene__say" aria-live="polite">
+              <li>Packed my FastAPI app into a Docker image</li>
+              <li>Pushed the image to Amazon ECR</li>
+              <li>Deployed it on EC2 with auto scaling</li>
+              <li>Called it over REST: GET, POST, JSON and errors</li>
+              <li>…then plugged in the Gemini API with my keys ✦</li>
+            </ol>
+            </div>
             <figcaption>
               <ul>
                 <li>Packaged a FastAPI app in Docker, pushed to ECR</li>
@@ -179,13 +192,13 @@
             </figcaption>
           </figure>
 
-          <figure class="scene" id="scene-nov">
-            <svg viewBox="0 0 600 140" role="img" aria-label="Chowki, my AI home-security MVP pitch: a camera at a vacant home spots an unknown visitor, an AI model flags it and explains why, the alert reaches the owner's phone abroad, and the owner sends a guard. Tap the camera to see how November went, step by step">
+          <figure class="scene has-beats" id="scene-nov">
+            <div class="scene__pic">
+            <svg viewBox="0 0 600 140" role="img" aria-label="Chowki, my AI home-security MVP pitch: a camera at a vacant home spots an unknown visitor, an AI model flags it and explains why, the alert reaches the owner's phone abroad, and the owner sends a guard. Tap the camera to watch it replay how Chowki was scoped and pitched">
               <defs>
                 <linearGradient id="n-cone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e05bef" stop-opacity=".45"/><stop offset="1" stop-color="#e05bef" stop-opacity="0"/></linearGradient>
               </defs>
               <g class="s-main">
-                <g class="s-pkt o-tag"><rect x="14" y="4" width="110" height="15" rx="7.5"/><text x="69" y="14.5">Chowki · MVP pitch</text></g>
                 <g class="o-house">
                   <path class="s-box" d="M26 62 L70 28 L114 62"/>
                   <rect class="s-box" x="34" y="60" width="72" height="46" rx="2"/>
@@ -202,9 +215,9 @@
                   <path d="M89 106 C89 96 92 92 96 92 C100 92 103 96 103 106 Z"/>
                 </g>
                 <rect class="o-detect" x="86" y="79" width="20" height="30" rx="2"/>
-                <!-- the camera can be tapped: it snaps November, frame by frame -->
-                <g class="tap n-cam" data-ms="6400" tabindex="0" role="button" aria-label="Tap the camera: how November went">
-                  <rect class="n-hit" x="94" y="42" width="34" height="28" rx="6"/>
+                <!-- the camera can be tapped: it turns into a projector and replays how Chowki came together -->
+                <g class="tap n-cam" data-beats="2600,2400,2400,3600" tabindex="0" role="button" aria-label="Tap the camera: watch it replay how Chowki was scoped and pitched">
+                  <rect class="n-hit" x="82" y="34" width="56" height="44" rx="8"/>
                   <rect class="s-cam" x="104" y="54" width="12" height="7" rx="2"/>
                   <circle class="n-led" cx="113" cy="57.5" r="1.3"/>
                 </g>
@@ -249,54 +262,68 @@
                 <text class="s-lbl" x="206" y="132">AI flags it</text>
                 <text class="s-lbl" x="522" y="132">Owner decides</text>
               </g>
-              <!-- Tapping the camera: a flash, then November's photos pop out and hang on a string, in order -->
-              <g class="s-story n-story" aria-hidden="true">
-                <rect class="n-flash" x="0" y="0" width="600" height="140"/>
-                <path class="n-string" pathLength="100" d="M130 12 Q360 44 590 12"/>
-                <g class="n-pol" style="--fx:-90px;--fy:-5px;--d:.45s"><g class="n-swing" style="--r:-5deg">
-                  <rect class="n-frame" x="158" y="22" width="84" height="80" rx="3"/>
-                  <rect class="n-photo" x="164" y="28" width="72" height="52" rx="1.5"/>
-                  <rect class="n-paper" x="188" y="34" width="24" height="32" rx="1.5"/>
-                  <path class="n-ink" d="M193 42 H207 M193 48 H207 M193 54 H202"/>
-                  <path class="n-pink" d="M207 31 v9 a2.5 2.5 0 0 1 -5 0 v-7"/>
-                  <text class="n-cap" x="200" y="95">client brief</text>
-                  <rect class="n-peg" x="197.5" y="18" width="5" height="9" rx="1"/>
-                </g></g>
-                <g class="n-pol" style="--fx:-194px;--fy:-12px;--d:.85s"><g class="n-swing" style="--r:3deg">
-                  <rect class="n-frame" x="262" y="29" width="84" height="80" rx="3"/>
-                  <rect class="n-photo" x="268" y="35" width="72" height="52" rx="1.5"/>
-                  <path class="n-ink" d="M286 62 L304 46 L322 62"/>
-                  <rect class="n-paper" x="290" y="60" width="28" height="20" rx="1"/>
-                  <rect class="n-paper" x="300" y="68" width="8" height="12" rx="1"/>
-                  <path class="n-pink-fill" d="M318 56 L311 70 L325 70 Z" opacity=".35"/>
-                  <circle class="n-dot" cx="318" cy="56" r="2.6"/>
-                  <text class="n-cap" x="304" y="102">MVP</text>
-                  <rect class="n-peg" x="301.5" y="25" width="5" height="9" rx="1"/>
-                </g></g>
-                <g class="n-pol" style="--fx:-298px;--fy:-12px;--d:1.25s"><g class="n-swing" style="--r:-3deg">
-                  <rect class="n-frame" x="366" y="29" width="84" height="80" rx="3"/>
-                  <rect class="n-photo" x="372" y="35" width="72" height="52" rx="1.5"/>
-                  <rect class="n-paper" x="380" y="42" width="38" height="26" rx="1.5"/>
-                  <rect class="n-bar" x="386" y="58" width="5" height="6"/><rect class="n-bar" x="394" y="53" width="5" height="11"/><rect class="n-bar n-bar--hi" x="402" y="48" width="5" height="16"/>
-                  <path class="n-ink" d="M392 68 L388 80 M406 68 L410 80 M428 56 V70 M428 70 L424 79 M428 70 L432 79 M428 60 L421 54"/>
-                  <circle class="n-head" cx="428" cy="52" r="3.5"/>
-                  <text class="n-cap" x="408" y="102">pitch day</text>
-                  <rect class="n-peg" x="405.5" y="25" width="5" height="9" rx="1"/>
-                </g></g>
-                <g class="n-pol" style="--fx:-402px;--fy:-6px;--d:1.65s"><g class="n-swing" style="--r:5deg">
-                  <rect class="n-frame" x="470" y="23" width="84" height="80" rx="3"/>
-                  <rect class="n-photo" x="476" y="29" width="72" height="52" rx="1.5"/>
-                  <path class="n-ink" d="M509 42 V37"/>
-                  <circle class="n-dot" cx="509" cy="35" r="2"/>
-                  <rect class="n-paper" x="496" y="42" width="26" height="22" rx="5"/>
-                  <circle class="n-eye" cx="504" cy="52" r="2.2"/><circle class="n-eye" cx="514" cy="52" r="2.2"/>
-                  <path class="n-ink" d="M505 58 H513 M528 72 L537 63"/>
-                  <circle class="n-wrench" cx="539" cy="61" r="3"/>
-                  <text class="n-cap" x="512" y="96">first agent</text>
-                  <rect class="n-peg" x="509.5" y="19" width="5" height="9" rx="1"/>
-                </g></g>
+              <!-- Tapping the camera: it becomes a projector and replays how Chowki came together -->
+              <g class="n-show" aria-hidden="true">
+                <path class="n-beam" d="M115 55 L150 16 L150 110 L115 60 Z"/>
+                <g class="n-screen">
+                  <rect class="n-scr" x="150" y="14" width="320" height="98" rx="8"/>
+                  <!-- 1 · the brief: an empty home at night, its owner far away -->
+                  <g class="n-b n-b1">
+                    <rect class="n-night" x="150" y="14" width="320" height="98" rx="8"/>
+                    <circle class="n-star" cx="186" cy="30" r="1.1"/><circle class="n-star" cx="236" cy="24" r="1.1"/><circle class="n-star" cx="300" cy="34" r="1.1"/><circle class="n-star" cx="352" cy="24" r="1.1"/>
+                    <circle class="n-moon" cx="440" cy="34" r="9"/><circle class="n-moon-cut" cx="444.5" cy="31" r="8"/>
+                    <path class="n-dark" d="M200 66 L240 38 L280 66 Z M206 63 H274 V100 H206 Z"/>
+                    <rect class="n-win" x="216" y="72" width="12" height="10" rx="1"/>
+                    <rect class="n-win" x="234" y="82" width="12" height="18" rx="1"/>
+                    <path class="n-far" d="M290 86 H392"/>
+                    <rect class="n-ph" x="400" y="62" width="22" height="38" rx="4"/>
+                    <text class="n-big" x="432" y="60">?</text>
+                  </g>
+                  <!-- 2 · scoping the MVP: the house sketched, its four features around it -->
+                  <g class="n-b n-b2">
+                    <path class="n-draw" pathLength="100" d="M282 74 L310 50 L338 74"/>
+                    <path class="n-draw" pathLength="100" d="M288 71 V104 H332 V71"/>
+                    <path class="n-draw" pathLength="100" d="M304 104 V88 H316 V104"/>
+                    <g class="n-badge" style="--d:.7s"><circle cx="250" cy="42" r="13"/><path d="M244 39 h9 v6 h-9 z M253 41 l4 -2 v6 l-4 -2"/></g>
+                    <g class="n-badge" style="--d:.95s"><circle cx="370" cy="42" r="13"/><path d="M364 42 h12 v9 h-12 z M366.5 42 v-3 a3.5 3.5 0 0 1 7 0 v3"/></g>
+                    <g class="n-badge" style="--d:1.2s"><circle cx="250" cy="92" r="13"/><path d="M250 85.5 c-3 0 -4.5 2.4 -4.5 5 v3 l-1.5 2 h12 l-1.5 -2 v-3 c0 -2.6 -1.5 -5 -4.5 -5 z"/></g>
+                    <g class="n-badge" style="--d:1.45s"><circle cx="370" cy="92" r="13"/><path d="M370 84.5 l6 2.5 v4.5 c0 4 -2.6 6.5 -6 8 c-3.4 -1.5 -6 -4 -6 -8 v-4.5 z"/></g>
+                  </g>
+                  <!-- 3 · the pitch: it becomes a slide in front of a room -->
+                  <g class="n-b n-b3">
+                    <rect class="n-slide" x="246" y="20" width="128" height="72" rx="4"/>
+                    <path class="n-title" d="M256 31 H300"/>
+                    <path class="n-mini" d="M290 60 L310 44 L330 60 M294 58 V78 H326 V58"/>
+                    <circle class="n-feat" cx="270" cy="50" r="3"/><circle class="n-feat" cx="350" cy="50" r="3"/><circle class="n-feat" cx="270" cy="72" r="3"/><circle class="n-feat" cx="350" cy="72" r="3"/>
+                    <g class="n-dots">
+                      <circle cx="265" cy="86" r="1.8" style="--i:0"/><circle cx="274" cy="86" r="1.8" style="--i:1"/><circle cx="283" cy="86" r="1.8" style="--i:2"/><circle cx="292" cy="86" r="1.8" style="--i:3"/><circle cx="301" cy="86" r="1.8" style="--i:4"/><circle cx="310" cy="86" r="1.8" style="--i:5"/><circle cx="319" cy="86" r="1.8" style="--i:6"/><circle cx="328" cy="86" r="1.8" style="--i:7"/><circle cx="337" cy="86" r="1.8" style="--i:8"/><circle cx="346" cy="86" r="1.8" style="--i:9"/><circle cx="355" cy="86" r="1.8" style="--i:10"/>
+                    </g>
+                    <g class="n-room">
+                      <g style="--i:0"><circle cx="166" cy="101" r="4.5"/><path d="M158 112 a8 6 0 0 1 16 0 z"/></g>
+                      <g style="--i:1"><circle cx="196" cy="101" r="4.5"/><path d="M188 112 a8 6 0 0 1 16 0 z"/></g>
+                      <g style="--i:2"><circle cx="226" cy="101" r="4.5"/><path d="M218 112 a8 6 0 0 1 16 0 z"/></g>
+                      <g style="--i:3"><circle cx="394" cy="101" r="4.5"/><path d="M386 112 a8 6 0 0 1 16 0 z"/></g>
+                      <g style="--i:4"><circle cx="424" cy="101" r="4.5"/><path d="M416 112 a8 6 0 0 1 16 0 z"/></g>
+                      <g style="--i:5"><circle cx="454" cy="101" r="4.5"/><path d="M446 112 a8 6 0 0 1 16 0 z"/></g>
+                    </g>
+                  </g>
+                  <!-- 4 · the Q&A: questions rise from the room and get answered one by one -->
+                  <g class="n-b n-b4">
+                    <g class="n-q" style="--d:.15s"><rect x="184" y="70" width="24" height="20" rx="6"/><path d="M193 90 l3 5 l3 -5"/><text x="196" y="86">?</text><path class="n-ok" pathLength="100" d="M191 80 l3.5 3.5 l6.5 -7"/></g>
+                    <g class="n-q" style="--d:1.05s"><rect x="412" y="70" width="24" height="20" rx="6"/><path d="M421 90 l3 5 l3 -5"/><text x="424" y="86">?</text><path class="n-ok" pathLength="100" d="M419 80 l3.5 3.5 l6.5 -7"/></g>
+                    <g class="n-q" style="--d:1.95s"><rect x="154" y="70" width="24" height="20" rx="6"/><path d="M163 90 l3 5 l3 -5"/><text x="166" y="86">?</text><path class="n-ok" pathLength="100" d="M161 80 l3.5 3.5 l6.5 -7"/></g>
+                  </g>
+                </g>
               </g>
+              <g class="s-ripple" aria-hidden="true"><circle cx="110" cy="57" r="13"/><circle cx="110" cy="57" r="13"/></g>
             </svg>
+            <ol class="scene__say" aria-live="polite">
+              <li>The brief: owners abroad can't watch their empty homes in India</li>
+              <li>Scoped the MVP: cameras, smart locks, AI alerts and on-call guards</li>
+              <li>Pitched Chowki to Xebia leadership: 11 slides in under 5 minutes</li>
+              <li>Then live Q&amp;A on audience, revenue and MVP scope</li>
+            </ol>
+            </div>
             <figcaption>
               <ul>
                 <li>Pitched Chowki, an AI home-security MVP, to Xebia leadership</li>
