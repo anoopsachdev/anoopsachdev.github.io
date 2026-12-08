@@ -274,6 +274,61 @@ p, dd, .skills p { text-wrap: pretty; }
 .scene.is-on .o-note { animation: note 5s ease infinite; }
 .scene.is-on .o-acts { animation: acts 5s ease infinite; }
 .scene.is-on .o-tap { animation: tap 5s ease-out infinite; }
+.scene.is-on .o-why { animation: why 5s ease infinite; }
+.scene.is-on .s-why1 { animation: why-l1 5s ease infinite; }
+.scene.is-on .s-why2 { animation: why-l2 5s ease infinite; }
+.scene.is-on .o-globe { animation: globe 5s ease infinite; }
+.scene.is-on .o-shield { animation: shield 5s cubic-bezier(.34,1.56,.64,1) infinite; }
+
+/* November extras: the Chowki tag, the AI's reason card, the globe abroad and the guard's shield */
+.s-hint { fill: var(--muted); font: 500 10px var(--mono); letter-spacing: .03em; text-anchor: end; transition: opacity .3s; }
+.s-why { fill: var(--ink); font: 500 10px var(--mono); }
+.s-why2 { fill: var(--muted); }
+.s-mer { fill: none; stroke: var(--x-ink); stroke-width: 1; opacity: .6; }
+.o-shield path:first-child { fill: var(--x-ink); }
+.s-check { fill: none; stroke: var(--surface); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.o-ok { opacity: 0; }
+.o-ok circle { fill: var(--x-ink); }
+.o-ok .s-check { stroke-width: 1.2; }
+.s-btxt { fill: var(--muted); font: 600 6.4px var(--mono); text-anchor: middle; pointer-events: none; }
+.s-btxt--go { fill: #fff; }
+.o-ring { fill: none; stroke: #e05bef; stroke-width: 1.4; opacity: 0; }
+.o-tap, .o-ring, .s-why, .s-hint { pointer-events: none; }
+
+/* Explore it: hover or tap a part to pause on it, and press send guard to play the ending */
+#scene-nov .hot, #scene-nov .o-go { cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; }
+.s-hit { fill: transparent; stroke: transparent; stroke-width: 1; stroke-dasharray: 3 3; transition: fill .2s; }
+html:not(.is-touch) #scene-nov .hot:hover .s-hit { fill: color-mix(in srgb, var(--x-ink) 5%, transparent); }
+#scene-nov .hot:focus-visible .s-hit { stroke: var(--x-ink); }
+#scene-nov .o-go:focus-visible .s-btn--go { stroke: var(--ink); stroke-width: 1.2; }
+#scene-nov[data-tried] .s-hint { opacity: 0; }
+#scene-nov :is(.hot, .o-wire, .lbl) { transition: opacity .25s; }
+#scene-nov .lbl text { transition: opacity .2s; }
+.l-alt, .l-act { opacity: 0; }
+/* Pausing on a part shows its step whole; everything else steps back */
+#scene-nov:is([data-focus], [data-act]) svg * { animation: none; }
+#scene-nov[data-focus] :is(.hot, .o-wire, .lbl) { opacity: .3; }
+#scene-nov[data-focus="cam"] [data-part="cam"],
+#scene-nov[data-focus="ai"] [data-part="ai"],
+#scene-nov[data-focus="phone"] [data-part="phone"] { opacity: 1; }
+#scene-nov[data-focus="cam"] [data-part="cam"] .l-def,
+#scene-nov[data-focus="ai"] [data-part="ai"] .l-def,
+#scene-nov[data-focus="phone"] [data-part="phone"] .l-def { opacity: 0; }
+#scene-nov[data-focus="cam"] [data-part="cam"] .l-alt,
+#scene-nov[data-focus="ai"] [data-part="ai"] .l-alt,
+#scene-nov[data-focus="phone"] [data-part="phone"] .l-alt { opacity: 1; }
+#scene-nov[data-focus] .o-shield { opacity: 0; }
+#scene-nov.is-on:not([data-act]) .o-ring { animation: ring 1.8s ease-out infinite; }
+/* Send guard: the visitor leaves, a shield lands on the home and the phone ticks */
+#scene-nov[data-act] .o-visitor { opacity: 0; transform: translateX(18px); animation: walk-off 1.4s ease backwards; }
+#scene-nov[data-act] .o-detect { opacity: 0; animation: fade-out .6s ease backwards; }
+#scene-nov[data-act] .o-cone { opacity: .35; }
+#scene-nov[data-act] .o-shield { opacity: 1; animation: pop .5s .5s cubic-bezier(.34,1.56,.64,1) backwards; }
+#scene-nov[data-act] .o-note .s-alert { opacity: 0; }
+#scene-nov[data-act] .o-ok { opacity: 1; animation: pop .4s .2s cubic-bezier(.34,1.56,.64,1) backwards; }
+#scene-nov[data-act] .o-tap { animation: tap-once .6s ease-out; }
+#scene-nov[data-act] [data-part="phone"] .l-def { opacity: 0; }
+#scene-nov[data-act] [data-part="phone"] .l-act { opacity: 1; }
 
 @keyframes type { from { transform: scaleX(0); } }
 @keyframes flow { to { stroke-dashoffset: -20; } }
@@ -293,10 +348,22 @@ p, dd, .skills p { text-wrap: pretty; }
 @keyframes note { 0%, 64% { opacity: 0; transform: translateY(-8px); } 70%, 94% { opacity: 1; transform: none; } 100% { opacity: 0; } }
 @keyframes acts { 0%, 70% { opacity: 0; } 76%, 94% { opacity: 1; } 100% { opacity: 0; } }
 @keyframes tap { 0%, 82% { opacity: 0; transform: scale(.3); } 86% { opacity: .6; transform: scale(1); } 94%, 100% { opacity: 0; transform: scale(1.9); } }
+@keyframes why { 0%, 52% { opacity: 0; transform: translateX(-8px); } 58%, 94% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@keyframes why-l1 { 0%, 55% { opacity: 0; } 59%, 100% { opacity: 1; } }
+@keyframes why-l2 { 0%, 59% { opacity: 0; } 63%, 100% { opacity: 1; } }
+@keyframes globe { 0%, 55% { transform: none; } 59% { transform: scale(1.3); } 64%, 100% { transform: none; } }
+@keyframes shield { 0%, 87% { opacity: 0; transform: scale(.3); } 91%, 97% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@keyframes ring { 0% { opacity: .7; transform: scale(.8); } 100% { opacity: 0; transform: scale(1.5); } }
+@keyframes walk-off { 0%, 25% { opacity: .7; transform: none; } }
+@keyframes fade-out { from { opacity: 1; } }
+@keyframes pop { from { opacity: 0; transform: scale(.2); } }
+@keyframes tap-once { from { opacity: .6; transform: scale(1); } to { opacity: 0; transform: scale(1.9); } }
 
 @media (prefers-reduced-motion: reduce) {
   .track > li.is-now::before { animation: none; }
   .scene, .scene *, .now__stage { animation: none !important; transition: none !important; }
+  .o-shield { opacity: 0; }
+  #scene-nov[data-act] .o-shield { opacity: 1; }
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .now { --x-ink: #ee83e3; --x-tint: #370038; }
