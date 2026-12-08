@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=66">
+  <link rel="stylesheet" href="styles.css?v=68">
 </head>
 <body>
   <header class="nav">
@@ -106,10 +106,11 @@
         <li class="now__stage" role="none">
         <div>
           <figure class="scene" id="scene-oct">
-            <svg viewBox="0 0 600 140" role="img" aria-label="Code is packed into a Docker container, shipped to an auto-scaling cloud, and talks to the Gemini API with GET and POST requests">
+            <svg viewBox="0 0 600 140" role="img" aria-label="Code is packed into a Docker container, shipped to an auto-scaling cloud, and talks to the Gemini API with GET and POST requests. Tap the whale to see what I learnt in October, step by step">
               <defs>
                 <linearGradient id="x-grad" x1="0" x2="1"><stop offset="0" stop-color="#ff6d73"/><stop offset=".55" stop-color="#e05bef"/><stop offset="1" stop-color="#6a00ff"/></linearGradient>
               </defs>
+              <g class="s-main">
               <g class="o-code">
                 <rect class="s-box" x="20" y="40" width="80" height="56" rx="8"/>
                 <circle class="s-dot" cx="31" cy="49" r="2.5"/><circle class="s-dot" cx="39" cy="49" r="2.5"/><circle class="s-dot" cx="47" cy="49" r="2.5"/>
@@ -118,6 +119,8 @@
                 <rect class="s-ln" x="38" y="80" width="50" height="5" rx="2.5"/>
               </g>
               <path class="s-flow" d="M108 68 H150"/>
+              <!-- the whale can be tapped: it spouts what I learnt in October -->
+              <g class="tap w-tap" data-ms="6000" tabindex="0" role="button" aria-label="Tap the whale: what I learnt in October">
               <g class="o-whale">
                 <g class="o-boxes">
                   <rect x="176" y="60" width="11" height="11" rx="1.5"/><rect x="189" y="60" width="11" height="11" rx="1.5"/><rect x="202" y="60" width="11" height="11" rx="1.5"/><rect x="215" y="60" width="11" height="11" rx="1.5"/>
@@ -126,6 +129,10 @@
                 </g>
                 <path class="s-whale" d="M164 73 H250 C256 73 260 68 261 61 C265 65 270 65 275 61 C273 68 268 72 262 74 C260 92 240 104 206 104 C180 104 164 92 164 73 Z"/>
                 <circle class="s-eye" cx="180" cy="84" r="2.5"/>
+                <path class="w-wink" d="M176.5 85 q3.5 -3.6 7 0"/>
+                <ellipse class="w-blush" cx="191" cy="91" rx="4" ry="2.2"/>
+              </g>
+              <circle class="w-puff" cx="170" cy="66" r="2.2"/>
               </g>
               <path class="s-wave" d="M146 114 q10 -6 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0"/>
               <path class="s-flow" d="M282 68 H322"/>
@@ -145,6 +152,22 @@
               <text class="s-lbl" x="216" y="132">Docker · ECR</text>
               <text class="s-lbl" x="375" y="132">EC2 · scaling</text>
               <text class="s-lbl" x="552" y="132">Gemini API</text>
+              </g>
+              <!-- Tapping the whale: a spout, then October's steps climb like stairs, in the order I learnt them -->
+              <g class="s-story w-story" aria-hidden="true">
+                <g class="w-spout">
+                  <circle cx="170" cy="64" r="2.4" style="--dx:-8px;--dy:-30px"/>
+                  <circle cx="170" cy="64" r="2.8" style="--dx:0px;--dy:-40px"/>
+                  <circle cx="170" cy="64" r="2.2" style="--dx:8px;--dy:-30px"/>
+                </g>
+                <path class="w-path" pathLength="100" d="M262 112 L318 94 L372 76 L440 58 L506 40 L556 20"/>
+                <g class="w-bub" style="--fx:-92px;--fy:-72px;--d:.6s"><rect x="237" y="104" width="50" height="16" rx="8"/><text x="262" y="115.5">Docker</text></g>
+                <g class="w-bub" style="--fx:-148px;--fy:-54px;--d:.95s"><rect x="302" y="86" width="32" height="16" rx="8"/><text x="318" y="97.5">ECR</text></g>
+                <g class="w-bub" style="--fx:-202px;--fy:-36px;--d:1.3s"><rect x="356" y="68" width="32" height="16" rx="8"/><text x="372" y="79.5">EC2</text></g>
+                <g class="w-bub" style="--fx:-270px;--fy:-18px;--d:1.65s"><rect x="397" y="50" width="86" height="16" rx="8"/><text x="440" y="61.5">auto scaling</text></g>
+                <g class="w-bub" style="--fx:-336px;--fy:0px;--d:2s"><rect x="487" y="32" width="38" height="16" rx="8"/><text x="506" y="43.5">REST</text></g>
+                <g class="w-bub w-bub--star" style="--fx:-386px;--fy:20px;--d:2.35s"><rect x="525" y="12" width="62" height="16" rx="8" fill="url(#x-grad)"/><text x="556" y="23.5">Gemini ✦</text></g>
+              </g>
             </svg>
             <figcaption>
               <ul>
@@ -157,20 +180,17 @@
           </figure>
 
           <figure class="scene" id="scene-nov">
-            <svg viewBox="0 0 600 140" role="group" aria-label="Chowki, my AI home-security MVP pitch: a camera at a vacant home spots an unknown visitor, an AI model flags it and explains why, the alert reaches the owner's phone abroad, and the owner sends a guard. Hover or tap the home, the AI or the phone to look closer, and press send guard to try it">
+            <svg viewBox="0 0 600 140" role="img" aria-label="Chowki, my AI home-security MVP pitch: a camera at a vacant home spots an unknown visitor, an AI model flags it and explains why, the alert reaches the owner's phone abroad, and the owner sends a guard. Tap the camera to see how November went, step by step">
               <defs>
                 <linearGradient id="n-cone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e05bef" stop-opacity=".45"/><stop offset="1" stop-color="#e05bef" stop-opacity="0"/></linearGradient>
               </defs>
-              <g class="s-pkt o-tag"><rect x="14" y="4" width="110" height="15" rx="7.5"/><text x="69" y="14.5">Chowki · MVP pitch</text></g>
-              <text class="s-hint" x="588" y="14">tap to try</text>
-              <g class="hot" data-part="cam" tabindex="0" role="button" aria-pressed="false" aria-label="The home camera spots a stranger">
-                <rect class="s-hit" x="14" y="24" width="118" height="90" rx="8"/>
+              <g class="s-main">
+                <g class="s-pkt o-tag"><rect x="14" y="4" width="110" height="15" rx="7.5"/><text x="69" y="14.5">Chowki · MVP pitch</text></g>
                 <g class="o-house">
                   <path class="s-box" d="M26 62 L70 28 L114 62"/>
                   <rect class="s-box" x="34" y="60" width="72" height="46" rx="2"/>
                   <rect class="s-ln" x="42" y="70" width="14" height="12" rx="1.5"/>
                   <rect class="s-box" x="62" y="80" width="16" height="26" rx="1.5"/>
-                  <rect class="s-cam" x="104" y="54" width="12" height="7" rx="2"/>
                 </g>
                 <g class="o-shield">
                   <path d="M70 39 L77 42 V47.5 C77 52.5 74 55.5 70 57.5 C66 55.5 63 52.5 63 47.5 V42 Z"/>
@@ -182,20 +202,14 @@
                   <path d="M89 106 C89 96 92 92 96 92 C100 92 103 96 103 106 Z"/>
                 </g>
                 <rect class="o-detect" x="86" y="79" width="20" height="30" rx="2"/>
-              </g>
-              <g class="o-wire">
+                <!-- the camera can be tapped: it snaps November, frame by frame -->
+                <g class="tap n-cam" data-ms="6400" tabindex="0" role="button" aria-label="Tap the camera: how November went">
+                  <rect class="n-hit" x="94" y="42" width="34" height="28" rx="6"/>
+                  <rect class="s-cam" x="104" y="54" width="12" height="7" rx="2"/>
+                  <circle class="n-led" cx="113" cy="57.5" r="1.3"/>
+                </g>
                 <path class="s-lane" d="M126 72 H172"/>
                 <path class="o-ping" pathLength="100" d="M126 72 H172"/>
-                <path class="s-lane" d="M240 60 C 320 -4, 420 -4, 488 46"/>
-                <path class="o-arc" pathLength="100" d="M240 60 C 320 -4, 420 -4, 488 46"/>
-                <g class="o-globe">
-                  <circle class="s-box" cx="368" cy="10" r="7"/>
-                  <ellipse class="s-mer" cx="368" cy="10" rx="3" ry="7"/>
-                  <path class="s-mer" d="M361 10 H375"/>
-                </g>
-              </g>
-              <g class="hot" data-part="ai" tabindex="0" role="button" aria-pressed="false" aria-label="The AI flags the visitor and explains why">
-                <rect class="s-hit" x="172" y="40" width="284" height="66" rx="8"/>
                 <g class="o-ai">
                   <rect class="s-box" x="178" y="44" width="56" height="56" rx="12"/>
                   <text class="s-ai" x="206" y="78">AI</text>
@@ -208,33 +222,80 @@
                   <text class="s-why s-why1" x="285" y="78.5">Unknown visitor at door</text>
                   <text class="s-why s-why2" x="285" y="92">No one home · 02:14</text>
                 </g>
-              </g>
-              <g class="hot" data-part="phone" tabindex="0" role="button" aria-pressed="false" aria-label="The owner, abroad, gets the alert and chooses what to do">
-                <rect class="s-hit" x="488" y="18" width="68" height="108" rx="12"/>
+                <path class="s-lane" d="M240 60 C 320 -4, 420 -4, 488 46"/>
+                <path class="o-arc" pathLength="100" d="M240 60 C 320 -4, 420 -4, 488 46"/>
+                <g class="o-globe">
+                  <circle class="s-box" cx="368" cy="10" r="7"/>
+                  <ellipse class="s-mer" cx="368" cy="10" rx="3" ry="7"/>
+                  <path class="s-mer" d="M361 10 H375"/>
+                </g>
                 <g class="o-phone">
                   <rect class="s-box" x="494" y="24" width="56" height="96" rx="10"/>
                   <g class="o-note">
                     <rect class="s-note" x="500" y="36" width="44" height="22" rx="4"/>
                     <circle class="s-alert" cx="507" cy="47" r="3"/>
-                    <g class="o-ok"><circle cx="507" cy="47" r="3.6"/><path class="s-check" d="M505.2 47 L506.6 48.4 L509 45.8"/></g>
                     <rect class="s-ln" x="513" y="42" width="26" height="3.5" rx="1.75"/>
                     <rect class="s-ln" x="513" y="49" width="18" height="3.5" rx="1.75"/>
                   </g>
                   <g class="o-acts">
                     <rect class="s-btn" x="500" y="64" width="44" height="12" rx="6"/>
                     <text class="s-btxt" x="522" y="72.3">ignore</text>
-                    <g class="o-go" tabindex="0" role="button" aria-label="Send guard">
-                      <rect class="s-btn s-btn--go" x="500" y="80" width="44" height="12" rx="6"/>
-                      <text class="s-btxt s-btxt--go" x="522" y="88.3">send guard</text>
-                      <circle class="o-ring" cx="522" cy="86" r="9"/>
-                    </g>
+                    <rect class="s-btn s-btn--go" x="500" y="80" width="44" height="12" rx="6"/>
+                    <text class="s-btxt s-btxt--go" x="522" y="88.3">send guard</text>
                     <circle class="o-tap" cx="522" cy="86" r="7"/>
                   </g>
                 </g>
+                <text class="s-lbl" x="70" y="132">Camera</text>
+                <text class="s-lbl" x="206" y="132">AI flags it</text>
+                <text class="s-lbl" x="522" y="132">Owner decides</text>
               </g>
-              <g class="lbl" data-part="cam"><text class="s-lbl l-def" x="70" y="132">Camera</text><text class="s-lbl l-alt" x="70" y="132">Spots a stranger</text></g>
-              <g class="lbl" data-part="ai"><text class="s-lbl l-def" x="206" y="132">AI flags it</text><text class="s-lbl l-alt" x="206" y="132">Explains why</text></g>
-              <g class="lbl" data-part="phone"><text class="s-lbl l-def" x="522" y="132">Owner decides</text><text class="s-lbl l-alt" x="522" y="132">You choose</text><text class="s-lbl l-act" x="522" y="132">Guard on the way</text></g>
+              <!-- Tapping the camera: a flash, then November's photos pop out and hang on a string, in order -->
+              <g class="s-story n-story" aria-hidden="true">
+                <rect class="n-flash" x="0" y="0" width="600" height="140"/>
+                <path class="n-string" pathLength="100" d="M130 12 Q360 44 590 12"/>
+                <g class="n-pol" style="--fx:-90px;--fy:-5px;--d:.45s"><g class="n-swing" style="--r:-5deg">
+                  <rect class="n-frame" x="158" y="22" width="84" height="80" rx="3"/>
+                  <rect class="n-photo" x="164" y="28" width="72" height="52" rx="1.5"/>
+                  <rect class="n-paper" x="188" y="34" width="24" height="32" rx="1.5"/>
+                  <path class="n-ink" d="M193 42 H207 M193 48 H207 M193 54 H202"/>
+                  <path class="n-pink" d="M207 31 v9 a2.5 2.5 0 0 1 -5 0 v-7"/>
+                  <text class="n-cap" x="200" y="95">client brief</text>
+                  <rect class="n-peg" x="197.5" y="18" width="5" height="9" rx="1"/>
+                </g></g>
+                <g class="n-pol" style="--fx:-194px;--fy:-12px;--d:.85s"><g class="n-swing" style="--r:3deg">
+                  <rect class="n-frame" x="262" y="29" width="84" height="80" rx="3"/>
+                  <rect class="n-photo" x="268" y="35" width="72" height="52" rx="1.5"/>
+                  <path class="n-ink" d="M286 62 L304 46 L322 62"/>
+                  <rect class="n-paper" x="290" y="60" width="28" height="20" rx="1"/>
+                  <rect class="n-paper" x="300" y="68" width="8" height="12" rx="1"/>
+                  <path class="n-pink-fill" d="M318 56 L311 70 L325 70 Z" opacity=".35"/>
+                  <circle class="n-dot" cx="318" cy="56" r="2.6"/>
+                  <text class="n-cap" x="304" y="102">MVP</text>
+                  <rect class="n-peg" x="301.5" y="25" width="5" height="9" rx="1"/>
+                </g></g>
+                <g class="n-pol" style="--fx:-298px;--fy:-12px;--d:1.25s"><g class="n-swing" style="--r:-3deg">
+                  <rect class="n-frame" x="366" y="29" width="84" height="80" rx="3"/>
+                  <rect class="n-photo" x="372" y="35" width="72" height="52" rx="1.5"/>
+                  <rect class="n-paper" x="380" y="42" width="38" height="26" rx="1.5"/>
+                  <rect class="n-bar" x="386" y="58" width="5" height="6"/><rect class="n-bar" x="394" y="53" width="5" height="11"/><rect class="n-bar n-bar--hi" x="402" y="48" width="5" height="16"/>
+                  <path class="n-ink" d="M392 68 L388 80 M406 68 L410 80 M428 56 V70 M428 70 L424 79 M428 70 L432 79 M428 60 L421 54"/>
+                  <circle class="n-head" cx="428" cy="52" r="3.5"/>
+                  <text class="n-cap" x="408" y="102">pitch day</text>
+                  <rect class="n-peg" x="405.5" y="25" width="5" height="9" rx="1"/>
+                </g></g>
+                <g class="n-pol" style="--fx:-402px;--fy:-6px;--d:1.65s"><g class="n-swing" style="--r:5deg">
+                  <rect class="n-frame" x="470" y="23" width="84" height="80" rx="3"/>
+                  <rect class="n-photo" x="476" y="29" width="72" height="52" rx="1.5"/>
+                  <path class="n-ink" d="M509 42 V37"/>
+                  <circle class="n-dot" cx="509" cy="35" r="2"/>
+                  <rect class="n-paper" x="496" y="42" width="26" height="22" rx="5"/>
+                  <circle class="n-eye" cx="504" cy="52" r="2.2"/><circle class="n-eye" cx="514" cy="52" r="2.2"/>
+                  <path class="n-ink" d="M505 58 H513 M528 72 L537 63"/>
+                  <circle class="n-wrench" cx="539" cy="61" r="3"/>
+                  <text class="n-cap" x="512" y="96">first agent</text>
+                  <rect class="n-peg" x="509.5" y="19" width="5" height="9" rx="1"/>
+                </g></g>
+              </g>
             </svg>
             <figcaption>
               <ul>
@@ -1062,6 +1123,6 @@
     </nav>
   </footer>
 
-  <script src="script.js?v=40"></script>
+  <script src="script.js?v=42"></script>
 </body>
 </html>

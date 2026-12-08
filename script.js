@@ -321,67 +321,28 @@ if (now) {
   now.addEventListener("mouseleave", () => { if (canHover.matches) after(250, () => show(null)); });
 }
 
-// November scene: hover (or tap) the home, the AI or the phone to pause on that step,
-// and press "send guard" to play the ending yourself before the loop carries on
-(() => {
-  const fig = document.getElementById("scene-nov");
-  if (!fig) return;
-  const parts = [...fig.querySelectorAll(".hot")];
-  const go = fig.querySelector(".o-go"), hint = fig.querySelector(".s-hint");
-  let actTimer;
-  const focusPart = (p) => {
-    if (p) fig.dataset.focus = p; else delete fig.dataset.focus;
-    parts.forEach((h) => h.setAttribute("aria-pressed", String(h.dataset.part === p)));
+// Xebia scenes: one element inside each picture can be tapped to play what I learnt that month.
+// Tapping again, or anywhere on the picture while it plays, ends it early
+document.querySelectorAll(".scene").forEach((fig) => {
+  const tap = fig.querySelector(".tap");
+  if (!tap) return;
+  let timer;
+  const playing = () => fig.hasAttribute("data-play");
+  const stop = () => { clearTimeout(timer); fig.removeAttribute("data-play"); };
+  const play = () => {
+    stop();
+    void fig.getBoundingClientRect(); // so a replay starts from the beginning
+    fig.setAttribute("data-play", "");
+    timer = setTimeout(stop, Number(tap.dataset.ms) || 6500);
   };
-  const setHint = (mouse) => { if (hint) hint.textContent = mouse ? "hover or tap" : "tap to try"; };
-  const tried = () => { fig.dataset.tried = ""; };
-  const reset = () => { clearTimeout(actTimer); delete fig.dataset.act; focusPart(null); };
-  const sendGuard = () => {
-    focusPart(null);
-    tried();
-    clearTimeout(actTimer);
-    delete fig.dataset.act;
-    void fig.offsetWidth; // restart the ending if it's pressed again mid-way
-    fig.dataset.act = "guard";
-    actTimer = setTimeout(() => delete fig.dataset.act, 3200);
-  };
-  setHint(hoverable.matches);
-
-  parts.forEach((h) => {
-    const p = h.dataset.part;
-    h.addEventListener("pointerenter", (e) => {
-      setHint(e.pointerType === "mouse");
-      if (e.pointerType === "mouse" && !fig.dataset.act) focusPart(p);
-    });
-    h.addEventListener("pointerleave", (e) => {
-      if (e.pointerType === "mouse" && fig.dataset.focus === p) focusPart(null);
-    });
-    // Keyboard focus pauses on the part; a tap's focus is left to the click below
-    h.addEventListener("focus", () => { if (h.matches(":focus-visible") && !fig.dataset.act) focusPart(p); });
-    h.addEventListener("blur", () => { if (fig.dataset.focus === p) focusPart(null); });
-    h.addEventListener("click", (e) => {
-      if (e.target.closest(".o-go")) return;
-      tried();
-      if (!hoverable.matches) focusPart(fig.dataset.focus === p ? null : p);
-    });
-    h.addEventListener("keydown", (e) => {
-      if (e.target !== h) return;
-      if (e.key === "Escape") { focusPart(null); h.blur(); }
-      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); focusPart(fig.dataset.focus === p ? null : p); }
-    });
+  tap.addEventListener("click", (e) => { e.stopPropagation(); playing() ? stop() : play(); });
+  tap.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); playing() ? stop() : play(); }
   });
-  if (go) {
-    go.addEventListener("click", sendGuard);
-    go.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); sendGuard(); }
-    });
-  }
-  // A tap on empty space in the scene lets the loop play again
-  fig.addEventListener("click", (e) => { if (!e.target.closest(".hot")) focusPart(null); });
-  // Closing the scene puts it back to its starting loop
-  new MutationObserver(() => { if (!fig.classList.contains("is-on")) reset(); })
+  fig.addEventListener("click", () => { if (playing()) stop(); });
+  new MutationObserver(() => { if (!fig.classList.contains("is-on")) stop(); })
     .observe(fig, { attributes: true, attributeFilter: ["class"] });
-})();
+});
 
 // Xebia timeline: which months are done, which is now, and where today's dot sits all follow
 // today's date in India, so the card moves on its own. Edit the dates here.
