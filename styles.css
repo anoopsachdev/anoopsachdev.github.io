@@ -303,6 +303,129 @@ p, dd, .skills p { text-wrap: pretty; }
 }
 :root[data-theme="dark"] .now { --x-ink: #ee83e3; --x-tint: #370038; }
 
+/* Tap to play: one element in each Xebia picture plays what I learnt that month */
+.scene .tap { cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; }
+.scene .tap:focus-visible > .s-box:first-child { stroke-width: 2.6; }
+.scene .s-main > * { transition: opacity .3s; }
+.scene[data-play] .s-main > :not(.tap) { opacity: .1; }
+.s-story { opacity: 0; pointer-events: none; transition: opacity .3s; }
+.scene[data-play] .s-story { opacity: 1; pointer-events: auto; cursor: pointer; }
+
+/* December: the agent goes full-stack. A customer asks the chat, the request passes the gateway,
+   the agent loops and calls tools while status streams back, then it replies with choices */
+.d-sep { fill: none; stroke: color-mix(in srgb, var(--x-ink) 22%, transparent); stroke-width: 1; }
+.d-t { fill: var(--ink); font: 500 8px var(--mono); }
+.d-m { fill: var(--muted); }
+.d-w { fill: #fff; }
+.d-acts .d-t { font-size: 7px; text-anchor: middle; }
+.d-spin { fill: none; stroke: var(--muted); stroke-width: 1.4; stroke-dasharray: 4 3; }
+.d-ok circle { fill: var(--x-ink); }
+.d-ok path { fill: none; stroke: var(--surface); stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+.d-glow { fill: none; stroke: #e05bef; stroke-width: 4; stroke-linecap: round; opacity: 0; }
+.d-key { fill: var(--x-ink); }
+.d-ring { fill: none; stroke: color-mix(in srgb, var(--x-ink) 35%, transparent); stroke-width: 1.4; stroke-dasharray: 3 3; }
+.d-tiny { fill: var(--muted); font: 500 7px var(--mono); text-anchor: middle; }
+.d-core { fill: var(--x-ink); font: 600 13px var(--mono); text-anchor: middle; }
+.scene .d-orbit { transform-box: view-box; transform-origin: 362px 70px; }
+.d-orbit circle { fill: #e05bef; }
+.d-call { fill: none; stroke: #e05bef; stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 10 100; stroke-dashoffset: 10; }
+.d-next { stroke-dasharray: 4 3; opacity: .75; }
+.d-hit { fill: color-mix(in srgb, #e05bef 10%, transparent); stroke: #e05bef; stroke-width: 1.6; opacity: 0; }
+.d-ico { fill: none; stroke: var(--x-ink); stroke-width: 1.2; stroke-linejoin: round; stroke-linecap: round; }
+.d-ico circle { fill: var(--x-ink); stroke: none; }
+.d-ico--next, .d-ico--next circle { fill: none; stroke: var(--muted); }
+.d-tool { fill: var(--ink); font: 500 9px var(--mono); }
+.d-tool.d-m { fill: var(--muted); }
+.d-tag { text-anchor: end; }
+
+.scene.is-on .d-ask { animation: d-ask 6s ease infinite; }
+.scene.is-on .d-post { animation: d-post 6s ease-in-out infinite; }
+.scene.is-on .d-glow { animation: d-glow 6s ease infinite; }
+.scene.is-on .d-ai > .s-box { animation: d-think 6s ease infinite; }
+.scene.is-on .d-orbit { animation: d-orbit 1.6s linear infinite; }
+.scene.is-on .d-call1 { animation: d-call1 6s ease-in-out infinite; }
+.scene.is-on .d-call2 { animation: d-call2 6s ease-in-out infinite; }
+.scene.is-on .d-call3 { animation: d-call3 6s ease-in-out infinite; }
+.scene.is-on .d-hit1 { animation: d-hit1 6s ease infinite; }
+.scene.is-on .d-hit2 { animation: d-hit2 6s ease infinite; }
+.scene.is-on .d-hit3 { animation: d-hit3 6s ease infinite; }
+.scene.is-on .d-back1 { animation: d-back1 6s ease-in-out infinite; }
+.scene.is-on .d-back2 { animation: d-back2 6s ease-in-out infinite; }
+.scene.is-on .d-back3 { animation: d-back3 6s ease-in-out infinite; }
+.scene.is-on .d-st1 { animation: d-st1 6s ease infinite; }
+.scene.is-on .d-st2 { animation: d-st2 6s ease infinite; }
+.scene.is-on .d-st1 .d-spin { animation: d-spin1 6s ease infinite; }
+.scene.is-on .d-st2 .d-spin { animation: d-spin2 6s ease infinite; }
+.scene.is-on .d-st1 .d-ok { animation: d-ok1 6s cubic-bezier(.34,1.56,.64,1) infinite; }
+.scene.is-on .d-st2 .d-ok { animation: d-ok2 6s cubic-bezier(.34,1.56,.64,1) infinite; }
+.scene.is-on .d-reply { animation: d-reply 6s ease infinite; }
+.scene.is-on .d-acts { animation: d-acts 6s ease infinite; }
+/* the chat's three dots blink now and then, the only hint that it can be tapped */
+.scene.is-on .d-app > .s-dot { animation: d-nudge 6s ease infinite; }
+.scene.is-on .d-app > .s-dot:nth-of-type(2) { animation-delay: .12s; }
+.scene.is-on .d-app > .s-dot:nth-of-type(3) { animation-delay: .24s; }
+
+@keyframes d-ask { 0%, 3% { opacity: 0; transform: translateY(5px); } 8%, 95% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@keyframes d-post { 0%, 9% { opacity: 0; transform: none; } 12% { opacity: 1; } 25% { opacity: 1; transform: translateX(108px); } 28%, 100% { opacity: 0; transform: translateX(112px); } }
+@keyframes d-glow { 0%, 14% { opacity: 0; } 18% { opacity: .9; } 26%, 100% { opacity: 0; } }
+@keyframes d-think { 0%, 26% { transform: none; } 30% { transform: scale(1.04); } 34%, 100% { transform: none; } }
+@keyframes d-orbit { to { transform: rotate(360deg); } }
+@keyframes d-call1 { 0%, 30% { stroke-dashoffset: 10; } 36%, 100% { stroke-dashoffset: -100; } }
+@keyframes d-call2 { 0%, 42% { stroke-dashoffset: 10; } 48%, 100% { stroke-dashoffset: -100; } }
+@keyframes d-call3 { 0%, 76% { stroke-dashoffset: 10; } 82%, 100% { stroke-dashoffset: -100; } }
+@keyframes d-hit1 { 0%, 35% { opacity: 0; } 37%, 46% { opacity: 1; } 52%, 100% { opacity: 0; } }
+@keyframes d-hit2 { 0%, 47% { opacity: 0; } 49%, 58% { opacity: 1; } 64%, 100% { opacity: 0; } }
+@keyframes d-hit3 { 0%, 81% { opacity: 0; } 83%, 90% { opacity: 1; } 95%, 100% { opacity: 0; } }
+@keyframes d-back1 { 0%, 38% { opacity: 0; transform: none; } 40% { opacity: 1; transform: none; } 50% { opacity: 1; transform: translateX(-100px); } 52%, 100% { opacity: 0; transform: translateX(-104px); } }
+@keyframes d-back2 { 0%, 50% { opacity: 0; transform: none; } 52% { opacity: 1; transform: none; } 62% { opacity: 1; transform: translateX(-100px); } 64%, 100% { opacity: 0; transform: translateX(-104px); } }
+@keyframes d-back3 { 0%, 70% { opacity: 0; transform: none; } 72% { opacity: 1; transform: none; } 82% { opacity: 1; transform: translateX(-100px); } 84%, 100% { opacity: 0; transform: translateX(-104px); } }
+@keyframes d-st1 { 0%, 50% { opacity: 0; } 53%, 95% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes d-st2 { 0%, 62% { opacity: 0; } 65%, 95% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes d-spin1 { 0%, 62% { opacity: 1; } 64%, 100% { opacity: 0; } }
+@keyframes d-spin2 { 0%, 82% { opacity: 1; } 84%, 100% { opacity: 0; } }
+@keyframes d-ok1 { 0%, 62% { opacity: 0; transform: scale(.4); } 66%, 100% { opacity: 1; transform: none; } }
+@keyframes d-ok2 { 0%, 82% { opacity: 0; transform: scale(.4); } 86%, 100% { opacity: 1; transform: none; } }
+@keyframes d-reply { 0%, 84% { opacity: 0; transform: translateY(5px); } 88%, 95% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@keyframes d-acts { 0%, 88% { opacity: 0; } 91%, 95% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes d-nudge { 0%, 84%, 92%, 100% { transform: none; } 88% { transform: scale(1.8); } }
+
+/* Tapping the chat: it opens to the whole picture and streams how December is going */
+.d-win { fill: var(--surface); stroke: var(--x-ink); stroke-width: 1.6; }
+.d-typing { opacity: 0; }
+.d-typing circle { fill: var(--muted); }
+.d-line { fill: var(--ink); font: 500 9px var(--mono); }
+.d-line.d-m { fill: var(--muted); }
+.d-now, .d-caret { fill: #e05bef; }
+.d-track { fill: color-mix(in srgb, var(--x-ink) 14%, transparent); }
+.scene .d-bar { fill: #e05bef; transform-origin: left center; transform: scaleX(var(--day, 0)); }
+.d-day { text-anchor: start; }
+.scene[data-play] .d-win { transform-origin: left top; animation: d-open .45s cubic-bezier(.2,.8,.2,1) backwards; }
+.scene[data-play] .d-story > :is(.s-dot, .d-sep) { animation: d-in .3s ease .3s backwards; }
+.scene[data-play] .d-q { animation: d-in .35s ease .5s backwards; }
+.scene[data-play] .d-typing { animation: d-typing 1.8s ease both; }
+.scene[data-play] .d-typing circle { animation: d-bob .6s ease-in-out infinite; }
+.scene[data-play] .d-typing circle:nth-child(2) { animation-delay: .15s; }
+.scene[data-play] .d-typing circle:nth-child(3) { animation-delay: .3s; }
+.scene[data-play] .d-line0 { animation: d-in .35s ease 1.7s backwards; }
+.scene[data-play] .d-line1 { animation: d-in .35s ease 2.2s backwards; }
+.scene[data-play] .d-line2 { animation: d-in .35s ease 2.7s backwards; }
+.scene[data-play] .d-line3 { animation: d-in .35s ease 3.2s backwards; }
+.scene[data-play] .d-line4 { animation: d-in .35s ease 3.7s backwards; }
+.scene[data-play] :is(.d-track, .d-day) { animation: d-in .35s ease 4.1s backwards; }
+.scene[data-play] .d-bar { animation: d-fill 1.1s ease-out 4.2s backwards; }
+.scene[data-play] .d-caret { animation: d-blink .8s steps(1) infinite; }
+
+@keyframes d-open { from { opacity: .4; transform: scale(.25, .88); } }
+@keyframes d-in { from { opacity: 0; transform: translateY(4px); } }
+@keyframes d-typing { 0%, 45% { opacity: 0; } 50%, 92% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes d-bob { 50% { transform: translateY(-2px); } }
+@keyframes d-blink { 50% { opacity: 0; } }
+@keyframes d-fill { from { transform: scaleX(0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .d-spin { opacity: 0; }
+}
+
 /* RESEARCH (capstone) — preview card that opens into a study panel; Thapar maroon and gold */
 .research, .study {
   --t-gold: #c08a1e;

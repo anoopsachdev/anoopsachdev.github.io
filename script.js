@@ -321,6 +321,29 @@ if (now) {
   now.addEventListener("mouseleave", () => { if (canHover.matches) after(250, () => show(null)); });
 }
 
+// Xebia scenes: one element inside each picture can be tapped to play what I learnt that month.
+// Tapping again, or anywhere on the picture while it plays, ends it early
+document.querySelectorAll(".scene").forEach((fig) => {
+  const tap = fig.querySelector(".tap");
+  if (!tap) return;
+  let timer;
+  const playing = () => fig.hasAttribute("data-play");
+  const stop = () => { clearTimeout(timer); fig.removeAttribute("data-play"); };
+  const play = () => {
+    stop();
+    void fig.getBoundingClientRect(); // so a replay starts from the beginning
+    fig.setAttribute("data-play", "");
+    timer = setTimeout(stop, Number(tap.dataset.ms) || 6500);
+  };
+  tap.addEventListener("click", (e) => { e.stopPropagation(); playing() ? stop() : play(); });
+  tap.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); playing() ? stop() : play(); }
+  });
+  fig.addEventListener("click", () => { if (playing()) stop(); });
+  new MutationObserver(() => { if (!fig.classList.contains("is-on")) stop(); })
+    .observe(fig, { attributes: true, attributeFilter: ["class"] });
+});
+
 // Xebia timeline: which months are done, which is now, and where today's dot sits all follow
 // today's date in India, so the card moves on its own. Edit the dates here.
 const FDE_PROGRAMME = {
@@ -364,6 +387,13 @@ const FDE_PROGRAMME = {
       s.li.style.setProperty("--fill", fill.toFixed(4));
       s.label.textContent = state === "done" ? `${s.month} · done`
         : state === "now" ? `${s.month} · now · day ${dayNo} of ${total}` : s.month;
+      // The month's own picture can show how far into it we are (December's chat does)
+      const scene = document.getElementById(`scene-${s.id}`), dayText = scene && scene.querySelector(".d-day");
+      if (scene) scene.style.setProperty("--day", fill.toFixed(4));
+      if (dayText) {
+        const len = days(a, b) + 1;
+        dayText.textContent = state === "done" ? `${s.month} · done` : state === "now" ? `day ${days(a, t) + 1} of ${len}` : "starts soon";
+      }
     });
     if (kickerText) kickerText.textContent = finished ? " Completed · Xebia" : " Currently · Xebia";
   };

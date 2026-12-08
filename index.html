@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=65">
+  <link rel="stylesheet" href="styles.css?v=67">
 </head>
 <body>
   <header class="nav">
@@ -210,40 +210,100 @@
             </figcaption>
           </figure>
           <figure class="scene" id="scene-dec">
-            <svg viewBox="0 0 600 140" role="img" aria-label="A React app sends a request through an API gateway to an AI service, which calls the order, stock and notification tools and streams its status back">
-              <g class="o-code">
-                <rect class="s-box" x="16" y="40" width="92" height="56" rx="8"/>
-                <circle class="s-dot" cx="27" cy="49" r="2.5"/><circle class="s-dot" cx="35" cy="49" r="2.5"/><circle class="s-dot" cx="43" cy="49" r="2.5"/>
-                <rect class="s-ln" x="26" y="60" width="52" height="5" rx="2.5"/>
-                <rect class="s-ln" x="26" y="70" width="40" height="5" rx="2.5"/>
-                <rect class="s-ln" x="26" y="80" width="62" height="5" rx="2.5"/>
+            <svg viewBox="0 0 600 140" role="img" aria-label="My resolution agent going full-stack: a customer asks the React chat to swap an order, the request goes through the API gateway to the FastAPI agent, which thinks, calls the order and inventory tools, and streams status updates back until it replies with Yes and No options. Receipt search with RAG comes next. Tap the chat to see how December is going">
+              <g class="s-main">
+                <!-- React chat: the customer's side; tapping it plays "how's December going?" -->
+                <g class="tap d-app" data-ms="7200" tabindex="0" role="button" aria-label="Open the chat: how's December going?">
+                  <rect class="s-box" x="10" y="10" width="146" height="104" rx="10"/>
+                  <circle class="s-dot" cx="21" cy="19" r="2.5"/><circle class="s-dot" cx="29" cy="19" r="2.5"/><circle class="s-dot" cx="37" cy="19" r="2.5"/>
+                  <path class="d-sep" d="M10 27 H156"/>
+                  <g class="s-pkt d-ask"><rect x="58" y="33" width="92" height="15" rx="7.5"/><text x="104" y="43.5">swap order #A12</text></g>
+                  <g class="d-st d-st1">
+                    <circle class="d-spin" cx="21" cy="59" r="3"/>
+                    <g class="d-ok"><circle cx="21" cy="59" r="3.4"/><path class="s-check" d="M19.4 59 L20.6 60.2 L22.8 57.8"/></g>
+                    <text class="d-t d-m" x="29" y="62">checking order</text>
+                  </g>
+                  <g class="d-st d-st2">
+                    <circle class="d-spin" cx="21" cy="72" r="3"/>
+                    <g class="d-ok"><circle cx="21" cy="72" r="3.4"/><path class="s-check" d="M19.4 72 L20.6 73.2 L22.8 70.8"/></g>
+                    <text class="d-t d-m" x="29" y="75">checking stock</text>
+                  </g>
+                  <g class="d-reply"><rect class="s-note" x="16" y="81" width="106" height="15" rx="7.5"/><text class="d-t" x="23" y="91.5">In stock. Swap it?</text></g>
+                  <g class="d-acts">
+                    <rect class="s-btn--go" x="16" y="99" width="30" height="10" rx="5"/><text class="d-t d-w" x="31" y="106.6">Yes</text>
+                    <rect class="s-btn" x="50" y="99" width="26" height="10" rx="5"/><text class="d-t d-m" x="63" y="106.6">No</text>
+                  </g>
+                </g>
+                <!-- the request goes out on the top lane; status streams back on the bottom one -->
+                <path class="s-lane" d="M156 50 H306"/>
+                <path class="s-lane" d="M306 86 H156"/>
+                <g class="s-pkt d-post"><rect x="158" y="43" width="36" height="14" rx="7"/><text x="176" y="53.5">POST</text></g>
+                <g class="s-pkt s-pkt--back d-back d-back1"><rect x="262" y="79" width="40" height="14" rx="7"/><text x="282" y="89.5">status</text></g>
+                <g class="s-pkt s-pkt--back d-back d-back2"><rect x="262" y="79" width="40" height="14" rx="7"/><text x="282" y="89.5">status</text></g>
+                <g class="s-pkt s-pkt--back d-back d-back3"><rect x="262" y="79" width="40" height="14" rx="7"/><text x="282" y="89.5">reply</text></g>
+                <!-- API gateway: everything passes through it, React never talks to Python directly -->
+                <g class="d-gate">
+                  <path class="d-glow" d="M192 44 Q213 18 234 44"/>
+                  <path class="s-box" d="M190 104 V44 Q213 16 236 44 V104 H228 V48 Q213 28 198 48 V104 Z"/>
+                  <circle class="d-key" cx="213" cy="35" r="2.2"/>
+                </g>
+                <!-- FastAPI agent: the ReAct loop of think, act, observe -->
+                <g class="d-ai">
+                  <rect class="s-box" x="306" y="30" width="112" height="76" rx="12"/>
+                  <circle class="d-ring" cx="362" cy="70" r="19"/>
+                  <text class="d-tiny" x="362" y="46">think</text>
+                  <text class="d-tiny" x="393" y="96">act</text>
+                  <text class="d-tiny" x="331" y="96">observe</text>
+                  <text class="d-core" x="362" y="74.5">AI</text>
+                  <g class="d-orbit"><circle cx="362" cy="51" r="3"/></g>
+                </g>
+                <!-- the tools it calls; receipt search with RAG is next -->
+                <path class="s-lane" d="M418 68 C430 68 428 35 440 35"/>
+                <path class="s-lane" d="M418 68 C430 68 428 57 440 57"/>
+                <path class="s-lane" d="M418 68 C430 68 428 79 440 79"/>
+                <path class="s-lane" d="M418 68 C430 68 428 101 440 101"/>
+                <path class="d-call d-call1" pathLength="100" d="M418 68 C430 68 428 35 440 35"/>
+                <path class="d-call d-call2" pathLength="100" d="M418 68 C430 68 428 57 440 57"/>
+                <path class="d-call d-call3" pathLength="100" d="M418 68 C430 68 428 79 440 79"/>
+                <g class="d-tools">
+                  <rect class="s-box" x="440" y="26" width="150" height="18" rx="6"/>
+                  <rect class="s-box" x="440" y="48" width="150" height="18" rx="6"/>
+                  <rect class="s-box" x="440" y="70" width="150" height="18" rx="6"/>
+                  <rect class="s-box d-next" x="440" y="92" width="150" height="18" rx="6"/>
+                  <rect class="d-hit d-hit1" x="440" y="26" width="150" height="18" rx="6"/>
+                  <rect class="d-hit d-hit2" x="440" y="48" width="150" height="18" rx="6"/>
+                  <rect class="d-hit d-hit3" x="440" y="70" width="150" height="18" rx="6"/>
+                  <g class="d-ico"><rect x="448" y="30" width="12" height="10" rx="1.5"/><path d="M448 34 H460 M454 30 V34"/></g>
+                  <g class="d-ico"><rect x="448" y="51" width="12" height="12" rx="1.5"/><path d="M448 55 H460 M448 59 H460"/></g>
+                  <g class="d-ico"><path d="M454 73.5 c-3 0 -4.5 2.4 -4.5 5 v3 l-1.5 2 h12 l-1.5 -2 v-3 c0 -2.6 -1.5 -5 -4.5 -5 z"/><circle cx="454" cy="85.6" r="1"/></g>
+                  <g class="d-ico d-ico--next"><path d="M449 95 h7 l3 3 v9 h-10 z"/><circle cx="459" cy="104" r="2.6"/><path d="M461 106 l2 2"/></g>
+                  <text class="d-tool" x="468" y="38.5">order</text>
+                  <text class="d-tool" x="468" y="60.5">inventory</text>
+                  <text class="d-tool" x="468" y="82.5">notify</text>
+                  <text class="d-tool d-m" x="468" y="104.5">receipt RAG</text>
+                  <text class="d-tiny d-tag" x="584" y="104">next</text>
+                </g>
+                <text class="s-lbl" x="83" y="132">React chat</text>
+                <text class="s-lbl" x="213" y="132">API gateway</text>
+                <text class="s-lbl" x="362" y="132">FastAPI agent</text>
+                <text class="s-lbl" x="515" y="132">Tools + RAG</text>
               </g>
-              <path class="s-lane" d="M116 58 H204"/>
-              <path class="s-lane" d="M116 80 H204"/>
-              <g class="s-pkt o-get"><rect x="116" y="51" width="36" height="14" rx="7"/><text x="134" y="61.5">POST</text></g>
-              <g class="s-pkt o-post"><rect x="116" y="51" width="36" height="14" rx="7"/><text x="134" y="61.5">JSON</text></g>
-              <g class="s-pkt s-pkt--back o-json"><rect x="172" y="73" width="32" height="14" rx="7"/><text x="188" y="83.5">{ }</text></g>
-              <rect class="s-box" x="212" y="40" width="80" height="56" rx="10"/>
-              <rect class="s-ln" x="226" y="56" width="52" height="5" rx="2.5"/>
-              <rect class="s-ln" x="226" y="66" width="52" height="5" rx="2.5"/>
-              <rect class="s-ln" x="226" y="76" width="52" height="5" rx="2.5"/>
-              <path class="s-flow" d="M300 68 H340"/>
-              <g class="o-ai">
-                <rect class="s-box" x="348" y="40" width="80" height="56" rx="12"/>
-                <text class="s-ai" x="388" y="73">AI</text>
-                <rect class="o-rank o-rank1" x="370" y="83" width="36" height="3" rx="1.5"/>
+              <!-- Tapping the chat: it opens up and streams how December is going -->
+              <g class="s-story d-story" aria-hidden="true">
+                <rect class="d-win" x="8" y="4" width="584" height="118" rx="12"/>
+                <circle class="s-dot" cx="21" cy="14" r="2.5"/><circle class="s-dot" cx="29" cy="14" r="2.5"/><circle class="s-dot" cx="37" cy="14" r="2.5"/>
+                <path class="d-sep d-sep--win" d="M8 23 H592"/>
+                <g class="s-pkt d-q"><rect x="416" y="29" width="166" height="16" rx="8"/><text x="499" y="40">how's December going?</text></g>
+                <g class="d-typing"><circle cx="24" cy="44" r="2.2"/><circle cx="31" cy="44" r="2.2"/><circle cx="38" cy="44" r="2.2"/></g>
+                <text class="d-line d-line0 d-m" x="20" y="57">status: streaming<tspan class="d-caret"> ▍</tspan></text>
+                <text class="d-line d-line1" x="20" y="70"><tspan class="d-now">●</tspan> my agent going full-stack: React → API gateway → FastAPI</text>
+                <text class="d-line d-line2" x="20" y="82"><tspan class="d-now">●</tspan> mapping 5 user journeys and a JSON contract for the chat</text>
+                <text class="d-line d-line3" x="20" y="94"><tspan class="d-now">●</tspan> production basics: rate limits, Redis session cache, CDNs</text>
+                <text class="d-line d-line4 d-m" x="20" y="106">○ next: RAG · tests to 80% coverage · capstone defence</text>
+                <rect class="d-track" x="20" y="111" width="330" height="4" rx="2"/>
+                <rect class="d-bar" x="20" y="111" width="330" height="4" rx="2"/>
+                <text class="d-tiny d-day" x="358" y="115.5">December</text>
               </g>
-              <path class="s-flow" d="M436 68 H470"/>
-              <rect class="s-box" x="478" y="32" width="106" height="20" rx="6"/>
-              <rect class="s-box" x="478" y="58" width="106" height="20" rx="6"/>
-              <rect class="s-box" x="478" y="84" width="106" height="20" rx="6"/>
-              <text class="s-lbl" x="531" y="46">order</text>
-              <text class="s-lbl" x="531" y="72">inventory</text>
-              <text class="s-lbl" x="531" y="98">notify</text>
-              <text class="s-lbl" x="62" y="132">React</text>
-              <text class="s-lbl" x="252" y="132">API gateway</text>
-              <text class="s-lbl" x="388" y="132">AI service</text>
-              <text class="s-lbl" x="531" y="132">Tools</text>
             </svg>
             <figcaption>
               <!-- update after full-stack build / capstone defence -->
@@ -1027,6 +1087,6 @@
     </nav>
   </footer>
 
-  <script src="script.js?v=39"></script>
+  <script src="script.js?v=41"></script>
 </body>
 </html>
