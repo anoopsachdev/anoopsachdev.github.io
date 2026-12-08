@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=64">
+  <link rel="stylesheet" href="styles.css?v=65">
 </head>
 <body>
   <header class="nav">
@@ -91,13 +91,18 @@
             <em class="track__cue" aria-hidden="true">See it <i class="track__arrow">→</i></em>
           </button>
         </li>
-        <li class="is-now">
+        <li class="is-done">
           <button class="track__btn" type="button" aria-expanded="false" aria-controls="scene-nov">
-            <span>November · now</span><b>Client brief to MVP</b><small>AI MVP pitched · first AI agent</small>
+            <span>November · done</span><b>Client brief to MVP</b><small>MVP pitched · agent built and optimised</small>
             <em class="track__cue" aria-hidden="true">See it <i class="track__arrow">→</i></em>
           </button>
         </li>
-        <li><span>December</span><b>Production &amp; capstone</b><small>Hardening, monitoring, panel defence</small></li>
+        <li class="is-now">
+          <button class="track__btn" type="button" aria-expanded="false" aria-controls="scene-dec">
+            <span>December · now</span><b>Production &amp; capstone</b><small>Hardening, monitoring, panel defence</small>
+            <em class="track__cue" aria-hidden="true">See it <i class="track__arrow">→</i></em>
+          </button>
+        </li>
         <li class="now__stage" role="none">
         <div>
           <figure class="scene" id="scene-oct">
@@ -198,11 +203,54 @@
             </svg>
             <figcaption>
               <ul>
-                <li>Turned a client brief into user stories</li>
-                <li>Designed an AI home-security MVP for NRIs</li>
-                <li>Prioritised features, mapped flow and architecture</li>
-                <li>Pitched to Xebia leadership, handled live Q&amp;A</li>
-                <li>Built a tool-using AI agent that decides exchange vs refund, with guardrails (<a href="https://github.com/anoopsachdev/resolution-agent" target="_blank" rel="noopener">code&nbsp;↗</a>)</li>
+                <li>Pitched Chowki, an AI home-security MVP, to Xebia leadership</li>
+                <li>Built a tool-using agent that decides exchange vs refund, with guardrails (<a href="https://github.com/anoopsachdev/resolution-agent" target="_blank" rel="noopener">code&nbsp;↗</a>)</li>
+                <li>Cut its input tokens 42% and made it 3× faster with caching and parallel calls</li>
+              </ul>
+            </figcaption>
+          </figure>
+          <figure class="scene" id="scene-dec">
+            <svg viewBox="0 0 600 140" role="img" aria-label="A React app sends a request through an API gateway to an AI service, which calls the order, stock and notification tools and streams its status back">
+              <g class="o-code">
+                <rect class="s-box" x="16" y="40" width="92" height="56" rx="8"/>
+                <circle class="s-dot" cx="27" cy="49" r="2.5"/><circle class="s-dot" cx="35" cy="49" r="2.5"/><circle class="s-dot" cx="43" cy="49" r="2.5"/>
+                <rect class="s-ln" x="26" y="60" width="52" height="5" rx="2.5"/>
+                <rect class="s-ln" x="26" y="70" width="40" height="5" rx="2.5"/>
+                <rect class="s-ln" x="26" y="80" width="62" height="5" rx="2.5"/>
+              </g>
+              <path class="s-lane" d="M116 58 H204"/>
+              <path class="s-lane" d="M116 80 H204"/>
+              <g class="s-pkt o-get"><rect x="116" y="51" width="36" height="14" rx="7"/><text x="134" y="61.5">POST</text></g>
+              <g class="s-pkt o-post"><rect x="116" y="51" width="36" height="14" rx="7"/><text x="134" y="61.5">JSON</text></g>
+              <g class="s-pkt s-pkt--back o-json"><rect x="172" y="73" width="32" height="14" rx="7"/><text x="188" y="83.5">{ }</text></g>
+              <rect class="s-box" x="212" y="40" width="80" height="56" rx="10"/>
+              <rect class="s-ln" x="226" y="56" width="52" height="5" rx="2.5"/>
+              <rect class="s-ln" x="226" y="66" width="52" height="5" rx="2.5"/>
+              <rect class="s-ln" x="226" y="76" width="52" height="5" rx="2.5"/>
+              <path class="s-flow" d="M300 68 H340"/>
+              <g class="o-ai">
+                <rect class="s-box" x="348" y="40" width="80" height="56" rx="12"/>
+                <text class="s-ai" x="388" y="73">AI</text>
+                <rect class="o-rank o-rank1" x="370" y="83" width="36" height="3" rx="1.5"/>
+              </g>
+              <path class="s-flow" d="M436 68 H470"/>
+              <rect class="s-box" x="478" y="32" width="106" height="20" rx="6"/>
+              <rect class="s-box" x="478" y="58" width="106" height="20" rx="6"/>
+              <rect class="s-box" x="478" y="84" width="106" height="20" rx="6"/>
+              <text class="s-lbl" x="531" y="46">order</text>
+              <text class="s-lbl" x="531" y="72">inventory</text>
+              <text class="s-lbl" x="531" y="98">notify</text>
+              <text class="s-lbl" x="62" y="132">React</text>
+              <text class="s-lbl" x="252" y="132">API gateway</text>
+              <text class="s-lbl" x="388" y="132">AI service</text>
+              <text class="s-lbl" x="531" y="132">Tools</text>
+            </svg>
+            <figcaption>
+              <!-- update after full-stack build / capstone defence -->
+              <ul>
+                <li>Taking my agent full-stack: React → API gateway → FastAPI</li>
+                <li>Mapping user journeys and a JSON contract with streaming status</li>
+                <li>Next: RAG, end-to-end tests, then a live capstone defence</li>
               </ul>
             </figcaption>
           </figure>
@@ -424,6 +472,30 @@
                 </div>
               </div>
             </article>
+            <!-- Resolution Agent card: hidden until the project has its final name. Remove this comment wrapper to show it again.
+            <article class="project" data-tags="ml swe">
+              <div class="project__card">
+                <div class="project__meta"><span class="tag">ML · SWE</span><span class="stack">Python · ReAct · Claude API · pytest</span></div>
+                <h3><button class="project__open" type="button" aria-haspopup="dialog" aria-controls="story-resolution-agent">Resolution Agent</button> <em>An agent that acts, not just chats</em></h3>
+                <p class="project__what">A Python agent that reads an order, checks stock and decides exchange or refund by itself, then tells the customer.</p>
+                <div class="project__more" id="p-resolution-agent-more">
+                  <div>
+                    <p class="project__why">Built in Xebia’s FDE Launchpad to learn how agents take real actions safely.</p>
+                    <ul class="bullets">
+                      <li>Four typed tools, a whitelisted dispatcher and a 5-step cap that hands off to a human.</li>
+                      <li>Optimised: <b>42%</b> fewer input tokens, <b>3×</b> faster on parallel lookups, <b>80%</b> cache hits, 28 tests passing.</li>
+                    </ul>
+                  </div>
+                </div>
+                <div class="project__foot">
+                  <button class="project__cue" type="button" data-story="story-resolution-agent" aria-haspopup="dialog">Read the story <span class="project__arrow">→</span></button>
+                  <div class="project__links">
+                    <a href="https://github.com/anoopsachdev/resolution-agent" target="_blank" rel="noopener">Code ↗</a>
+                  </div>
+                </div>
+              </div>
+            </article>
+            -->
           </div>
           <div class="projects__col">
             <article class="project" data-tags="ds ml">
@@ -892,6 +964,59 @@
     </div>
   </dialog>
 
+  <dialog class="story" id="story-resolution-agent" aria-labelledby="story-resolution-agent-title">
+    <div class="story__scroll">
+      <header class="story__head">
+        <p class="story__kicker">ML · SWE</p>
+        <h2 class="story__title" id="story-resolution-agent-title">Resolution Agent</h2>
+        <p class="story__sub">An agent that acts, not just chats</p>
+        <button class="story__close" type="button" aria-label="Close">×</button>
+      </header>
+      <div class="story__body">
+        <svg class="story__curve" aria-hidden="true"><path class="story__track"/><path class="story__line"/></svg>
+        <ol class="story__beats">
+          <li class="beat" data-loss=".8">
+            <span class="beat__tag">Why I built it</span>
+            <p>It was an assignment in Xebia’s FDE Launchpad. Chatbots that answer questions are easy to build. I wanted to learn how an agent can take <b>real actions</b>, like issuing a refund, without doing something it shouldn’t.</p>
+          </li>
+          <li class="beat" data-loss=".66">
+            <span class="beat__tag">How it works</span>
+            <figure class="beat__chart pv" role="img" aria-label="A customer request goes to the model, which calls a tool, reads the result and answers">
+              <div class="pv-flow" aria-hidden="true">
+                <span>Ask</span><span>Model</span><span>Tool</span><span>Result</span><span>Answer</span>
+                <b class="pv-dot"></b>
+              </div>
+              <figcaption>The model loops through tools until it can give a final answer</figcaption>
+            </figure>
+            <p>It has four tools, <b>lookup_order</b>, <b>check_inventory</b>, <b>process_refund</b> and <b>send_notification</b>, each with a typed schema. A dispatcher only runs tools on a whitelist. The loop resends the full message history each turn until the model gives a final answer. It runs offline with a stand-in model, or with Claude through the API.</p>
+          </li>
+          <li class="beat" data-loss=".95">
+            <span class="beat__tag">Where it fought back</span>
+            <p>My first version had five tools and extras the brief never asked for.</p>
+            <p class="beat__fix">I trimmed it to the four specified tools and tightened the loop to at most 5 steps, after which it hands off to a human.</p>
+          </li>
+          <li class="beat" data-loss=".55">
+            <span class="beat__tag">One more snag</span>
+            <p>The system prompt and tool schemas are sent again on every turn, so each extra step cost more tokens than the last.</p>
+            <p class="beat__fix">That led to an optimisation pass: compact prompts and schemas, pruned payloads, parallel tool calls and a cache.</p>
+          </li>
+          <li class="beat beat--result" data-loss=".12">
+            <span class="beat__tag">Where it landed</span>
+            <div class="beat__stats">
+              <div><b>42%</b><span>fewer input tokens</span></div>
+              <div><b>3×</b><span>faster on parallel lookups and batches</span></div>
+              <div><b>80%</b><span>cache hits on repeat queries</span></div>
+            </div>
+            <p>All 4 acceptance scenarios pass and 28 tests are green, with the same decisions as before the optimisation.</p>
+          </li>
+        </ol>
+      </div>
+      <footer class="story__foot">
+        <a href="https://github.com/anoopsachdev/resolution-agent" target="_blank" rel="noopener">Read the code ↗</a>
+      </footer>
+    </div>
+  </dialog>
+
   <footer class="footer">
     <p>© <span id="year"></span> Anoop Singh Sachdev</p>
     <nav class="footer__links" aria-label="Footer">
@@ -902,6 +1027,6 @@
     </nav>
   </footer>
 
-  <script src="script.js?v=38"></script>
+  <script src="script.js?v=39"></script>
 </body>
 </html>

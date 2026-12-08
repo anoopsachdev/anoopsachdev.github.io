@@ -162,6 +162,15 @@ p, dd, .skills p { text-wrap: pretty; }
 .track small { display: block; font-size: 13.5px; color: var(--muted); margin-top: 2px; }
 .track > li:not(.is-now):not(.is-done):not(.now__stage) b { color: var(--muted); }
 @keyframes now-pulse { 50% { box-shadow: 0 0 0 8px color-mix(in srgb, #e05bef 0%, transparent); } }
+/* The current month fills up to today (--fill, set by script.js from the date in India), and the dot sits at today */
+.track > li.is-now { border-image: none; }
+.track > li.is-now::after {
+  content: ""; position: absolute; top: -2px; left: 0; height: 2px; width: calc(var(--fill, 0) * 100%); background: var(--x-grad);
+}
+.track > li.is-now::before { left: clamp(0px, calc(var(--fill, 0) * 100% - 6px), calc(100% - 12px)); }
+.track.is-live > li.is-now::before { transition: left .9s cubic-bezier(.22,1,.36,1); }
+.track.is-live > li.is-now::after { transition: width .9s cubic-bezier(.22,1,.36,1); }
+@media (prefers-reduced-motion: reduce) { .track.is-live > li.is-now::before, .track.is-live > li.is-now::after { transition: none; } }
 
 /* October and November are buttons: a click or tap plays that month's scene below */
 .track__btn {
@@ -850,6 +859,7 @@ html.story-open { overflow: hidden; }
   .track > li:nth-child(3) { order: 5; }
   .track > li.now__stage { order: 2; margin-top: -18px; }
   .now[data-scene="scene-nov"] .track > li.now__stage { order: 4; }
+  .now[data-scene="scene-dec"] .track > li.now__stage { order: 6; }
   .projects, .skills { grid-template-columns: 1fr; }
   .projects__cols { grid-template-columns: 1fr; }
   .projects__col { display: contents; }
@@ -857,6 +867,7 @@ html.story-open { overflow: hidden; }
   .projects__col:last-child > .project:nth-child(1) { order: 2; }
   .projects__col:first-child > .project:nth-child(2) { order: 3; }
   .projects__col:last-child > .project:nth-child(2) { order: 4; }
+  .projects__col:first-child > .project:nth-child(3) { order: 5; }
   .mini, .certs { grid-template-columns: 1fr 1fr; }
   .gallery { grid-template-columns: 1fr 1fr; grid-template-rows: 260px 200px 200px; }
   .g1, .g2, .g3, .g4, .g5 { grid-column: span 1; }

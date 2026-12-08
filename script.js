@@ -321,6 +321,59 @@ if (now) {
   now.addEventListener("mouseleave", () => { if (canHover.matches) after(250, () => show(null)); });
 }
 
+// Xebia timeline: which months are done, which is now, and where today's dot sits all follow
+// today's date in India, so the card moves on its own. Edit the dates here.
+const FDE_PROGRAMME = {
+  start: '2026-10-01',   // TODO Anoop: confirm actual start date
+  end:   '2026-12-31',   // TODO Anoop: confirm actual end / capstone defence date
+  stages: [
+    { id: 'oct', start: '2026-10-01', end: '2026-10-31' },
+    { id: 'nov', start: '2026-11-01', end: '2026-11-30' },
+    { id: 'dec', start: '2026-12-01', end: '2026-12-31' },
+  ],
+};
+(() => {
+  const track = document.querySelector(".now .track");
+  if (!track) return;
+  const DAY = 864e5;
+  const isDate = (s) => /^\d{4}-\d{2}-\d{2}$/.test(s || "") && !Number.isNaN(Date.parse(`${s}T00:00:00Z`));
+  const utc = (s) => Date.parse(`${s}T00:00:00Z`);
+  const days = (a, b) => Math.round((b - a) / DAY);
+  // Today's calendar date in India, whatever the visitor's own timezone. ?today=YYYY-MM-DD tests another day
+  const fmt = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata", year: "numeric", month: "2-digit", day: "2-digit" });
+  const testDay = new URLSearchParams(location.search).get("today");
+  const today = () => (isDate(testDay) ? testDay : fmt.format(new Date()));
+
+  const stages = FDE_PROGRAMME.stages.map((s) => {
+    const btn = track.querySelector(`[aria-controls="scene-${s.id}"]`);
+    const li = btn && btn.closest("li"), label = btn && btn.querySelector("span");
+    return li && label ? { ...s, li, label, month: label.textContent.split(" · ")[0] } : null;
+  }).filter(Boolean);
+  const kicker = document.querySelector(".now .kicker");
+  const kickerText = kicker && [...kicker.childNodes].find((n) => n.nodeType === 3 && n.textContent.trim());
+
+  const update = () => {
+    const t = utc(today()), start = utc(FDE_PROGRAMME.start), end = utc(FDE_PROGRAMME.end);
+    const total = days(start, end) + 1, dayNo = days(start, t) + 1, finished = t > end;
+    stages.forEach((s) => {
+      const a = utc(s.start), b = utc(s.end);
+      const state = finished || t > b ? "done" : t >= a ? "now" : "next";
+      const fill = state === "done" ? 1 : state === "now" ? (days(a, t) + 1) / (days(a, b) + 1) : 0;
+      s.li.classList.toggle("is-done", state === "done");
+      s.li.classList.toggle("is-now", state === "now");
+      s.li.style.setProperty("--fill", fill.toFixed(4));
+      s.label.textContent = state === "done" ? `${s.month} · done`
+        : state === "now" ? `${s.month} · now · day ${dayNo} of ${total}` : s.month;
+    });
+    if (kickerText) kickerText.textContent = finished ? " Completed · Xebia" : " Currently · Xebia";
+  };
+  update();
+  // Transitions start after the first paint, so the dot doesn't slide in on load
+  requestAnimationFrame(() => requestAnimationFrame(() => track.classList.add("is-live")));
+  // A tab left open overnight rolls over at Indian midnight once it's looked at again
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") update(); });
+})();
+
 // Cue hints play once per page load, the first time a card is mostly on screen;
 // a project whose story the visitor has already opened doesn't hint again
 const cueWatch = new IntersectionObserver((entries) => {
