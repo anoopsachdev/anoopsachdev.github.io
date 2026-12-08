@@ -387,6 +387,13 @@ const FDE_PROGRAMME = {
       s.li.style.setProperty("--fill", fill.toFixed(4));
       s.label.textContent = state === "done" ? `${s.month} · done`
         : state === "now" ? `${s.month} · now · day ${dayNo} of ${total}` : s.month;
+      // The month's own picture can show how far into it we are (December's chat does)
+      const scene = document.getElementById(`scene-${s.id}`), dayText = scene && scene.querySelector(".d-day");
+      if (scene) scene.style.setProperty("--day", fill.toFixed(4));
+      if (dayText) {
+        const len = days(a, b) + 1;
+        dayText.textContent = state === "done" ? `${s.month} · done` : state === "now" ? `day ${days(a, t) + 1} of ${len}` : "starts soon";
+      }
     });
     if (kickerText) kickerText.textContent = finished ? " Completed · Xebia" : " Currently · Xebia";
   };
