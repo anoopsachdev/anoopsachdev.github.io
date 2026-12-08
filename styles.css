@@ -307,7 +307,7 @@ p, dd, .skills p { text-wrap: pretty; }
 .scene .tap { cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; }
 .scene .tap:focus-visible > .s-box:first-child { stroke-width: 2.6; }
 .scene .s-main > * { transition: opacity .3s; }
-.scene[data-play] .s-main > :not(.tap) { opacity: .1; }
+.scene[data-play] .s-main > :not(.tap) { opacity: .1; animation: none; }
 .s-story { opacity: 0; pointer-events: none; transition: opacity .3s; }
 .scene[data-play] .s-story { opacity: 1; pointer-events: auto; cursor: pointer; }
 
