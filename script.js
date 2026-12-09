@@ -24,12 +24,61 @@ filterButtons.forEach((btn) => btn.addEventListener("click", () => {
   projects.forEach((p) => { p.hidden = f !== "all" && !p.dataset.tags.split(" ").includes(f); });
 }));
 
-// Hero photo stack: clicking brings the back photo forward
-const deck = document.querySelector(".stack__deck");
-if (deck) {
-  const cards = [...deck.querySelectorAll(".stack__card")];
-  deck.addEventListener("click", () => {
-    cards.forEach((c) => { c.dataset.pos = (Number(c.dataset.pos) + cards.length - 1) % cards.length; });
+// Hero photos: one frame, three photos. Tap or click the photo for the next one,
+// pick one with the dots, swipe on touch screens, or use the arrow keys
+const shots = document.querySelector(".shots");
+if (shots) {
+  const imgs = [...shots.querySelectorAll(".shots__img")];
+  const dots = [...shots.querySelectorAll(".shots__dots button")];
+  const cap = shots.querySelector(".shots__cap");
+  const frame = shots.querySelector(".shots__frame");
+  let current = 0, prevTimer;
+
+  const show = (i) => {
+    i = (i + imgs.length) % imgs.length;
+    if (i === current) return;
+    clearTimeout(prevTimer);
+    imgs.forEach((img) => img.classList.remove("is-prev"));
+    // The outgoing photo stays opaque underneath until the new one has fully faded in
+    imgs[current].classList.replace("is-active", "is-prev");
+    imgs[i].classList.add("is-active");
+    prevTimer = setTimeout(() => imgs.forEach((img) => img.classList.remove("is-prev")), 750);
+    imgs.forEach((img, n) => img.setAttribute("aria-hidden", String(n !== i)));
+    dots.forEach((d, n) => d.setAttribute("aria-current", String(n === i)));
+    cap.innerHTML = `<b>0${i + 1}</b> ${imgs[i].dataset.caption}`;
+    cap.classList.remove("is-swapping");
+    void cap.offsetWidth;
+    cap.classList.add("is-swapping");
+    current = i;
+  };
+
+  let swiped = false;
+  shots.querySelector(".shots__next").addEventListener("click", () => {
+    if (swiped) { swiped = false; return; }
+    show(current + 1);
+  });
+  dots.forEach((d, n) => d.addEventListener("click", () => show(n)));
+  shots.addEventListener("keydown", (e) => {
+    const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (!step) return;
+    e.preventDefault();
+    // From a dot, move relative to that dot and take focus along, like a tab list
+    const onDot = dots.indexOf(document.activeElement);
+    show((onDot >= 0 ? onDot : current) + step);
+    if (onDot >= 0) dots[current].focus();
+  });
+
+  // Swipe left for the next photo, right for the previous; vertical scrolling is left alone
+  let startX = 0, startY = 0;
+  frame.addEventListener("touchstart", (e) => {
+    startX = e.touches[0].clientX; startY = e.touches[0].clientY;
+  }, { passive: true });
+  frame.addEventListener("touchend", (e) => {
+    const dx = e.changedTouches[0].clientX - startX, dy = e.changedTouches[0].clientY - startY;
+    if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy)) return;
+    swiped = true;
+    setTimeout(() => { swiped = false; }, 400);
+    show(current + (dx < 0 ? 1 : -1));
   });
 }
 
