@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=70">
+  <link rel="stylesheet" href="styles.css?v=71">
 </head>
 <body>
   <header class="nav">
@@ -105,11 +105,13 @@
         </li>
         <li class="now__stage" role="none">
         <div>
-          <figure class="scene" id="scene-oct">
-            <svg viewBox="0 0 600 140" role="img" aria-label="Code is packed into a Docker container, shipped to an auto-scaling cloud, and talks to the Gemini API with GET and POST requests">
+          <figure class="scene has-beats" id="scene-oct">
+            <div class="scene__pic">
+            <svg viewBox="0 0 600 140" role="img" aria-label="Code is packed into a Docker container, shipped to an auto-scaling cloud, and talks to the Gemini API with GET and POST requests. Tap the whale to watch it ship my October, step by step">
               <defs>
                 <linearGradient id="x-grad" x1="0" x2="1"><stop offset="0" stop-color="#ff6d73"/><stop offset=".55" stop-color="#e05bef"/><stop offset="1" stop-color="#6a00ff"/></linearGradient>
               </defs>
+              <g class="s-main">
               <g class="o-code">
                 <rect class="s-box" x="20" y="40" width="80" height="56" rx="8"/>
                 <circle class="s-dot" cx="31" cy="49" r="2.5"/><circle class="s-dot" cx="39" cy="49" r="2.5"/><circle class="s-dot" cx="47" cy="49" r="2.5"/>
@@ -117,35 +119,74 @@
                 <rect class="s-ln" x="38" y="70" width="36" height="5" rx="2.5"/>
                 <rect class="s-ln" x="38" y="80" width="50" height="5" rx="2.5"/>
               </g>
-              <path class="s-flow" d="M108 68 H150"/>
-              <g class="o-whale">
-                <g class="o-boxes">
-                  <rect x="176" y="60" width="11" height="11" rx="1.5"/><rect x="189" y="60" width="11" height="11" rx="1.5"/><rect x="202" y="60" width="11" height="11" rx="1.5"/><rect x="215" y="60" width="11" height="11" rx="1.5"/>
-                  <rect x="189" y="47" width="11" height="11" rx="1.5"/><rect x="202" y="47" width="11" height="11" rx="1.5"/>
-                  <rect x="202" y="34" width="11" height="11" rx="1.5"/>
+              <path class="s-flow w-f1" d="M108 68 H150"/>
+              <!-- the whale can be tapped: it stays put and does the shipping, one step of October at a time -->
+              <g class="tap w-tap" data-beats="2400,2400,2200,2500,3400" tabindex="0" role="button" aria-label="Tap the whale: watch it ship what I learnt in October">
+                <rect class="w-hit" x="158" y="26" width="122" height="84" rx="10"/>
+                <g class="w-body">
+                <g class="o-whale">
+                  <g class="o-boxes">
+                    <rect x="176" y="60" width="11" height="11" rx="1.5"/><rect x="189" y="60" width="11" height="11" rx="1.5"/><rect x="202" y="60" width="11" height="11" rx="1.5"/><rect x="215" y="60" width="11" height="11" rx="1.5"/>
+                    <rect x="189" y="47" width="11" height="11" rx="1.5"/><rect x="202" y="47" width="11" height="11" rx="1.5"/>
+                    <rect x="202" y="34" width="11" height="11" rx="1.5"/>
+                  </g>
+                  <path class="s-whale" d="M164 73 H250 C256 73 260 68 261 61 C265 65 270 65 275 61 C273 68 268 72 262 74 C260 92 240 104 206 104 C180 104 164 92 164 73 Z"/>
+                  <circle class="s-eye" cx="180" cy="84" r="2.5"/>
+                  <path class="w-wink" d="M176.5 85 q3.5 -3.6 7 0"/>
+                  <ellipse class="w-blush" cx="191" cy="91" rx="4" ry="2.2"/>
                 </g>
-                <path class="s-whale" d="M164 73 H250 C256 73 260 68 261 61 C265 65 270 65 275 61 C273 68 268 72 262 74 C260 92 240 104 206 104 C180 104 164 92 164 73 Z"/>
-                <circle class="s-eye" cx="180" cy="84" r="2.5"/>
+                </g>
+                <g class="s-glint" aria-hidden="true">
+                  <path d="M234 26 c.6 3 1.4 3.8 4.4 4.4 c-3 .6 -3.8 1.4 -4.4 4.4 c-.6 -3 -1.4 -3.8 -4.4 -4.4 c3 -.6 3.8 -1.4 4.4 -4.4 z"/>
+                  <path class="s-glint2" d="M241 34 c.35 1.7 .8 2.15 2.5 2.5 c-1.7 .35 -2.15 .8 -2.5 2.5 c-.35 -1.7 -.8 -2.150 -2.5 -2.5 c1.7 -.35 2.15 -.8 2.5 -2.5 z"/>
+                </g>
               </g>
               <path class="s-wave" d="M146 114 q10 -6 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0"/>
-              <path class="s-flow" d="M282 68 H322"/>
+              <path class="s-flow w-f2" d="M282 68 H322"/>
               <g class="o-cloud">
                 <path class="s-box" d="M338 98 a18 18 0 0 1 2 -36 a26 26 0 0 1 48 -10 a20 20 0 0 1 22 32 a14 14 0 0 1 -6 14 z"/>
                 <rect class="s-vm" x="350" y="70" width="14" height="20" rx="2"/>
                 <rect class="s-vm s-vm2" x="368" y="70" width="14" height="20" rx="2"/>
                 <rect class="s-vm s-vm3" x="386" y="70" width="14" height="20" rx="2"/>
               </g>
-              <path class="s-lane" d="M424 58 H512"/>
-              <path class="s-lane" d="M424 80 H512"/>
-              <g class="s-pkt o-get"><rect x="424" y="51" width="32" height="14" rx="7"/><text x="440" y="61.5">GET</text></g>
-              <g class="s-pkt o-post"><rect x="424" y="51" width="36" height="14" rx="7"/><text x="442" y="61.5">POST</text></g>
-              <g class="s-pkt s-pkt--back o-json"><rect x="480" y="73" width="32" height="14" rx="7"/><text x="496" y="83.5">{ }</text></g>
+              <path class="s-lane w-api" d="M424 58 H512"/>
+              <path class="s-lane w-api" d="M424 80 H512"/>
+              <g class="s-pkt o-get w-api"><rect x="424" y="51" width="32" height="14" rx="7"/><text x="440" y="61.5">GET</text></g>
+              <g class="s-pkt o-post w-api"><rect x="424" y="51" width="36" height="14" rx="7"/><text x="442" y="61.5">POST</text></g>
+              <g class="s-pkt s-pkt--back o-json w-api"><rect x="480" y="73" width="32" height="14" rx="7"/><text x="496" y="83.5">{ }</text></g>
               <path class="o-star" d="M552 38 C555 58 560 65 580 68 C560 71 555 78 552 98 C549 78 544 71 524 68 C544 65 549 58 552 38 Z" fill="url(#x-grad)"/>
               <text class="s-lbl" x="60" y="132">FastAPI</text>
               <text class="s-lbl" x="216" y="132">Docker · ECR</text>
               <text class="s-lbl" x="375" y="132">EC2 · scaling</text>
               <text class="s-lbl" x="552" y="132">Gemini API</text>
+              </g>
+              <!-- what the whale sets off: the app's crate, its spouts, the scaling arrows and Gemini's glow -->
+              <g class="w-fx" aria-hidden="true">
+                <g class="w-cx"><g class="w-cy"><rect class="w-crate" x="215" y="47" width="11" height="11" rx="1.5"/></g></g>
+                <g class="w-spout">
+                  <circle cx="171" cy="70" r="2.4" style="--dx:-9px;--dy:-22px"/>
+                  <circle cx="171" cy="70" r="2.8" style="--dx:0px;--dy:-30px"/>
+                  <circle cx="171" cy="70" r="2.2" style="--dx:9px;--dy:-22px"/>
+                </g>
+                <path class="w-up" d="M353 30 l4 -5 l4 5 M357 25 v10"/>
+                <path class="w-up" d="M371 24 l4 -5 l4 5 M375 19 v10"/>
+                <path class="w-up" d="M389 30 l4 -5 l4 5 M393 25 v10"/>
+                <circle class="w-ring" cx="552" cy="68" r="26"/>
+                <g class="w-spark">
+                  <path d="M171 64 l1.6 4 l4 1.6 l-4 1.6 l-1.6 4 l-1.6 -4 l-4 -1.6 l4 -1.6 z" style="--dx:-12px;--dy:-30px"/>
+                  <path d="M171 64 l1.6 4 l4 1.6 l-4 1.6 l-1.6 4 l-1.6 -4 l-4 -1.6 l4 -1.6 z" style="--dx:2px;--dy:-40px"/>
+                  <path d="M171 64 l1.6 4 l4 1.6 l-4 1.6 l-1.6 4 l-1.6 -4 l-4 -1.6 l4 -1.6 z" style="--dx:14px;--dy:-28px"/>
+                </g>
+              </g>
             </svg>
+            <ol class="scene__say" aria-live="polite">
+              <li>Packed my FastAPI app into a Docker image</li>
+              <li>Pushed the image to Amazon ECR</li>
+              <li>Deployed it on EC2 with auto scaling</li>
+              <li>Called it over REST: GET, POST, JSON and errors</li>
+              <li>…then plugged in the Gemini API with my keys ✦</li>
+            </ol>
+            </div>
             <figcaption>
               <ul>
                 <li>Packaged a FastAPI app in Docker, pushed to ECR</li>

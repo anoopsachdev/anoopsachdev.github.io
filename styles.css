@@ -260,7 +260,7 @@ p, dd, .skills p { text-wrap: pretty; }
 .scene.is-on .s-vm3 { animation: scale-out 4s ease-in-out .4s infinite; }
 .scene.is-on .o-get { --d: 52px; animation: send 2.4s ease-in-out infinite; }
 .scene.is-on .o-post { --d: 48px; animation: send 2.4s ease-in-out 1.2s infinite; }
-.scene.is-on .o-json { --d: -56px; animation: send 2.4s ease-in-out .6s infinite; }
+.scene.is-on .o-json { --d: -56px; animation: send 2.4s ease-in-out .6s infinite backwards; }
 .scene.is-on .o-star { animation: twinkle 2.4s ease-in-out infinite alternate; }
 
 /* November: a camera spots someone, AI flags and explains it, the owner abroad decides */
@@ -283,6 +283,76 @@ p, dd, .skills p { text-wrap: pretty; }
 .s-check { fill: none; stroke: var(--surface); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .s-btxt { fill: var(--muted); font: 600 6.4px var(--mono); text-anchor: middle; pointer-events: none; }
 .s-btxt--go { fill: #fff; }
+
+/* October, told by the whale: tap it and it stays put and does the shipping, one step at a time.
+   Only small pieces move, over short distances; the big star is only ever lit, never moved */
+.w-hit { fill: transparent; }
+.w-tap:focus-visible .w-hit { stroke: var(--x-ink); stroke-dasharray: 3 3; }
+.w-wink { fill: none; stroke: var(--surface); stroke-width: 1.6; stroke-linecap: round; opacity: 0; transition: opacity .3s; }
+.w-blush { fill: #ff8fb1; opacity: 0; transition: opacity .3s; }
+.w-fx { pointer-events: none; }
+.w-fx > * { opacity: 0; transition: opacity .45s; }
+.w-crate { fill: #e05bef; stroke: var(--surface); stroke-width: 1.5; }
+.w-spout circle { fill: #2496ed; opacity: 0; }
+.w-up { fill: none; stroke: var(--x-ink); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.w-ring { fill: none; stroke: #e05bef; stroke-width: 1.4; }
+.w-spark path { fill: url(#x-grad); opacity: 0; }
+/* while it plays the whale keeps its gentle bob; the stop being visited lights up */
+#scene-oct[data-play] .o-whale { animation: bob 3s ease-in-out infinite; }
+#scene-oct[data-play] .o-star { animation: twinkle 2.4s ease-in-out infinite alternate; }
+/* the pills keep their quiet loop in the background until their own beat, so nothing is cut mid-move */
+#scene-oct[data-play] .o-get { animation: send 2.4s ease-in-out infinite; }
+#scene-oct[data-play] .o-post { animation: send 2.4s ease-in-out 1.2s infinite; }
+#scene-oct[data-play] .o-json { animation: send 2.4s ease-in-out .6s infinite backwards; }
+#scene-oct .w-api { transition: opacity .4s, fill-opacity .4s; }
+#scene-oct[data-play]:not([data-beat="4"]) :is(.o-get, .o-post, .o-json) { fill-opacity: .3; }
+/* once it has played, the scene settles back without redoing its one-time intro */
+#scene-oct.is-played :is(.o-code .s-ln, .o-boxes rect) { animation: none; }
+/* the spare servers fade out at the start, so beat 3 can bring them in */
+#scene-oct[data-play]:not([data-beat="3"], [data-beat="4"], [data-beat="5"]) :is(.s-vm2, .s-vm3) { animation: w-fade .4s ease forwards; }
+#scene-oct[data-beat="1"] :is(.o-code, .w-f1),
+#scene-oct[data-beat="2"] :is(.w-f2, .o-cloud),
+#scene-oct[data-beat="3"] .o-cloud,
+#scene-oct[data-beat="4"] .w-api,
+#scene-oct[data-beat="5"] .o-star { opacity: 1; }
+#scene-oct[data-beat="1"] .w-f1, #scene-oct[data-beat="2"] .w-f2 { animation: flow .8s linear infinite; }
+/* 1 · pack: a pink crate slides out of the code and lands on the stack; the whale wiggles */
+#scene-oct:is([data-beat="1"], [data-beat="2"], [data-beat="3"]) .w-cx { opacity: 1; }
+#scene-oct[data-beat="1"] .w-cx { animation: w-in-x 1s cubic-bezier(.45,0,.25,1) .3s backwards; }
+#scene-oct[data-beat="1"] .w-cy { animation: w-in-y 1s ease-in-out .3s backwards; }
+#scene-oct[data-beat="1"] .w-body { animation: w-wiggle .6s ease 1.25s; }
+/* 2 · push: a flick of the tail sends the crate up and over into the cloud */
+#scene-oct:is([data-beat="2"], [data-beat="3"]) .w-cx { transform: translateX(150px); }
+#scene-oct:is([data-beat="2"], [data-beat="3"]) .w-cy { transform: translateY(2px); }
+#scene-oct[data-beat="2"] .w-body { animation: w-flick .7s ease .1s; }
+#scene-oct[data-beat="2"] .w-cx { animation: w-push-x 1.1s cubic-bezier(.4,0,.3,1) .5s backwards; }
+#scene-oct[data-beat="2"] .w-cy { animation: w-push-y 1.1s linear .5s backwards; }
+/* 3 · scale: two more servers pop up beside the first, arrows rise, the whale spouts for joy */
+#scene-oct[data-beat="3"] .w-cx { opacity: 0; transition-delay: .3s; }
+#scene-oct[data-beat="3"] .s-vm2 { animation: w-grow .5s cubic-bezier(.34,1.56,.64,1) .35s backwards; }
+#scene-oct[data-beat="3"] .s-vm3 { animation: w-grow .5s cubic-bezier(.34,1.56,.64,1) .65s backwards; }
+#scene-oct:is([data-beat="4"], [data-beat="5"]) :is(.s-vm2, .s-vm3) { animation: w-fade .6s ease .4s forwards; } /* bow out while the eye is on the lanes, so the loop can restart without a snap */
+#scene-oct[data-beat="3"] .w-up { opacity: 1; animation: w-rise .6s ease .8s backwards; }
+#scene-oct[data-beat="3"] .w-up:nth-of-type(2) { animation-delay: 1s; }
+#scene-oct[data-beat="3"] .w-up:nth-of-type(3) { animation-delay: 1.2s; }
+#scene-oct[data-beat="3"] .w-spout { opacity: 1; }
+#scene-oct[data-beat="3"] .w-spout circle { animation: w-drop 1s ease-out 1s backwards; }
+/* 4 · call: GET, then POST, go out on the top lane while the JSON comes back below */
+#scene-oct[data-beat="4"] .o-get { animation: w-send 1.1s ease-in-out .15s both; }
+#scene-oct[data-beat="4"] .o-json { animation: w-send 1.1s ease-in-out .7s both; }
+#scene-oct[data-beat="4"] .o-post { animation: w-send 1.1s ease-in-out 1.3s both; }
+#scene-oct[data-beat="5"] :is(.o-get, .o-post, .o-json) { animation: none; opacity: 0; }
+/* 5 · Gemini: the star glows, the whale winks, blushes and spouts sparkles */
+#scene-oct[data-beat="5"] .w-ring { opacity: 1; animation: w-glow 1.4s ease-out .2s 2 backwards; }
+#scene-oct[data-beat="5"] .s-eye { opacity: 0; }
+#scene-oct[data-beat="5"] .w-wink { opacity: 1; transition-delay: .5s; }
+#scene-oct[data-beat="5"] .w-blush { opacity: .75; transition-delay: .5s; }
+#scene-oct[data-beat="5"] .w-spark { opacity: 1; }
+#scene-oct[data-beat="5"] .w-spark path { animation: w-drop 1.2s ease-out .7s 2 backwards; }
+#scene-oct[data-beat="5"] .w-spark path:nth-child(2) { animation-delay: .85s; }
+#scene-oct[data-beat="5"] .w-spark path:nth-child(3) { animation-delay: 1s; }
+/* the cue: when the month first opens, the whale gives one small hop */
+#scene-oct.is-greet .w-body { animation: w-hop 1.1s cubic-bezier(.3,.7,.3,1) .4s; }
 
 /* November, told by the camera: tap it and it projects how Chowki came together */
 .n-hit { fill: transparent; }
@@ -357,6 +427,19 @@ p, dd, .skills p { text-wrap: pretty; }
 @keyframes tap { 0%, 82% { opacity: 0; transform: scale(.3); } 86% { opacity: .6; transform: scale(1); } 94%, 100% { opacity: 0; transform: scale(1.9); } }
 @keyframes globe { 0%, 55% { transform: none; } 59% { transform: scale(1.3); } 64%, 100% { transform: none; } }
 @keyframes shield { 0%, 87% { opacity: 0; transform: scale(.3); } 91%, 97% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@keyframes w-send { 0% { transform: translateX(0); opacity: 0; } 15%, 80% { opacity: 1; } 100% { transform: translateX(var(--d)); opacity: 0; } }
+@keyframes w-fade { to { opacity: 0; } }
+@keyframes w-in-x { from { transform: translateX(-117px); } }
+@keyframes w-in-y { 0% { transform: translateY(16px); } 55% { transform: translateY(-12px); } 100% { transform: none; } }
+@keyframes w-push-x { from { transform: none; } }
+@keyframes w-push-y { 0% { transform: none; animation-timing-function: cubic-bezier(.2,.6,.4,1); } 45% { transform: translateY(-34px); animation-timing-function: cubic-bezier(.6,0,.8,.4); } 100% { transform: translateY(2px); } }
+@keyframes w-wiggle { 25% { transform: rotate(-3deg); } 55% { transform: rotate(2.5deg); } 80% { transform: rotate(-1deg); } }
+@keyframes w-flick { 35% { transform: rotate(4deg); } 65% { transform: rotate(-5deg); } }
+@keyframes w-hop { 40% { transform: translateY(-7px) rotate(-3deg); } 70% { transform: translateY(1px); } }
+@keyframes w-grow { from { opacity: 0; transform: scaleY(0); } }
+@keyframes w-rise { from { opacity: 0; transform: translateY(6px); } }
+@keyframes w-drop { 0% { opacity: 0; transform: none; } 20% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--dx), var(--dy)); } }
+@keyframes w-glow { from { opacity: .8; transform: scale(.7); } to { opacity: 0; transform: scale(1.5); } }
 @keyframes n-rec { 50% { opacity: .15; } }
 @keyframes n-swivel { 30% { transform: rotate(-22deg); } 60% { transform: rotate(8deg); } 80% { transform: rotate(-3deg); } }
 @keyframes n-twinkle { from { opacity: .3; } to { opacity: 1; } }
@@ -386,24 +469,25 @@ p, dd, .skills p { text-wrap: pretty; }
 /* A month told in beats: the picture steps back, the stop being visited lights up, one line narrates it */
 .scene.has-beats[data-play] .s-main * { animation: none; }
 .scene.has-beats[data-play] .s-main > :not(.tap) { opacity: .3; }
-.scene.has-beats[data-play] .s-main > .s-lbl { opacity: 0; }
+.scene.has-beats[data-play] .s-main > .s-lbl { opacity: 0; transition-duration: .15s; }
 .scene__pic { position: relative; min-width: 0; }
 .scene__say { position: absolute; left: 10px; right: 10px; bottom: 6px; display: grid; margin: 0; padding: 0; list-style: none; pointer-events: none; }
 .scene__say li {
   grid-area: 1 / 1; align-self: end; justify-self: center; max-width: 100%; padding: 3px 10px; border-radius: 8px;
   font: 500 13px/1.35 var(--sans); color: var(--ink); text-align: center;
   background: color-mix(in srgb, var(--surface) 88%, transparent);
-  opacity: 0; transform: translateY(5px); transition: opacity .35s ease, transform .35s ease;
+  opacity: 0; transform: translateY(5px); transition: opacity .22s ease, transform .22s ease;
 }
-.scene__say li.is-on { opacity: 1; transform: none; }
-.scene.is-still .scene__say { top: 6px; align-content: end; gap: 3px; }
+.scene__say li.is-on { opacity: 1; transform: none; transition-duration: .35s; transition-delay: .2s; } /* the old line leaves before the new one arrives */
+.scene.is-still .scene__say { position: static; margin-top: 6px; gap: 3px; } /* the whole story as a list under the picture, never over it */
 .scene.is-still .scene__say li { grid-area: auto; opacity: 1; transform: none; font-size: 12px; }
 /* The cue: a tiny two-star twinkle on the part you can tap, in the card's own pinks, until that month has been played once */
 .s-glint path { fill: #e05bef; opacity: 0; pointer-events: none; }
 .s-glint .s-glint2 { fill: var(--x-ink); }
-.scene.is-on:not(.is-played):not([data-play]) .s-glint path { animation: s-glint 3.4s ease-in-out 1.6s infinite; }
-.scene.is-on:not(.is-played):not([data-play]) .s-glint .s-glint2 { animation-delay: 2.15s; }
-@keyframes s-glint { 0% { opacity: 0; transform: scale(.2) rotate(-40deg); } 14% { opacity: 1; transform: scale(1) rotate(0deg); } 30%, 100% { opacity: 0; transform: scale(.2) rotate(40deg); } }
+/* about a 2s rhythm, each star lit for half of it and the two taking turns, so one is almost always sparkling; never faster than a calm pulse */
+.scene.is-on:not(.is-played):not([data-play]) .s-glint path { animation: s-glint 2s ease-in-out 1.2s infinite; }
+.scene.is-on:not(.is-played):not([data-play]) .s-glint .s-glint2 { animation-delay: 2.2s; }
+@keyframes s-glint { 0% { opacity: 0; transform: scale(.3) rotate(-35deg); } 22% { opacity: 1; transform: scale(1) rotate(0deg); } 48% { opacity: 1; transform: scale(.9) rotate(15deg); } 64%, 100% { opacity: 0; transform: scale(.3) rotate(35deg); } }
 @media (prefers-reduced-motion: reduce) {
   .scene.is-on:not(.is-played):not([data-play]) .s-glint path { animation: none; opacity: .85; }
 }
