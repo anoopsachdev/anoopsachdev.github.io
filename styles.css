@@ -117,7 +117,7 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 16px; }
 .shots__img {
   position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
   opacity: 0; transform: translateY(7%);
-  filter: drop-shadow(0 14px 22px rgb(0 0 0 / .14));
+  scale: 1.16; transform-origin: 50% 100%;
   transition: opacity .55s ease, transform 1s cubic-bezier(.22, 1, .36, 1);
   -webkit-user-drag: none;
 }
@@ -1245,7 +1245,7 @@ html.story-open { overflow: hidden; }
 .topbar b.is-hit { background: var(--accent); opacity: 1; }
 @media (min-width: 1200px) { .rail { display: block; } .topbar { display: none; } }
 
-/* CUE HINTS — the first time a card comes into view on each page load, its "Read the story" / "See it" cue gets one soft sweep of
+/* CUE HINTS — the first time a card comes into view on each page load, its "Read the story" / "What I worked on" cue gets one soft sweep of
    light and a thin underline that draws in and fades, so readers know there's more behind it. The sweep moves toward the text
    colour (darker in light mode, brighter in dark mode), so contrast never drops. */
 .project .project__cue, .now .track__cue {
