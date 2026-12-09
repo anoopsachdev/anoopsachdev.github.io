@@ -46,17 +46,6 @@ b, strong { font-weight: 600; }
 }
 .nav__brand { font: 600 22px var(--serif); text-decoration: none; }
 .nav__brand span { color: var(--accent); }
-/* Avatar from the intro video: rests on the first frame, plays the 9-frame smile while the brand is hovered or focused.
-   One sprite holds every frame, so the first hover never flickers. The ring matches the theme toggle at the other end. */
-.nav__face {
-  display: inline-block; vertical-align: middle; width: 36px; height: 36px; margin-right: 10px;
-  border-radius: 50%; box-shadow: inset 0 0 0 1px var(--line);
-  background: var(--surface) url("assets/img/avatar-sprite.webp") 0 0 / 900% 100% no-repeat;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .nav__brand:hover .nav__face, .nav__brand:focus-visible .nav__face { animation: nav-face 1.62s steps(9) infinite; }
-}
-@keyframes nav-face { to { background-position: 112.5% 0; } }
 .nav__links { display: flex; gap: 22px; margin-left: auto; }
 .nav__links a { text-decoration: none; font-size: 14px; color: var(--muted); transition: color .2s; }
 .nav__links a:hover, .nav__links a.active { color: var(--ink); }
