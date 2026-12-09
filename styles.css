@@ -520,11 +520,11 @@ p, dd, .skills p { text-wrap: pretty; }
 .scene.is-on:not(.is-played):not([data-play]) .n-cam { animation: n-cue 3.6s ease-in-out .4s infinite; }
 /* the whale is big, so its wiggle is a touch smaller than the camera's */
 .scene.is-on:not(.is-played):not([data-play]) .w-body { animation: w-cue 3.6s ease-in-out .4s infinite; }
-/* the chat is the biggest shape, so its wiggle is the smallest */
+/* the chat hops like a new message arriving: a quick lift, a tiny bounce as it lands, no tilt */
 .scene.is-on:not(.is-played):not([data-play]) .d-app { animation: d-cue 3.6s ease-in-out .4s infinite; }
 @keyframes n-cue { 0%, 30%, 100% { transform: none; } 8% { transform: rotate(-22deg); } 17% { transform: rotate(8deg); } 23% { transform: rotate(-3deg); } }
 @keyframes w-cue { 0%, 28%, 100% { transform: none; } 7% { transform: translateY(-5px) rotate(-3deg); } 14% { transform: translateY(0) rotate(2.2deg); } 21% { transform: rotate(-1.1deg); } }
-@keyframes d-cue { 0%, 26%, 100% { transform: none; } 6% { transform: translateY(calc(-3px * var(--wig, 1))) rotate(calc(-2deg * var(--wig, 1))) scale(1.024); } 12% { transform: translateY(0) rotate(calc(1.6deg * var(--wig, 1))) scale(1.024); } 18% { transform: rotate(calc(-1deg * var(--wig, 1))) scale(1.012); } }
+@keyframes d-cue { 0%, 22%, 100% { transform: none; } 6% { transform: translateY(calc(-6px * var(--wig, 1))) scale(1.02); } 11% { transform: translateY(calc(1px * var(--wig, 1))) scale(.995); } 15% { transform: translateY(calc(-2px * var(--wig, 1))); } 19% { transform: translateY(0); } }
 /* The cue: a tiny two-star twinkle on the part you can tap, in the card's own pinks, until that month has been played once */
 .s-glint path { fill: #e05bef; opacity: 0; pointer-events: none; }
 .s-glint .s-glint2 { fill: var(--x-ink); }
