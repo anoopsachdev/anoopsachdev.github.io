@@ -92,24 +92,41 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 16px; }
 .socials { list-style: none; padding: 0; margin: 28px 0 0; display: flex; gap: 20px; flex-wrap: wrap; }
 .socials a { font: 500 13px var(--mono); color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--line); padding-bottom: 2px; }
 .socials a:hover { color: var(--accent); border-color: var(--accent); }
-/* Hero photos: one large free-standing 4:5 photo, two quiet arrows under it, nothing else.
-   The next photo fades in over the last, which stays opaque underneath */
-.hero__photo { position: relative; margin: 0; width: clamp(272px, 23vw, 320px); justify-self: end; }
+/* Hero photos: cutouts of me on a muted stage. The stage starts a quarter of the way down, so my
+   head breaks out above it; the cutout is clipped at the stage's sides and bottom only.
+   Each photo tints the stage with a quiet tone from where it was taken */
+:root { --st-cafe: #e9e3d8; --st-muscat: #dfe3e3; --st-dubai: #ece1cf; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --st-cafe: #26231f; --st-muscat: #1f2427; --st-dubai: #2a241b; }
+}
+:root[data-theme="dark"] { --st-cafe: #26231f; --st-muscat: #1f2427; --st-dubai: #2a241b; }
+.hero__photo { position: relative; margin: 0; width: clamp(272px, 23vw, 330px); justify-self: end; }
 .shots__frame {
-  position: relative; aspect-ratio: 4 / 5; overflow: hidden; isolation: isolate;
-  border-radius: 6px; background: var(--line);
+  position: relative; aspect-ratio: 4 / 5; --stage: var(--st-cafe);
   touch-action: pan-y; -webkit-user-select: none; user-select: none;
 }
-/* A faint inner edge so bright skies don't bleed into the page */
-.shots__frame::after { content: ""; position: absolute; inset: 0; z-index: 4; border-radius: inherit; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .06); pointer-events: none; }
+.shots__frame[data-tone="muscat"] { --stage: var(--st-muscat); }
+.shots__frame[data-tone="dubai"] { --stage: var(--st-dubai); }
+.shots__stage {
+  position: absolute; inset: 24% 0 0; border-radius: 6px; background: var(--stage);
+  transition: background-color .9s ease;
+}
+.shots__cut { position: absolute; inset: 0; clip-path: inset(-30% 0 0 0 round 0 0 6px 6px); }
+/* The swap: the outgoing cutout sinks a little and fades; the next one rises onto the stage */
 .shots__img {
   position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
-  opacity: 0; transition: opacity .6s ease; -webkit-user-drag: none;
+  opacity: 0; transform: translateY(7%);
+  filter: drop-shadow(0 14px 22px rgb(0 0 0 / .14));
+  transition: opacity .55s ease, transform 1s cubic-bezier(.22, 1, .36, 1);
+  -webkit-user-drag: none;
 }
-.shots__img.is-active { opacity: 1; z-index: 2; }
-.shots__img.is-prev { opacity: 1; z-index: 1; transition: none; }
+.shots__img.is-active { opacity: 1; transform: none; transition-delay: .12s; }
+.shots__img.is-leaving {
+  opacity: 0; transform: translateY(3%);
+  transition: opacity .35s ease-in, transform .45s cubic-bezier(.55, 0, .75, .2);
+}
 .shots__next {
-  position: absolute; inset: 0; z-index: 3; width: 100%; padding: 0; border: 0;
+  position: absolute; inset: 24% 0 0; z-index: 3; width: 100%; padding: 0; border: 0;
   background: none; cursor: pointer; -webkit-tap-highlight-color: transparent;
 }
 .shots__bar { display: flex; justify-content: flex-end; margin-top: 10px; }
@@ -128,7 +145,8 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 16px; }
 }
 .shots__status { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (prefers-reduced-motion: reduce) {
-  .shots__img { transition: opacity .2s ease; }
+  .shots__img, .shots__img.is-active, .shots__img.is-leaving { transform: none; transition: opacity .25s ease; transition-delay: 0s; }
+  .shots__stage { transition: none; }
   .shots__arrow svg { transition: none; }
 }
 figcaption { font: 12px var(--mono); color: var(--muted); margin-top: 22px; }

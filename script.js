@@ -24,40 +24,62 @@ filterButtons.forEach((btn) => btn.addEventListener("click", () => {
   projects.forEach((p) => { p.hidden = f !== "all" && !p.dataset.tags.split(" ").includes(f); });
 }));
 
-// Hero photos: one frame, three photos. The arrows step through them; tapping the photo,
-// swiping on touch screens and the arrow keys work too
+// Hero photos: three cutouts on one stage. They change on their own every few seconds, pausing
+// on hover or focus, while off screen or in a background tab, and not at all with reduced motion.
+// Once someone uses the arrows, a tap, a swipe or the arrow keys, it stops and leaves them in control
 const shots = document.querySelector(".shots");
 if (shots) {
   const imgs = [...shots.querySelectorAll(".shots__img")];
   const status = shots.querySelector(".shots__status");
   const frame = shots.querySelector(".shots__frame");
-  let current = 0, prevTimer;
+  let current = 0, leaveTimer;
 
   const show = (i) => {
     i = (i + imgs.length) % imgs.length;
     if (i === current) return;
-    clearTimeout(prevTimer);
-    imgs.forEach((img) => img.classList.remove("is-prev"));
-    // The outgoing photo stays opaque underneath until the new one has fully faded in
-    imgs[current].classList.replace("is-active", "is-prev");
+    clearTimeout(leaveTimer);
+    imgs.forEach((img) => img.classList.remove("is-leaving"));
+    imgs[current].classList.replace("is-active", "is-leaving");
     imgs[i].classList.add("is-active");
-    prevTimer = setTimeout(() => imgs.forEach((img) => img.classList.remove("is-prev")), 650);
+    leaveTimer = setTimeout(() => imgs.forEach((img) => img.classList.remove("is-leaving")), 600);
+    frame.dataset.tone = imgs[i].dataset.tone;
     imgs.forEach((img, n) => img.setAttribute("aria-hidden", String(n !== i)));
-    status.textContent = `Photo ${i + 1} of ${imgs.length}: ${imgs[i].alt}`;
     current = i;
   };
+
+  // Autoplay
+  const AUTO_MS = 5500;
+  let stopped = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let hovered = false, focused = false, onScreen = true, timer;
+  const schedule = () => {
+    clearTimeout(timer);
+    if (stopped || hovered || focused || !onScreen || document.hidden) return;
+    timer = setTimeout(() => { show(current + 1); schedule(); }, AUTO_MS);
+  };
+  const take = (i) => {
+    stopped = true; clearTimeout(timer);
+    show(i);
+    status.textContent = `Photo ${current + 1} of ${imgs.length}: ${imgs[current].alt}`;
+  };
+  shots.addEventListener("mouseenter", () => { hovered = true; schedule(); });
+  shots.addEventListener("mouseleave", () => { hovered = false; schedule(); });
+  shots.addEventListener("focusin", () => { focused = true; schedule(); });
+  shots.addEventListener("focusout", () => { focused = false; schedule(); });
+  document.addEventListener("visibilitychange", schedule);
+  new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; schedule(); }).observe(shots);
+  schedule();
 
   let swiped = false;
   shots.querySelector(".shots__next").addEventListener("click", () => {
     if (swiped) { swiped = false; return; }
-    show(current + 1);
+    take(current + 1);
   });
-  shots.querySelectorAll(".shots__arrow").forEach((b) => b.addEventListener("click", () => show(current + Number(b.dataset.step))));
+  shots.querySelectorAll(".shots__arrow").forEach((b) => b.addEventListener("click", () => take(current + Number(b.dataset.step))));
   shots.addEventListener("keydown", (e) => {
     const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
     if (!step) return;
     e.preventDefault();
-    show(current + step);
+    take(current + step);
   });
 
   // Swipe left for the next photo, right for the previous; vertical scrolling is left alone
@@ -70,7 +92,7 @@ if (shots) {
     if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy)) return;
     swiped = true;
     setTimeout(() => { swiped = false; }, 400);
-    show(current + (dx < 0 ? 1 : -1));
+    take(current + (dx < 0 ? 1 : -1));
   });
 }
 
