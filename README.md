@@ -2,5 +2,5 @@
 
 Personal portfolio: data science, machine learning, cloud and software engineering.
 
-Live at **https://anoopsachdev.github.io**
+Live at **https://anoopsachdev.com**
 
