@@ -109,8 +109,9 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 16px; }
 .shots__frame[data-tone="studio"] { --stage: var(--st-studio); }
 .shots__stage {
   position: absolute; inset: 24% 0 0; border-radius: 6px; background: var(--stage);
-  transition: background-color .9s ease;
 }
+/* The tone only crossfades during a photo swap, so a theme change snaps with the rest of the page */
+.shots__frame.is-toning .shots__stage { transition: background-color .9s ease; }
 .shots__cut { position: absolute; inset: 0; clip-path: inset(-30% 0 0 0 round 0 0 6px 6px); }
 /* The swap: the outgoing cutout sinks a little and fades; the next one rises onto the stage */
 .shots__img {
