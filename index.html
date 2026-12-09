@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=77">
+  <link rel="stylesheet" href="styles.css?v=78">
 </head>
 <body>
   <header class="nav">
@@ -494,7 +494,7 @@
         <h2>Built, measured, shipped.</h2>
       </div>
 
-      <!-- Capstone research: preview card that opens into a study panel -->
+      <!-- Capstone research (Thapar, completed): preview card that opens into a study panel -->
       <article class="research" id="capstone">
         <div class="research__visual">
           <svg class="research__viz" aria-hidden="true" focusable="false" viewBox="0 0 260 190">
@@ -504,81 +504,89 @@
             <circle class="viz-centroid viz-centroid--uav" cx="192" cy="70" r="10"/>
             <line class="viz-drift" x1="82" y1="108" x2="180" y2="74"/>
             <text class="viz-label" x="122" y="78" text-anchor="middle" transform="rotate(-19 122 78)">drift</text>
-            <text class="viz-caption" x="70" y="178" text-anchor="middle">Satellite</text>
+            <text class="viz-caption" x="70" y="178" text-anchor="middle">Overhead</text>
             <text class="viz-caption" x="192" y="178" text-anchor="middle">Drone (UAV)</text>
           </svg>
         </div>
         <div class="research__text">
           <div class="research__top">
             <p class="kicker"><span class="dot"></span> Capstone research · Thapar Institute</p>
-            <span class="research__badge">Ongoing</span>
+            <span class="research__badge"><svg class="research__check" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 6.3 5 8.7 9.6 3.6"/></svg>Completed</span>
           </div>
-          <h3><button class="research__open" type="button" aria-haspopup="dialog" aria-controls="capstone-study">Do vision-language models see the same thing from orbit and from a drone?</button></h3>
-          <p class="research__summary">Satellites and drones photograph the same objects very differently. We test whether models like CLIP stay consistent across the two.</p>
-          <span class="research__cue" aria-hidden="true">Explore the study <span class="research__arrow">→</span></span>
+          <h3><button class="research__open" type="button" aria-haspopup="dialog" aria-controls="capstone-study">Does a vision-language model see the same “car” from a satellite and from a drone?</button></h3>
+          <p class="research__summary">We measured how far models like CLIP shift each object category between overhead and drone images. The drift is real, but object size and detector ranking explain more of the gap.</p>
+          <p class="research__foot"><span class="research__cue" aria-hidden="true">Explore the study <span class="research__arrow">→</span></span><span class="research__done">Presented at the final evaluation · Dec&nbsp;2026</span></p>
         </div>
       </article>
 
       <dialog class="panel study" id="capstone-study" aria-labelledby="study-title">
         <button class="panel__close" type="button" aria-label="Close the study">×</button>
-        <div class="study__head">
-          <p class="kicker"><span class="dot"></span> Capstone research · Thapar Institute</p>
-          <span class="research__badge">Ongoing · team of 5</span>
-        </div>
-        <h2 id="study-title">Do vision-language models see the same thing from orbit and from a drone?</h2>
+        <header class="study__band">
+          <div class="study__head">
+            <p class="kicker"><span class="dot"></span> Capstone research · Thapar Institute</p>
+            <span class="research__badge"><svg class="research__check" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 6.3 5 8.7 9.6 3.6"/></svg>Completed · team of 5</span>
+          </div>
+          <h2 id="study-title">Does a vision-language model see the same “car” from a satellite and from a drone?</h2>
+          <p class="study__formal">Semantic Drift in Open-Vocabulary Object Detection Across Altitudes · CPG-141 · mentor Dr. Geeta Kasana</p>
+        </header>
         <div class="study__grid">
           <figure class="study__figure">
-            <svg class="research__viz study__viz" viewBox="0 0 260 190" role="img" aria-label="Diagram: embeddings of the same category from satellite and drone images form two clusters; the distance between their centres is the drift.">
+            <svg class="research__viz study__viz" role="img" aria-label="Diagram: crops of one category from overhead and drone images form two separate clusters; the distance between their centres is the drift." viewBox="0 0 260 190">
             <g class="viz-over"><rect x="41.5" y="114.0" width="8" height="8" rx="1.5"/><rect x="85.9" y="99.8" width="8" height="8" rx="1.5"/><rect x="39.4" y="107.0" width="8" height="8" rx="1.5"/><rect x="75.6" y="125.6" width="8" height="8" rx="1.5"/><rect x="41.7" y="87.3" width="8" height="8" rx="1.5"/><rect x="80.1" y="115.6" width="8" height="8" rx="1.5"/><rect x="96.7" y="123.7" width="8" height="8" rx="1.5"/><rect x="64.0" y="103.6" width="8" height="8" rx="1.5"/><rect x="117.4" y="103.4" width="8" height="8" rx="1.5"/><rect x="50.3" y="89.8" width="8" height="8" rx="1.5"/><rect x="67.9" y="110.3" width="8" height="8" rx="1.5"/><rect x="59.1" y="107.0" width="8" height="8" rx="1.5"/><rect x="71.5" y="119.1" width="8" height="8" rx="1.5"/><rect x="87.9" y="111.4" width="8" height="8" rx="1.5"/><rect x="30.200000000000003" y="119.2" width="8" height="8" rx="1.5"/><rect x="37.6" y="105.3" width="8" height="8" rx="1.5"/><rect x="36.5" y="108.0" width="8" height="8" rx="1.5"/><rect x="50.4" y="111.4" width="8" height="8" rx="1.5"/><rect x="132.0" y="107.2" width="8" height="8" rx="1.5"/><rect x="82.8" y="86.8" width="8" height="8" rx="1.5"/><rect x="60.2" y="118.6" width="8" height="8" rx="1.5"/><rect x="64.1" y="113.9" width="8" height="8" rx="1.5"/></g>
             <g class="viz-uav"><circle cx="194.0" cy="54.9" r="4.2"/><circle cx="202.7" cy="57.8" r="4.2"/><circle cx="227.6" cy="62.4" r="4.2"/><circle cx="205.0" cy="70.0" r="4.2"/><circle cx="210.1" cy="61.0" r="4.2"/><circle cx="211.0" cy="68.1" r="4.2"/><circle cx="216.0" cy="79.4" r="4.2"/><circle cx="194.7" cy="58.3" r="4.2"/><circle cx="206.6" cy="77.0" r="4.2"/><circle cx="223.2" cy="64.3" r="4.2"/><circle cx="202.5" cy="77.6" r="4.2"/><circle cx="197.4" cy="73.1" r="4.2"/><circle cx="195.5" cy="61.0" r="4.2"/><circle cx="172.7" cy="64.1" r="4.2"/><circle cx="203.2" cy="92.7" r="4.2"/><circle cx="210.6" cy="85.8" r="4.2"/><circle cx="206.8" cy="80.5" r="4.2"/><circle cx="195.5" cy="81.6" r="4.2"/><circle cx="225.7" cy="65.1" r="4.2"/><circle cx="178.8" cy="99.4" r="4.2"/><circle cx="196.6" cy="84.6" r="4.2"/><circle cx="208.6" cy="53.0" r="4.2"/></g>
             <circle class="viz-centroid viz-centroid--over" cx="70" cy="112" r="10"/>
             <circle class="viz-centroid viz-centroid--uav" cx="192" cy="70" r="10"/>
             <line class="viz-drift" x1="82" y1="108" x2="180" y2="74"/>
             <text class="viz-label" x="122" y="78" text-anchor="middle" transform="rotate(-19 122 78)">drift</text>
-            <text class="viz-caption" x="70" y="178" text-anchor="middle">Satellite</text>
+            <text class="viz-caption" x="70" y="178" text-anchor="middle">Overhead</text>
             <text class="viz-caption" x="192" y="178" text-anchor="middle">Drone (UAV)</text>
           </svg>
-            <figcaption>Each point is one image's embedding. The drift is how far a category's centre moves between satellite and drone views.</figcaption>
+            <figcaption>Each point is one crop’s embedding. Drift is how far a category’s centre moves between overhead and drone images.</figcaption>
           </figure>
           <div class="study__body">
-            <p>Satellites and drones photograph the same objects from very different heights. We compared CLIP, RemoteCLIP and a fine-tuned CLIP on 300 image crops per category from four public aerial datasets, measuring how far each category's embeddings move between the two views.</p>
+            <p>Open-vocabulary detectors find objects from a text prompt, but they learned from eye-level photos. From a satellite, a car is a small top-down rectangle. We measured how far six shared categories move between overhead and drone crops, then checked that against what real detectors miss.</p>
+            <p class="study__role">My part: experimentation and evaluation.</p>
             <ul class="research__stats">
-              <li><b>14 / 14</b><span>category and model pairs drifted significantly (p &lt; 0.001)</span></li>
-              <li><b>12–30%</b><span>less raw drift with RemoteCLIP than with CLIP</span></li>
-              <li><b>60.2% vs 51.8%</b><span>drone-image accuracy: CLIP still beat RemoteCLIP, so less drift ≠ better recognition</span></li>
+              <li><b>14 / 14</b><span>category and encoder tests drifted beyond chance (p &lt; 0.001)</span></li>
+              <li><b>1.5–2.3×</b><span>the usual gap between two categories: that’s how far car, bus, truck and building drift</span></li>
+              <li><b>21 : 1</b><span>false boxes per real car on xView: the right box is usually there, just outranked</span></li>
             </ul>
           </div>
         </div>
         <section class="study__more" aria-label="Method and results">
-          <h3>How we measured it</h3>
+          <h3>How we tested it</h3>
           <ol class="steps">
-            <li><b>Sources</b><span>DOTA and xView (satellite); VisDrone and UAVid (drone)</span></li>
-            <li><b>Crops</b><span>300 labelled object crops per category and view</span></li>
-            <li><b>Encoders</b><span>CLIP, RemoteCLIP and a CLIP fine-tuned on drone images</span></li>
-            <li><b>Embeddings</b><span>a centre and spread for every category in each view</span></li>
-            <li><b>Evaluation</b><span>drift, text alignment and crop classification, with permutation tests</span></li>
+            <li><b>Data</b><span>Matched labels across DOTA, xView, VisDrone and UAVid; crops of 16 px and up</span></li>
+            <li><b>Drift</b><span>Category centres and spread in CLIP, RemoteCLIP and a drone-tuned CLIP</span></li>
+            <li><b>Recognition</b><span>Zero-shot crop accuracy and how well the right label matches</span></li>
+            <li><b>Controls</b><span>Same-platform baseline, shrunk crops, blur, colour and a placebo</span></li>
+            <li><b>Detection</b><span>OWLv2 and Grounding DINO on five test sets, scored with AP50</span></li>
+            <li><b>Fixes</b><span>Everyday category wording, and a small adapter on OWLv2</span></li>
           </ol>
+          <p class="study__rigour">Image-level permutation tests and bootstrap intervals; re-checked at up to 5,000 crops per category and in 19 of 20 repeats.</p>
           <div class="charts">
-            <figure class="chart">
-              <figcaption><b>Drift relative to CLIP</b><span>Raw distance between satellite and drone centres. CLIP = 100; lower means less drift.</span></figcaption>
-              <div class="chart__row"><span class="chart__label">Small vehicle</span><div class="chart__bars"><div class="bar bar--remote" style="--v:77"><i></i><em>77</em></div><div class="bar bar--tuned" style="--v:64"><i></i><em>64</em></div></div></div>
-              <div class="chart__row"><span class="chart__label">Large vehicle</span><div class="chart__bars"><div class="bar bar--remote" style="--v:88"><i></i><em>88</em></div><div class="bar bar--tuned" style="--v:37"><i></i><em>37</em></div></div></div>
-              <div class="chart__row"><span class="chart__label">Car</span><div class="chart__bars"><div class="bar bar--remote" style="--v:85"><i></i><em>85</em></div></div></div>
-              <div class="chart__row"><span class="chart__label">Bus</span><div class="chart__bars"><div class="bar bar--remote" style="--v:86"><i></i><em>86</em></div></div></div>
-              <div class="chart__row"><span class="chart__label">Truck</span><div class="chart__bars"><div class="bar bar--remote" style="--v:83"><i></i><em>83</em></div></div></div>
-              <div class="chart__row"><span class="chart__label">Building</span><div class="chart__bars"><div class="bar bar--remote" style="--v:70"><i></i><em>70</em></div></div></div>
-              <p class="chart__key"><span class="key key--remote"></span>RemoteCLIP <span class="key key--tuned"></span>Fine-tuned CLIP</p>
+            <figure class="chart chart--chance">
+              <figcaption><b>Less drift didn’t mean better recognition</b><span>Four-way zero-shot crop accuracy, default prompt. RemoteCLIP drifts 12–30% less in raw distance, yet scores lower in both views.</span></figcaption>
+              <div class="chart__row"><span class="chart__label">Overhead</span><div class="chart__bars"><div class="bar bar--clip" style="--v:32.9"><i></i><em>32.9%</em></div><div class="bar bar--remote" style="--v:27.3"><i></i><em>27.3%</em></div></div></div>
+              <div class="chart__row"><span class="chart__label">Drone</span><div class="chart__bars"><div class="bar bar--clip" style="--v:60.2"><i></i><em>60.2%</em></div><div class="bar bar--remote" style="--v:51.8"><i></i><em>51.8%</em></div></div></div>
+              <p class="chart__key"><span><span class="key key--clip"></span>CLIP</span> <span><span class="key key--remote"></span>RemoteCLIP</span> <span><span class="key key--chance"></span>chance, 25%</span></p>
             </figure>
             <figure class="chart">
-              <figcaption><b>Recognition accuracy</b><span>Four-category crop classification. Less drift did not mean better recognition.</span></figcaption>
-              <div class="chart__row"><span class="chart__label">Satellite</span><div class="chart__bars"><div class="bar bar--clip" style="--v:32.9"><i></i><em>32.9%</em></div><div class="bar bar--remote" style="--v:27.3"><i></i><em>27.3%</em></div></div></div>
-              <div class="chart__row"><span class="chart__label">Drone</span><div class="chart__bars"><div class="bar bar--clip" style="--v:60.2"><i></i><em>60.2%</em></div><div class="bar bar--remote" style="--v:51.8"><i></i><em>51.8%</em></div></div></div>
-              <p class="chart__key"><span class="key key--clip"></span>CLIP <span class="key key--remote"></span>RemoteCLIP</p>
+              <figcaption><b>Cheap fixes, with a catch</b><span>OWLv2 AP50 on DOTA and VisDrone. Everyday wording helps both with no training; the overhead adapter doubles DOTA but hurts drone images.</span></figcaption>
+              <div class="chart__row"><span class="chart__label">Overhead</span><div class="chart__bars"><div class="bar bar--base" style="--v:30.7"><i></i><em>30.7</em></div><div class="bar bar--word" style="--v:42.3"><i></i><em>42.3</em></div><div class="bar bar--adapter" style="--v:63.3"><i></i><em>63.3</em></div></div></div>
+              <div class="chart__row"><span class="chart__label">Drone</span><div class="chart__bars"><div class="bar bar--base" style="--v:43.1"><i></i><em>43.1</em></div><div class="bar bar--word" style="--v:53.7"><i></i><em>53.7</em></div><div class="bar bar--adapter" style="--v:27.1"><i></i><em>27.1</em></div></div></div>
+              <p class="chart__key"><span><span class="key key--base"></span>Default prompt</span> <span><span class="key key--word"></span>Everyday wording</span> <span><span class="key key--adapter"></span>Overhead adapter</span></p>
             </figure>
           </div>
-          <p class="study__takeaway"><b>What it shows:</b> a model can drift less and still recognise worse, so stability and meaning have to be evaluated together.</p>
+          <h3 class="study__sub">Where it fought back</h3>
+          <ul class="study__snags">
+            <li><b>Tiny objects.</b> Most xView cars are about 10 px, so we also scored detection at an 8-px minimum.</li>
+            <li><b>Platform or dataset?</b> Each view came from different datasets, so controls bounded how much of the drift is really the platform.</li>
+            <li><b>One 4 GB laptop GPU.</b> We cached features and re-verified every result after two environment rebuilds.</li>
+          </ul>
+          <p class="study__takeaway"><b>Where it landed:</b> drift is real, but object size and detector ranking explain more of the overhead gap. We presented it to the panel at the final capstone evaluation in December 2026, with the report, a five-set benchmark and the code.</p>
         </section>
-        <p class="research__stack">CLIP · RemoteCLIP · fine-tuned CLIP · PyTorch · OpenCLIP · DOTA · xView · VisDrone · UAVid</p>
+        <p class="research__stack">Python · PyTorch · OpenCLIP · Hugging Face · scikit-learn · pycocotools · OWLv2 · Grounding DINO · DOTA · xView · VisDrone · UAVid</p>
       </dialog>
 
       <div class="filters" role="group" aria-label="Filter projects">
