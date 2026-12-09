@@ -25,8 +25,9 @@ filterButtons.forEach((btn) => btn.addEventListener("click", () => {
 }));
 
 // Hero photos: three cutouts on one stage. They change on their own every few seconds, pausing
-// on hover or focus, while off screen or in a background tab, and not at all with reduced motion.
-// Once someone uses the arrows, a tap, a swipe or the arrow keys, it stops and leaves them in control
+// while the mouse is over them, while off screen or in a background tab, and not at all with
+// reduced motion. The arrows, a tap, a swipe or the arrow keys change the photo and restart the
+// countdown, so it keeps rotating afterwards
 const shots = document.querySelector(".shots");
 if (shots) {
   const imgs = [...shots.querySelectorAll(".shots__img")];
@@ -49,22 +50,21 @@ if (shots) {
 
   // Autoplay
   const AUTO_MS = 5500;
-  let stopped = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let hovered = false, focused = false, onScreen = true, timer;
+  const stopped = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let hovered = false, onScreen = true, timer;
   const schedule = () => {
     clearTimeout(timer);
-    if (stopped || hovered || focused || !onScreen || document.hidden) return;
+    if (stopped || hovered || !onScreen || document.hidden) return;
     timer = setTimeout(() => { show(current + 1); schedule(); }, AUTO_MS);
   };
   const take = (i) => {
-    stopped = true; clearTimeout(timer);
     show(i);
+    schedule();
     status.textContent = `Photo ${current + 1} of ${imgs.length}: ${imgs[current].alt}`;
   };
-  shots.addEventListener("mouseenter", () => { hovered = true; schedule(); });
-  shots.addEventListener("mouseleave", () => { hovered = false; schedule(); });
-  shots.addEventListener("focusin", () => { focused = true; schedule(); });
-  shots.addEventListener("focusout", () => { focused = false; schedule(); });
+  // Only a real mouse pauses it: a tap on a phone fires a hover that never ends
+  shots.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") { hovered = true; schedule(); } });
+  shots.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") { hovered = false; schedule(); } });
   document.addEventListener("visibilitychange", schedule);
   new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; schedule(); }).observe(shots);
   schedule();
