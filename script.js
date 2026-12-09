@@ -24,15 +24,13 @@ filterButtons.forEach((btn) => btn.addEventListener("click", () => {
   projects.forEach((p) => { p.hidden = f !== "all" && !p.dataset.tags.split(" ").includes(f); });
 }));
 
-// Hero photos: one card, three photos. The arrows step through them; tapping the photo,
+// Hero photos: one frame, three photos. The arrows step through them; tapping the photo,
 // swiping on touch screens and the arrow keys work too
 const shots = document.querySelector(".shots");
 if (shots) {
   const imgs = [...shots.querySelectorAll(".shots__img")];
-  const count = shots.querySelector(".shots__count");
   const status = shots.querySelector(".shots__status");
   const frame = shots.querySelector(".shots__frame");
-  const pad = (n) => String(n).padStart(2, "0");
   let current = 0, prevTimer;
 
   const show = (i) => {
@@ -45,7 +43,6 @@ if (shots) {
     imgs[i].classList.add("is-active");
     prevTimer = setTimeout(() => imgs.forEach((img) => img.classList.remove("is-prev")), 650);
     imgs.forEach((img, n) => img.setAttribute("aria-hidden", String(n !== i)));
-    count.innerHTML = `<b>${pad(i + 1)}</b> — ${imgs[i].dataset.caption}`;
     status.textContent = `Photo ${i + 1} of ${imgs.length}: ${imgs[i].alt}`;
     current = i;
   };
