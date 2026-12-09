@@ -351,8 +351,6 @@ p, dd, .skills p { text-wrap: pretty; }
 #scene-oct[data-beat="5"] .w-spark path { animation: w-drop 1.2s ease-out .7s 2 backwards; }
 #scene-oct[data-beat="5"] .w-spark path:nth-child(2) { animation-delay: .85s; }
 #scene-oct[data-beat="5"] .w-spark path:nth-child(3) { animation-delay: 1s; }
-/* the cue: when the month first opens, the whale gives one small hop */
-#scene-oct.is-greet .w-body { animation: w-hop 1.1s cubic-bezier(.3,.7,.3,1) .4s; }
 
 /* November, told by the camera: tap it and it projects how Chowki came together */
 .n-hit { fill: transparent; }
@@ -361,7 +359,6 @@ p, dd, .skills p { text-wrap: pretty; }
 .scene .n-cam { transform-box: view-box; transform-origin: 104px 57px; transition: transform .5s cubic-bezier(.34,1.4,.64,1); }
 #scene-nov[data-play] .n-cam { transform: rotate(-16deg); }
 #scene-nov[data-play] .n-led { animation: n-rec 1s steps(1) infinite; }
-#scene-nov.is-greet .n-cam { animation: n-swivel 1.4s ease .4s; }
 .n-show { pointer-events: none; }
 .n-beam { fill: #e05bef; opacity: 0; transition: opacity .4s; }
 .scene .n-screen { opacity: 0; transform-origin: left center; transform: scaleX(.04); transition: opacity .3s, transform .55s cubic-bezier(.2,.8,.2,1); }
@@ -435,13 +432,11 @@ p, dd, .skills p { text-wrap: pretty; }
 @keyframes w-push-y { 0% { transform: none; animation-timing-function: cubic-bezier(.2,.6,.4,1); } 45% { transform: translateY(-34px); animation-timing-function: cubic-bezier(.6,0,.8,.4); } 100% { transform: translateY(2px); } }
 @keyframes w-wiggle { 25% { transform: rotate(-3deg); } 55% { transform: rotate(2.5deg); } 80% { transform: rotate(-1deg); } }
 @keyframes w-flick { 35% { transform: rotate(4deg); } 65% { transform: rotate(-5deg); } }
-@keyframes w-hop { 40% { transform: translateY(-7px) rotate(-3deg); } 70% { transform: translateY(1px); } }
 @keyframes w-grow { from { opacity: 0; transform: scaleY(0); } }
 @keyframes w-rise { from { opacity: 0; transform: translateY(6px); } }
 @keyframes w-drop { 0% { opacity: 0; transform: none; } 20% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--dx), var(--dy)); } }
 @keyframes w-glow { from { opacity: .8; transform: scale(.7); } to { opacity: 0; transform: scale(1.5); } }
 @keyframes n-rec { 50% { opacity: .15; } }
-@keyframes n-swivel { 30% { transform: rotate(-22deg); } 60% { transform: rotate(8deg); } 80% { transform: rotate(-3deg); } }
 @keyframes n-twinkle { from { opacity: .3; } to { opacity: 1; } }
 @keyframes n-pop { from { opacity: 0; transform: scale(.5); } }
 @keyframes n-draw { from { stroke-dashoffset: 100; } }
@@ -481,6 +476,13 @@ p, dd, .skills p { text-wrap: pretty; }
 .scene__say li.is-on { opacity: 1; transform: none; transition-duration: .35s; transition-delay: .2s; } /* the old line leaves before the new one arrives */
 .scene.is-still .scene__say { position: static; margin-top: 6px; gap: 3px; } /* the whole story as a list under the picture, never over it */
 .scene.is-still .scene__say li { grid-area: auto; opacity: 1; transform: none; font-size: 12px; }
+/* The cue: the part you can tap gives a little wiggle every few seconds (about 1s of movement, then a rest), until that month has been played once */
+.scene.is-on:not(.is-played):not([data-play]) .n-cam { animation: n-cue 3.6s ease-in-out .4s infinite; }
+.scene.is-on:not(.is-played):not([data-play]) .w-body { animation: w-cue 3.6s ease-in-out .4s infinite; }
+.scene.is-on:not(.is-played):not([data-play]) .d-app { animation: d-cue 3.6s ease-in-out .4s infinite; }
+@keyframes n-cue { 0%, 30%, 100% { transform: none; } 8% { transform: rotate(-22deg); } 17% { transform: rotate(8deg); } 23% { transform: rotate(-3deg); } }
+@keyframes w-cue { 0%, 28%, 100% { transform: none; } 7% { transform: translateY(-7px) rotate(-4deg); } 14% { transform: translateY(0) rotate(3deg); } 21% { transform: rotate(-1.5deg); } }
+@keyframes d-cue { 0%, 26%, 100% { transform: none; } 6% { transform: translateY(calc(-5px * var(--wig, 1))) rotate(calc(-3deg * var(--wig, 1))) scale(1.04); } 12% { transform: translateY(0) rotate(calc(2.5deg * var(--wig, 1))) scale(1.04); } 18% { transform: rotate(calc(-1.5deg * var(--wig, 1))) scale(1.02); } }
 /* The cue: a tiny two-star twinkle on the part you can tap, in the card's own pinks, until that month has been played once */
 .s-glint path { fill: #e05bef; opacity: 0; pointer-events: none; }
 .s-glint .s-glint2 { fill: var(--x-ink); }
@@ -493,7 +495,8 @@ p, dd, .skills p { text-wrap: pretty; }
 }
 /* On a phone the picture is too short to write over, so the line sits just under it */
 @media (max-width: 600px) {
-  .scene .s-glint { scale: 1.7; } /* the picture shrinks to about half, so the twinkle grows a little to stay findable */
+  .scene .s-glint { scale: 1.7; }
+  .scene .d-app { --wig: 1.6; } /* the chat is the biggest part, so on a phone its wiggle needs more swing to be seen */ /* the picture shrinks to about half, so the twinkle grows a little to stay findable */
   .scene__say { position: static; min-height: 2.7em; margin-top: 6px; }
   .scene__say li { padding: 0 4px; background: none; }
   .scene.is-still .scene__say { min-height: 0; }
