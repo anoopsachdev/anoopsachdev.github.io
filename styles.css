@@ -479,10 +479,11 @@ p, dd, .skills p { text-wrap: pretty; }
 /* The cue: the part you can tap gives a little wiggle every few seconds (about 1s of movement, then a rest), until that month has been played once */
 .scene.is-on:not(.is-played):not([data-play]) .n-cam { animation: n-cue 3.6s ease-in-out .4s infinite; }
 .scene.is-on:not(.is-played):not([data-play]) .w-body { animation: w-cue 3.6s ease-in-out .4s infinite; }
-.scene.is-on:not(.is-played):not([data-play]) .d-app { animation: d-cue 3.6s ease-in-out .4s infinite; }
+/* the chat is the biggest shape, so it only leans and settles, slowly, with a longer rest: a nudge, not a shake */
+.scene.is-on:not(.is-played):not([data-play]) .d-app { animation: d-cue 4.8s ease-in-out .6s infinite; }
 @keyframes n-cue { 0%, 30%, 100% { transform: none; } 8% { transform: rotate(-22deg); } 17% { transform: rotate(8deg); } 23% { transform: rotate(-3deg); } }
 @keyframes w-cue { 0%, 28%, 100% { transform: none; } 7% { transform: translateY(-7px) rotate(-4deg); } 14% { transform: translateY(0) rotate(3deg); } 21% { transform: rotate(-1.5deg); } }
-@keyframes d-cue { 0%, 26%, 100% { transform: none; } 6% { transform: translateY(calc(-4px * var(--wig, 1))) rotate(calc(-2.5deg * var(--wig, 1))) scale(1.03); } 12% { transform: translateY(0) rotate(calc(2deg * var(--wig, 1))) scale(1.03); } 18% { transform: rotate(calc(-1.2deg * var(--wig, 1))) scale(1.015); } }
+@keyframes d-cue { 0%, 40%, 100% { transform: none; } 14% { transform: translateY(calc(-2px * var(--wig, 1))) rotate(calc(-2deg * var(--wig, 1))); } 28% { transform: translateY(0) rotate(calc(1.1deg * var(--wig, 1))); } }
 /* The cue: a tiny two-star twinkle on the part you can tap, in the card's own pinks, until that month has been played once */
 .s-glint path { fill: #e05bef; opacity: 0; pointer-events: none; }
 .s-glint .s-glint2 { fill: var(--x-ink); }
@@ -495,8 +496,8 @@ p, dd, .skills p { text-wrap: pretty; }
 }
 /* On a phone the picture is too short to write over, so the line sits just under it */
 @media (max-width: 600px) {
-  .scene .s-glint { scale: 1.7; }
-  .scene .d-app { --wig: 1.35; } /* the chat is the biggest part, so on a phone its wiggle needs more swing to be seen */ /* the picture shrinks to about half, so the twinkle grows a little to stay findable */
+  .scene .s-glint { scale: 1.7; } /* the picture shrinks to about half, so the twinkle grows a little to stay findable */
+  .scene .d-app { --wig: 1.35; } /* the chat is the biggest part, so on a phone its lean needs a little more swing to be seen */
   .scene__say { position: static; min-height: 2.7em; margin-top: 6px; }
   .scene__say li { padding: 0 4px; background: none; }
   .scene.is-still .scene__say { min-height: 0; }
