@@ -890,7 +890,7 @@ html.study-open { overflow: hidden; }
   background: var(--surface); border: 1px solid var(--line);
   box-shadow: 0 20px 40px -32px rgb(0 0 0 / .35);
 }
-.profile__photo { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; object-position: 50% 22%; border-radius: 12px; }
+.profile__photo { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 12px; }
 .profile .facts { grid-template-columns: 1fr 1fr; gap: 0 14px; margin: 6px 6px 0; border-top: 0; }
 .profile .facts div { padding: 10px 0; }
 .profile .facts div:nth-last-child(-n+2) { border-bottom: 0; padding-bottom: 4px; }
