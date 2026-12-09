@@ -33,7 +33,7 @@ if (shots) {
   const imgs = [...shots.querySelectorAll(".shots__img")];
   const status = shots.querySelector(".shots__status");
   const frame = shots.querySelector(".shots__frame");
-  let current = 0, leaveTimer;
+  let current = 0, leaveTimer, toneTimer;
 
   const show = (i) => {
     i = (i + imgs.length) % imgs.length;
@@ -43,6 +43,9 @@ if (shots) {
     imgs[current].classList.replace("is-active", "is-leaving");
     imgs[i].classList.add("is-active");
     leaveTimer = setTimeout(() => imgs.forEach((img) => img.classList.remove("is-leaving")), 600);
+    frame.classList.add("is-toning");
+    clearTimeout(toneTimer);
+    toneTimer = setTimeout(() => frame.classList.remove("is-toning"), 950);
     frame.dataset.tone = imgs[i].dataset.tone;
     imgs.forEach((img, n) => img.setAttribute("aria-hidden", String(n !== i)));
     current = i;
