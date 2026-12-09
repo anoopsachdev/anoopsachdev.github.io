@@ -777,6 +777,57 @@ html.study-open { overflow: hidden; }
   .research, .research__arrow { transition: none; }
 }
 
+/* Contrast: the capstone card and the dialog's header sit on deep navy (Thapar's presentation navy),
+   so the research stands apart from the cream page. Thapar's red and gold carry the brand on top of it.
+   Text on navy: white 15:1, light blue-grey 10:1, gold 7.7:1. */
+.research, .study {
+  --n-bg: #141a4f;
+  --n-bg-2: #1d2668;
+  --n-ink: #ffffff;
+  --n-muted: #c9cfee;
+  --n-gold: #daaa00;
+  --n-red: #f0716a;     /* Thapar red, lifted to read on navy */
+  --n-blue: #a9b5ff;
+}
+.research {
+  color: var(--n-ink); border-color: var(--n-bg);
+  background:
+    radial-gradient(110% 160% at 0% 0%, rgb(145 26 29 / .38), transparent 55%),
+    linear-gradient(135deg, var(--n-bg-2), var(--n-bg) 65%) var(--n-bg);
+}
+.research::before { height: 4px; background: linear-gradient(90deg, #911a1d, #c4352f 55%, #daaa00); }
+.research:hover, .research.reveal.in:hover { border-color: var(--n-bg); box-shadow: 0 24px 46px -26px rgb(20 26 79 / .75); }
+.research h3 { color: var(--n-ink); }
+.research__summary { color: var(--n-muted); }
+.research .kicker, .research__cue { color: var(--n-gold); }
+:is(.research, .study__band) .kicker .dot { background: var(--n-red); box-shadow: 0 0 0 4px rgb(240 113 106 / .28); }
+:is(.research, .study__band) .research__badge { background: #911a1d; }
+.research__open:focus-visible::after { outline-color: var(--n-gold); }
+.research .viz-over { fill: var(--n-red); opacity: .9; }
+.research .viz-uav { fill: var(--n-blue); opacity: .9; }
+.research .viz-centroid { fill: var(--n-bg); }
+.research .viz-centroid--over { stroke: var(--n-red); }
+.research .viz-centroid--uav { stroke: var(--n-blue); }
+.research .viz-drift { stroke: rgb(255 255 255 / .85); }
+.research .viz-label { fill: var(--n-ink); }
+
+/* Dialog: navy title band, red-to-gold strip on top, light body for long reading */
+.study { --pad-t: 30px; --pad-x: 32px; padding: var(--pad-t) var(--pad-x) 26px; }
+.study::before { z-index: 1; height: 4px; background: linear-gradient(90deg, #911a1d, #c4352f 55%, #daaa00); }
+.study__band {
+  position: relative; margin: calc(-1 * var(--pad-t)) calc(-1 * var(--pad-x)) 0;
+  padding: calc(var(--pad-t) + 4px) var(--pad-x) 22px; border-bottom: 0;
+  color: var(--n-ink);
+  background:
+    radial-gradient(90% 140% at 0% 0%, rgb(145 26 29 / .32), transparent 55%),
+    linear-gradient(135deg, var(--n-bg-2), var(--n-bg) 65%) var(--n-bg);
+}
+.study__band::after { content: ""; position: absolute; left: var(--pad-x); bottom: 0; width: 56px; height: 3px; background: var(--n-gold); }
+.study__band .kicker { color: var(--n-gold); }
+.study__band h2 { color: var(--n-ink); }
+.study__band .study__formal { color: var(--n-muted); }
+.study .panel__close { margin: calc(-1 * var(--pad-t) + 16px) calc(-1 * var(--pad-x) + 14px) 0 12px; }
+
 /* Project cards: whole card toggles the extra detail; links stay clickable on top */
 .project { position: relative; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .project__open { all: unset; cursor: pointer; }
@@ -1227,6 +1278,7 @@ html.story-open { overflow: hidden; }
   .panel { width: 100vw; max-height: 92vh; margin: auto 0 0; padding: 26px 18px 22px; border-radius: 18px 18px 0 0; }
   .study .kicker__sep { display: none; }
   .study .kicker__text > span:not(.kicker__sep) { display: block; white-space: normal; }
+  .study { --pad-t: 26px; --pad-x: 18px; padding: var(--pad-t) var(--pad-x) 22px; }
   .study__band h2 { font-size: 25px; line-height: 1.15; margin-right: 0; }
   .study__formal { margin-right: 0; font-size: 13px; }
   .study__figure { max-width: none; }
