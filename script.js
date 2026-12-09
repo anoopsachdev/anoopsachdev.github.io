@@ -348,7 +348,7 @@ document.querySelectorAll(".scene").forEach((fig) => {
     stop();
     void fig.getBoundingClientRect(); // so a replay starts from the beginning
     fig.setAttribute("data-play", "");
-    fig.classList.add("is-played"); // the ripple cue has done its job
+    fig.classList.add("is-played"); // the twinkle cue has done its job
     try {
       const seen = monthsPlayed();
       if (!seen.includes(fig.id)) sessionStorage.setItem("monthsPlayed", JSON.stringify([...seen, fig.id]));
