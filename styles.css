@@ -95,18 +95,18 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 16px; }
 /* Hero photos: cutouts of me on a muted stage. The stage starts a quarter of the way down, so my
    head breaks out above it; the cutout is clipped at the stage's sides and bottom only.
    Each photo tints the stage with a quiet tone from where it was taken */
-:root { --st-cafe: #e9e3d8; --st-muscat: #dfe3e3; --st-dubai: #ece1cf; }
+:root { --st-cafe: #e9e3d8; --st-muscat: #dfe3e3; --st-studio: #ece1cf; }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) { --st-cafe: #26231f; --st-muscat: #1f2427; --st-dubai: #2a241b; }
+  :root:not([data-theme="light"]) { --st-cafe: #26231f; --st-muscat: #1f2427; --st-studio: #2a241b; }
 }
-:root[data-theme="dark"] { --st-cafe: #26231f; --st-muscat: #1f2427; --st-dubai: #2a241b; }
+:root[data-theme="dark"] { --st-cafe: #26231f; --st-muscat: #1f2427; --st-studio: #2a241b; }
 .hero__photo { position: relative; margin: 0; width: clamp(272px, 23vw, 330px); justify-self: end; }
 .shots__frame {
   position: relative; aspect-ratio: 4 / 5; --stage: var(--st-cafe);
   touch-action: pan-y; -webkit-user-select: none; user-select: none;
 }
 .shots__frame[data-tone="muscat"] { --stage: var(--st-muscat); }
-.shots__frame[data-tone="dubai"] { --stage: var(--st-dubai); }
+.shots__frame[data-tone="studio"] { --stage: var(--st-studio); }
 .shots__stage {
   position: absolute; inset: 24% 0 0; border-radius: 6px; background: var(--stage);
   transition: background-color .9s ease;
