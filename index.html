@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=79">
+  <link rel="stylesheet" href="styles.css?v=80">
 </head>
 <body>
   <header class="nav">
@@ -63,13 +63,13 @@
       <!-- Three photos in one card, styled like the About profile card. Arrows, tap the photo, swipe, or arrow keys -->
       <figure class="hero__photo shots" aria-roledescription="carousel" aria-label="Photos of me">
         <div class="shots__frame">
-          <img class="shots__img is-active" src="assets/img/hero-cafe.webp" alt="Anoop in a white turban and glasses, smiling while working on a MacBook at a café table" width="800" height="1000" fetchpriority="high">
-          <img class="shots__img" src="assets/img/hero-muscat.webp" alt="Anoop in a black turban, smiling on a boat off the coast of Muscat, Oman" width="800" height="1000" decoding="async" aria-hidden="true">
-          <img class="shots__img" src="assets/img/hero-dubai.webp" alt="Anoop in a cream turban and shirt, smiling at a restaurant in Dubai, UAE" width="800" height="1000" decoding="async" aria-hidden="true">
+          <img class="shots__img is-active" src="assets/img/hero-cafe.webp" alt="Anoop in a white turban and glasses, smiling while working on a MacBook at a café table" width="800" height="1000" fetchpriority="high" data-caption="Deep work">
+          <img class="shots__img" src="assets/img/hero-muscat.webp" alt="Anoop in a black turban, smiling on a boat off the coast of Muscat, Oman" width="800" height="1000" decoding="async" aria-hidden="true" data-caption="Muscat, Oman">
+          <img class="shots__img" src="assets/img/hero-dubai.webp" alt="Anoop in a cream turban and shirt, smiling at a restaurant in Dubai, UAE" width="800" height="1000" decoding="async" aria-hidden="true" data-caption="Dubai, UAE">
           <button class="shots__next" type="button" tabindex="-1" aria-hidden="true"></button>
         </div>
         <div class="shots__bar">
-          <span class="shots__count" aria-hidden="true"><b>01</b> / 03</span>
+          <span class="shots__count" aria-hidden="true"><b>01</b> — Deep work</span>
           <span class="shots__nav">
             <button class="shots__arrow" type="button" data-step="-1" aria-label="Previous photo"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M13 8H3M7 4 3 8l4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
             <button class="shots__arrow" type="button" data-step="1" aria-label="Next photo"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -1228,6 +1228,6 @@
     </nav>
   </footer>
 
-  <script src="script.js?v=47"></script>
+  <script src="script.js?v=48"></script>
 </body>
 </html>

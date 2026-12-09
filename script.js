@@ -45,7 +45,7 @@ if (shots) {
     imgs[i].classList.add("is-active");
     prevTimer = setTimeout(() => imgs.forEach((img) => img.classList.remove("is-prev")), 650);
     imgs.forEach((img, n) => img.setAttribute("aria-hidden", String(n !== i)));
-    count.innerHTML = `<b>${pad(i + 1)}</b> / ${pad(imgs.length)}`;
+    count.innerHTML = `<b>${pad(i + 1)}</b> — ${imgs[i].dataset.caption}`;
     status.textContent = `Photo ${i + 1} of ${imgs.length}: ${imgs[i].alt}`;
     current = i;
   };

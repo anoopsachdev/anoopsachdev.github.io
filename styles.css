@@ -115,8 +115,9 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 16px; }
   background: none; cursor: pointer; -webkit-tap-highlight-color: transparent;
 }
 /* Footer: a mono counter like the section numbers, and round arrows like the theme toggle */
-.shots__bar { display: flex; align-items: center; justify-content: space-between; padding: 10px 0 0 6px; }
-.shots__count { font: 500 12px var(--mono); letter-spacing: .05em; color: var(--muted); }
+.shots__bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0 0 6px; }
+/* Caption reads like the section labels: 01 — ABOUT */
+.shots__count { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font: 500 11.5px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 .shots__count b { font-weight: 500; color: var(--ink); }
 .shots__nav { display: flex; gap: 6px; }
 .shots__arrow {
@@ -1178,7 +1179,9 @@ html.story-open { overflow: hidden; }
 /* RESPONSIVE */
 @media (max-width: 900px) {
   .hero { gap: 32px; padding-top: 40px; }
-  .hero__photo { width: clamp(200px, 27vw, 240px); }
+  .hero__photo { width: clamp(236px, 30vw, 256px); }
+  .shots__arrow { width: 28px; height: 28px; }
+  .shots__count { font-size: 11px; letter-spacing: .04em; }
   .stats { grid-template-columns: 1fr 1fr; }
   .stats div:nth-child(3) { padding-left: 0; border-left: 0; }
   .stats div:nth-child(n+3) { border-top: 1px solid var(--line); }
