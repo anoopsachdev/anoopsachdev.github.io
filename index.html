@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=96">
+  <link rel="stylesheet" href="styles.css?v=97">
 </head>
 <body>
   <header class="nav">
@@ -65,10 +65,11 @@
           <li><a href="mailto:anoopsinghsachdev@gmail.com">Email</a></li>
         </ul>
       </div>
-      <!-- Three cutouts of me, straight on the page. They change on their own every few seconds (paused when off
+      <!-- Three cutouts of me on one stage. They change on their own every few seconds (paused when off
            screen, off for reduced motion); arrows, tap, swipe and arrow keys work too and keep it going -->
       <figure class="hero__photo shots" aria-roledescription="carousel" aria-label="Photos of me">
         <div class="shots__frame" data-tone="cafe">
+          <div class="shots__stage" aria-hidden="true"></div>
           <div class="shots__cut">
             <img class="shots__img is-active" src="assets/img/hero-cafe-cut.webp" alt="Anoop in a white turban and glasses, smiling while working on a MacBook" width="800" height="1000" fetchpriority="high" data-tone="cafe">
             <img class="shots__img" src="assets/img/hero-muscat-cut.webp" alt="Anoop in a black turban and jacket, smiling, on a boat trip in Muscat, Oman" width="800" height="1000" decoding="async" aria-hidden="true" data-tone="muscat">
