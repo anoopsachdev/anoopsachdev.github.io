@@ -429,6 +429,10 @@ const FDE_PROGRAMME = {
       }
     });
     if (kickerText) kickerText.textContent = finished ? " Completed · Xebia" : " Currently · Xebia";
+    // Over: the dot turns into a check and screen readers hear "Completed" too
+    const section = track.closest(".now");
+    section.classList.toggle("is-finished", finished);
+    section.setAttribute("aria-label", finished ? "Completed" : "Currently");
   };
   update();
   // Transitions start after the first paint, so the dot doesn't slide in on load

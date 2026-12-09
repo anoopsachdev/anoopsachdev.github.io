@@ -140,6 +140,9 @@ p, dd, .skills p { text-wrap: pretty; }
 .now__top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
 .now .kicker { display: flex; align-items: center; gap: 8px; margin: 0; color: var(--x-ink); }
 .now .dot { background: var(--x-ink); box-shadow: 0 0 0 4px color-mix(in srgb, var(--x-ink) 20%, transparent); }
+/* once the programme is over, the "live" dot becomes a small check */
+.now.is-finished .dot { position: relative; flex: none; width: 14px; height: 14px; box-shadow: none; }
+.now.is-finished .dot::after { content: ""; position: absolute; left: 4.7px; top: 2.4px; width: 3.4px; height: 6.8px; border: solid var(--surface); border-width: 0 1.8px 1.8px 0; transform: rotate(45deg); }
 .now__badge {
   font: 500 11.5px var(--mono); letter-spacing: .04em; padding: 4px 10px; border-radius: 999px;
   color: var(--x-ink); background: color-mix(in srgb, var(--x-ink) 10%, transparent);
