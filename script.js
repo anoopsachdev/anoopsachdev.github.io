@@ -24,14 +24,15 @@ filterButtons.forEach((btn) => btn.addEventListener("click", () => {
   projects.forEach((p) => { p.hidden = f !== "all" && !p.dataset.tags.split(" ").includes(f); });
 }));
 
-// Hero photos: one frame, three photos. Tap or click the photo for the next one,
-// pick one with the dots, swipe on touch screens, or use the arrow keys
+// Hero photos: one card, three photos. The arrows step through them; tapping the photo,
+// swiping on touch screens and the arrow keys work too
 const shots = document.querySelector(".shots");
 if (shots) {
   const imgs = [...shots.querySelectorAll(".shots__img")];
-  const dots = [...shots.querySelectorAll(".shots__dots button")];
-  const cap = shots.querySelector(".shots__cap");
+  const count = shots.querySelector(".shots__count");
+  const status = shots.querySelector(".shots__status");
   const frame = shots.querySelector(".shots__frame");
+  const pad = (n) => String(n).padStart(2, "0");
   let current = 0, prevTimer;
 
   const show = (i) => {
@@ -42,13 +43,10 @@ if (shots) {
     // The outgoing photo stays opaque underneath until the new one has fully faded in
     imgs[current].classList.replace("is-active", "is-prev");
     imgs[i].classList.add("is-active");
-    prevTimer = setTimeout(() => imgs.forEach((img) => img.classList.remove("is-prev")), 750);
+    prevTimer = setTimeout(() => imgs.forEach((img) => img.classList.remove("is-prev")), 650);
     imgs.forEach((img, n) => img.setAttribute("aria-hidden", String(n !== i)));
-    dots.forEach((d, n) => d.setAttribute("aria-current", String(n === i)));
-    cap.innerHTML = `<b>0${i + 1}</b> ${imgs[i].dataset.caption}`;
-    cap.classList.remove("is-swapping");
-    void cap.offsetWidth;
-    cap.classList.add("is-swapping");
+    count.innerHTML = `<b>${pad(i + 1)}</b> / ${pad(imgs.length)}`;
+    status.textContent = `Photo ${i + 1} of ${imgs.length}: ${imgs[i].alt}`;
     current = i;
   };
 
@@ -57,15 +55,12 @@ if (shots) {
     if (swiped) { swiped = false; return; }
     show(current + 1);
   });
-  dots.forEach((d, n) => d.addEventListener("click", () => show(n)));
+  shots.querySelectorAll(".shots__arrow").forEach((b) => b.addEventListener("click", () => show(current + Number(b.dataset.step))));
   shots.addEventListener("keydown", (e) => {
     const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
     if (!step) return;
     e.preventDefault();
-    // From a dot, move relative to that dot and take focus along, like a tab list
-    const onDot = dots.indexOf(document.activeElement);
-    show((onDot >= 0 ? onDot : current) + step);
-    if (onDot >= 0) dots[current].focus();
+    show(current + step);
   });
 
   // Swipe left for the next photo, right for the previous; vertical scrolling is left alone
