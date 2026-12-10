@@ -636,6 +636,39 @@ document.querySelectorAll(".project, .now").forEach((el) => {
   io.observe(card);
 })();
 
+// About card: a vision model "runs" on the photo the first time the card is properly on screen, then the
+// facts decode like streamed data. Once per visit; nothing with reduced motion
+(() => {
+  const card = document.querySelector(".profile"), img = card && card.querySelector(".profile__photo");
+  if (!card || !img || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const det = document.createElement("div"); det.className = "profile__det"; det.setAttribute("aria-hidden", "true");
+  det.innerHTML = '<div class="profile__scan"></div><div class="profile__box"><i></i><i></i><i></i><i></i><span class="profile__tag">person <b></b></span></div>';
+  card.appendChild(det);
+  const place = () => { Object.assign(det.style, { left: img.offsetLeft + "px", top: img.offsetTop + "px", width: img.offsetWidth + "px", height: img.offsetHeight + "px" }); };
+  place(); addEventListener("resize", place);
+  const values = [...card.querySelectorAll(".facts dd")];
+  const glyphs = "01ABCDEFGHJKLMNPQRSTUVWXYZ#%&/<>";
+  const decode = (dd, delay) => setTimeout(() => {
+    const real = dd.textContent; dd.setAttribute("aria-label", real);
+    dd.style.minHeight = dd.offsetHeight + "px"; dd.style.maxHeight = dd.offsetHeight + "px"; dd.style.overflow = "hidden"; // scrambled text never reflows the card
+    const t0 = performance.now(), dur = 650;
+    const step = (t) => {
+      const k = Math.min(1, (t - t0) / dur), n = Math.floor(real.length * k);
+      dd.textContent = real.slice(0, n) + [...real.slice(n)].map((ch) => (ch === " " ? " " : glyphs[(Math.random() * glyphs.length) | 0])).join("");
+      if (k < 1) requestAnimationFrame(step); else { dd.textContent = real; dd.removeAttribute("aria-label"); dd.style.minHeight = dd.style.maxHeight = dd.style.overflow = ""; }
+    };
+    requestAnimationFrame(step);
+  }, delay);
+  const io = new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) return;
+    io.disconnect(); place();
+    card.classList.add("cv-run");
+    values.forEach((dd, i) => decode(dd, 1250 + i * 170));
+    setTimeout(() => { card.classList.remove("cv-run"); card.classList.add("cv-done"); }, 4200);
+  }, { threshold: 0.6 });
+  io.observe(card);
+})();
+
 // Capstone card figure: each point gets the offset back to one shared blob in the middle, so the
 // scroll can play the clusters separating (see "Capstone card" in styles.css)
 document.querySelectorAll(".research__visual .research__viz").forEach((svg) => {

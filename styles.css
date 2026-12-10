@@ -980,6 +980,31 @@ html.study-open { overflow: hidden; }
   box-shadow: 0 20px 40px -32px rgb(0 0 0 / .35);
 }
 .profile__photo { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 12px; }
+/* About card: when it comes into view it "runs a vision model" on the photo: a scan line passes, detection
+   brackets snap round me with a label and a filling confidence bar, then the facts decode like streamed data.
+   The overlay then fades, and returns as a quiet frame when the photo is hovered */
+.profile__det { position: absolute; pointer-events: none; z-index: 2; border-radius: 12px; overflow: hidden; }
+.profile__scan { position: absolute; left: 0; right: 0; top: 0; height: 26%; transform: translateY(-110%);
+  background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--accent) 22%, transparent) 85%, color-mix(in srgb, var(--accent) 55%, transparent) 99%, transparent); }
+.profile__box { position: absolute; left: 36%; top: 3%; width: 33%; height: 38%; opacity: 0; transform: scale(1.35); }
+.profile__box i { position: absolute; width: 16px; height: 16px; border: 2px solid var(--accent); }
+.profile__box i:nth-child(1) { left: 0; top: 0; border-right: 0; border-bottom: 0; border-top-left-radius: 4px; }
+.profile__box i:nth-child(2) { right: 0; top: 0; border-left: 0; border-bottom: 0; border-top-right-radius: 4px; }
+.profile__box i:nth-child(3) { left: 0; bottom: 0; border-right: 0; border-top: 0; border-bottom-left-radius: 4px; }
+.profile__box i:nth-child(4) { right: 0; bottom: 0; border-left: 0; border-top: 0; border-bottom-right-radius: 4px; }
+.profile__tag { position: absolute; left: 0; top: calc(100% + 6px); display: flex; align-items: center; gap: 6px; padding: 3px 7px; border-radius: 6px; white-space: nowrap;
+  font: 600 10px var(--mono); letter-spacing: .04em; color: #fff; background: var(--accent); }
+.profile__tag b { display: block; width: 28px; height: 3px; border-radius: 2px; background: rgb(255 255 255 / .35); overflow: hidden; }
+.profile__tag b::after { content: ""; display: block; height: 100%; width: 100%; background: #fff; transform-origin: left; transform: scaleX(0); }
+.profile.cv-run .profile__scan { animation: cv-scan 1.1s cubic-bezier(.45,0,.3,1) forwards; }
+.profile.cv-run .profile__box { animation: cv-box .5s cubic-bezier(.2,.8,.2,1) .75s forwards, cv-out .6s ease 3.4s forwards; }
+.profile.cv-run .profile__tag b::after { animation: cv-conf .7s cubic-bezier(.2,.7,.2,1) 1.15s forwards; }
+@media (hover: hover) { .profile.cv-done:hover .profile__box { opacity: .75; transform: none; transition: opacity .3s ease; } .profile.cv-done:hover .profile__tag b::after { transform: none; } }
+@keyframes cv-scan { to { transform: translateY(420%); } }
+@keyframes cv-box { to { opacity: 1; transform: none; } }
+@keyframes cv-out { to { opacity: 0; transform: none; } }
+@keyframes cv-conf { to { transform: scaleX(.94); } }
+@media (prefers-reduced-motion: reduce) { .profile__det { display: none; } }
 .profile .facts { grid-template-columns: 1fr 1fr; gap: 0 14px; margin: 6px 6px 0; border-top: 0; }
 .profile .facts div { padding: 10px 0; }
 .profile .facts div:nth-last-child(-n+2) { border-bottom: 0; padding-bottom: 4px; }
