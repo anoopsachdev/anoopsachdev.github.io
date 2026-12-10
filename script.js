@@ -806,15 +806,21 @@ if (rail && topbar) {
   layout();
 }
 
-// Toolkit rows: a mouse gets the hover highlight; on a phone a tap lights the row the same way.
-// One row at a time; tapping it again or anywhere else clears it
+// Toolkit on a phone does what hover does on a laptop, from a tap: the row lights up, and a tapped chip
+// lifts in its brand colour. Another chip in the lit row takes the lift; the lit chip, the row's own
+// space, or a tap anywhere else clears it. One row at a time
 (() => {
   const rows = [...document.querySelectorAll(".skills > div")];
   if (!rows.length) return;
-  const clear = (keep) => rows.forEach((r) => { if (r !== keep) r.classList.remove("is-on"); });
-  rows.forEach((row) => row.addEventListener("click", () => {
+  const clear = () => document.querySelectorAll(".skills .is-on").forEach((el) => el.classList.remove("is-on"));
+  rows.forEach((row) => row.addEventListener("click", (e) => {
     if (hoverable.matches) return;
-    clear(row); row.classList.toggle("is-on");
+    const chip = e.target.closest(".chip"), lit = row.classList.contains("is-on");
+    const same = chip ? chip.classList.contains("is-on") : lit;
+    clear();
+    if (same) return;
+    row.classList.add("is-on");
+    if (chip) chip.classList.add("is-on");
   }));
   document.addEventListener("click", (e) => { if (!e.target.closest(".skills > div")) clear(); });
 })();

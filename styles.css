@@ -1106,10 +1106,14 @@ html:not(.is-touch) .project:hover .project__card { border-color: var(--accent);
 .chip { --brand: var(--bl, var(--accent)); }
 :root[data-theme="dark"] .chip { --brand: var(--bd, var(--accent)); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .chip { --brand: var(--bd, var(--accent)); } }
+/* a mouse lifts the chip under it; on a phone the tapped chip does the same (script adds .is-on) */
 @media (hover: hover) {
-  .chip:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--brand) 55%, var(--line)); box-shadow: 0 8px 18px -12px color-mix(in srgb, var(--brand) 60%, transparent); }
-  .chip:hover svg { color: var(--brand); }
+  html:not(.is-touch) .chip:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--brand) 55%, var(--line)); box-shadow: 0 8px 18px -12px color-mix(in srgb, var(--brand) 60%, transparent); }
+  html:not(.is-touch) .chip:hover svg { color: var(--brand); }
 }
+.chip.is-on { transform: translateY(-2px); border-color: color-mix(in srgb, var(--brand) 55%, var(--line)); box-shadow: 0 8px 18px -12px color-mix(in srgb, var(--brand) 60%, transparent); }
+.chip.is-on svg { color: var(--brand); }
+.chip { -webkit-tap-highlight-color: transparent; }
 /* when a group scrolls in, its chips load one after another */
 .skills > .reveal.in .chip { animation: r-chip .45s cubic-bezier(.2,.7,.2,1) calc(var(--rd, 0s) + 120ms + var(--ci) * 40ms) backwards; }
 @keyframes r-chip { from { opacity: 0; transform: translateY(6px) scale(.94); } }
