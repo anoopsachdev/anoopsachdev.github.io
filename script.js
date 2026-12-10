@@ -587,10 +587,26 @@ document.querySelectorAll(".project, .now").forEach((el) => {
   const aura = document.createElement("div"); aura.className = "now__aura"; aura.setAttribute("aria-hidden", "true");
   const orb = document.createElement("span"); orb.className = "now__orb"; orb.setAttribute("aria-hidden", "true");
   card.append(aura, orb);
+  // a faint agent workflow graph behind the content: plan → memory/tools → reflect → answer
+  const NS = "http://www.w3.org/2000/svg", graph = document.createElementNS(NS, "svg");
+  graph.setAttribute("class", "now__graph"); graph.setAttribute("aria-hidden", "true");
+  card.prepend(graph);
+  const NODES = [["plan", .6, .22], ["memory", .69, .16], ["tools", .7, .27], ["reflect", .8, .22], ["answer", .9, .26]];
+  const EDGES = [[0, 1], [0, 2], [1, 3], [2, 3], [3, 4], [2, 4]];
+  const buildGraph = () => {
+    const w = card.offsetWidth, h = card.offsetHeight; graph.setAttribute("viewBox", `0 0 ${w} ${h}`);
+    const pts = NODES.map(([, x, y]) => [x * w, y * h]);
+    graph.innerHTML = EDGES.map(([a, b], i) => { const [x1, y1] = pts[a], [x2, y2] = pts[b], mx = (x1 + x2) / 2;
+      return `<path class="g-edge" style="--i:${i}" pathLength="100" d="M${x1} ${y1} C${mx} ${y1} ${mx} ${y2} ${x2} ${y2}"/><circle class="g-pulse" style="--i:${i}" r="2.4"><animateMotion dur=".5s" begin="indefinite" fill="freeze" path="M${x1} ${y1} C${mx} ${y1} ${mx} ${y2} ${x2} ${y2}"/></circle>`; }).join("")
+      + pts.map(([x, y], i) => `<g class="g-node" style="--i:${i}"><circle cx="${x}" cy="${y}" r="4"/><text x="${x}" y="${y - 9}">${NODES[i][0]}</text></g>`).join("");
+  };
   const say = (t) => { log.textContent = "✦ " + t; };
   const label = (li) => li.querySelector(".track__btn span").textContent;
   const run = () => {
+    buildGraph();
     card.classList.add("agent-run");
+    // pulses run along the graph's edges in order while the orb travels
+    graph.querySelectorAll("animateMotion").forEach((m, i) => setTimeout(() => { try { m.beginElement(); } catch (e) {} }, 260 + i * 160));
     say("Thinking…");
     const box = card.getBoundingClientRect();
     // each month's stretch of line, in reading order

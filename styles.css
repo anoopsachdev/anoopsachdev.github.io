@@ -264,6 +264,23 @@ p, dd, .skills p { text-wrap: pretty; }
 .now.agent-run .track > li:not(.now__stage) .track__btn { transition: opacity .35s ease, filter .35s ease; }
 .now.agent-run .track > li:not(.now__stage):not(.is-fetched) .track__btn { opacity: .35; filter: blur(2.5px); }
 .now.agent-done .kicker .dot { animation: agent-ping .9s ease-out; }
+/* the faint workflow graph behind the run: edges draw in order, pulses travel them, nodes light up, then it all fades */
+.now { isolation: isolate; } /* so the graph can sit behind the content but above the card background */
+.now__graph { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; opacity: 0; transition: opacity .5s ease; }
+.now.agent-run .now__graph { opacity: 1; }
+.now__graph .g-edge { fill: none; stroke: color-mix(in srgb, #e05bef 45%, transparent); stroke-width: 1.2; stroke-dasharray: 100; stroke-dashoffset: 100; }
+.now.agent-run .now__graph .g-edge { animation: g-draw .45s ease calc(.2s + var(--i) * .16s) forwards; }
+.now__graph .g-pulse { fill: #e05bef; opacity: 0; }
+.now.agent-run .now__graph .g-pulse { animation: g-blip .5s ease calc(.26s + var(--i) * .16s) forwards; }
+.now__graph .g-node circle { fill: var(--surface); stroke: color-mix(in srgb, #e05bef 55%, transparent); stroke-width: 1.2; }
+.now__graph .g-node text { font: 500 9.5px var(--mono); letter-spacing: .04em; text-anchor: middle; fill: color-mix(in srgb, var(--x-ink) 55%, transparent); }
+.now__graph .g-node { opacity: .25; transition: opacity .3s ease; }
+.now.agent-run .now__graph .g-node { animation: g-light .35s ease calc(.15s + var(--i) * .22s) forwards; }
+@keyframes g-draw { to { stroke-dashoffset: 0; } }
+@keyframes g-blip { 0% { opacity: 0; } 15%, 85% { opacity: .9; } 100% { opacity: 0; } }
+@keyframes g-light { to { opacity: .9; } }
+.now.agent-run .now__graph .g-node circle { transition: fill .3s ease; }
+@media (max-width: 760px) { .now__graph { display: none; } } /* no empty space for it on narrow cards */
 @keyframes agent-shimmer { from { background-position: 110% 0; } to { background-position: -110% 0; } }
 @keyframes agent-spin { to { --agent-a: 360deg; } }
 @keyframes agent-ping { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--x-ink) 45%, transparent); } 100% { box-shadow: 0 0 0 12px transparent; } }
