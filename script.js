@@ -805,3 +805,16 @@ if (rail && topbar) {
   addEventListener("load", layout);
   layout();
 }
+
+// Toolkit rows: a mouse gets the hover highlight; on a phone a tap lights the row the same way.
+// One row at a time; tapping it again or anywhere else clears it
+(() => {
+  const rows = [...document.querySelectorAll(".skills > div")];
+  if (!rows.length) return;
+  const clear = (keep) => rows.forEach((r) => { if (r !== keep) r.classList.remove("is-on"); });
+  rows.forEach((row) => row.addEventListener("click", () => {
+    if (hoverable.matches) return;
+    clear(row); row.classList.toggle("is-on");
+  }));
+  document.addEventListener("click", (e) => { if (!e.target.closest(".skills > div")) clear(); });
+})();

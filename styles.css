@@ -1076,12 +1076,18 @@ html:not(.is-touch) .project:hover .project__card { border-color: var(--accent);
 .skills > div::before { content: ""; position: absolute; left: 0; top: 18px; bottom: 18px; width: 3px; border-radius: 3px; background: var(--accent); transform: scaleY(0); transition: transform .35s cubic-bezier(.22,1,.36,1); }
 .skills h4 { transition: transform .35s cubic-bezier(.22,1,.36,1); }
 /* hover: the row takes a shade of the page's own colour, an accent bar grows and the title steps in */
+/* on phones a tap does the same (script adds .is-on; one row at a time, a second tap or a tap elsewhere clears it) */
 @media (hover: hover) {
-  .skills > div:hover { background: color-mix(in srgb, var(--ink) 4%, transparent); border-top-color: transparent; border-radius: 12px; }
-  .skills > div:hover + div { border-top-color: transparent; }
-  .skills > div:hover::before { transform: scaleY(1); }
-  .skills > div:hover h4 { transform: translateX(6px); }
+  html:not(.is-touch) .skills > div:hover { background: color-mix(in srgb, var(--ink) 4%, transparent); border-top-color: transparent; border-radius: 12px; }
+  html:not(.is-touch) .skills > div:hover + div { border-top-color: transparent; }
+  html:not(.is-touch) .skills > div:hover::before { transform: scaleY(1); }
+  html:not(.is-touch) .skills > div:hover h4 { transform: translateX(6px); }
 }
+.skills > div.is-on { background: color-mix(in srgb, var(--ink) 4%, transparent); border-top-color: transparent; border-radius: 12px; }
+.skills > div.is-on + div { border-top-color: transparent; }
+.skills > div.is-on::before { transform: scaleY(1); }
+.skills > div.is-on h4 { transform: translateX(6px); }
+.skills > div { -webkit-tap-highlight-color: transparent; }
 .skills h4 { margin: 4px 0 0; display: flex; align-items: baseline; gap: 12px; font: 400 22px/1.2 var(--serif); letter-spacing: 0; text-transform: none; color: var(--ink); }
 .skills p { margin: 0; }
 /* Toolkit as chips: logo + name in the page's ink, the brand colour comes through on hover.
