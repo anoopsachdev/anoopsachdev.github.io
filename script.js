@@ -586,6 +586,8 @@ document.querySelectorAll(".project, .now").forEach((el) => {
   const card = document.querySelector(".now"), badge = card && card.querySelector(".now__badge");
   if (!card || !badge || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const months = [...card.querySelectorAll(".track > li:not(.now__stage)")];
+  // the "What I built" highlight waits for the run, then plays on all three months together
+  cueWatch.unobserve(card);
   const log = document.createElement("span"); log.className = "now__log"; log.setAttribute("aria-hidden", "true"); badge.appendChild(log);
   const aura = document.createElement("div"); aura.className = "now__aura"; aura.setAttribute("aria-hidden", "true");
   const orb = document.createElement("span"); orb.className = "now__orb"; orb.setAttribute("aria-hidden", "true");
@@ -626,6 +628,7 @@ document.querySelectorAll(".project, .now").forEach((el) => {
       orb.getAnimations().forEach((an) => an.cancel());
       log.textContent = "";
     });
+    at(t + 1200, () => playCue(card));
     at(t + 2100, () => card.classList.remove("agent-done"));
     return t + 2100;
   };
