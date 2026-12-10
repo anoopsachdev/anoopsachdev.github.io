@@ -595,6 +595,45 @@ document.querySelectorAll(".project, .now").forEach((el) => {
   }));
 })();
 
+// Contact form: sends through Web3Forms when the form has an access key; otherwise it opens
+// the visitor's mail app with everything filled in, so it always reaches me
+(() => {
+  const form = document.querySelector(".cform");
+  if (!form) return;
+  const status = form.querySelector(".cform__status"), send = form.querySelector(".cform__send");
+  const say = (text, kind = "") => { status.textContent = text; status.className = "cform__status" + (kind ? " is-" + kind : ""); };
+  form.addEventListener("input", (e) => e.target.classList.remove("is-bad"));
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const fields = [...form.querySelectorAll("input[required], textarea[required]")];
+    const bad = fields.filter((f) => !f.value.trim() || !f.checkValidity());
+    fields.forEach((f) => f.classList.toggle("is-bad", bad.includes(f)));
+    if (bad.length) { say(bad[0].name === "email" && bad[0].value ? "That email doesn't look right." : "Please fill in all three fields."); bad[0].focus(); return; }
+    const val = (n) => form.querySelector(`[name="${n}"]`);
+    if (val("botcheck").checked) return;
+    const name = val("name").value.trim(), email = val("email").value.trim(), message = val("message").value.trim();
+    const key = form.dataset.key;
+    if (!key) {
+      const subject = encodeURIComponent(`Hello from ${name}`), body = encodeURIComponent(`${message}\n\n${name} · ${email}`);
+      location.href = `mailto:${form.dataset.to}?subject=${subject}&body=${body}`;
+      say("Opening your mail app with the message ready to send.", "ok");
+      return;
+    }
+    send.disabled = true; say("Sending…");
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ access_key: key, subject: `Portfolio message from ${name}`, from_name: name, name, email, replyto: email, message }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.success) throw new Error(data.message || "failed");
+      form.reset(); say("Thanks, your message is on its way.", "ok");
+    } catch {
+      say(`It didn't send. Please email ${form.dataset.to} instead.`, "err");
+    } finally { send.disabled = false; }
+  });
+})();
+
 // Menu: the button opens the card of sections; picking one, clicking elsewhere or Esc closes it
 (() => {
   const menu = document.querySelector(".menu"), btn = menu && menu.querySelector(".menu__toggle");
