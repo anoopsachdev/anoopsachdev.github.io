@@ -238,6 +238,38 @@ p, dd, .skills p { text-wrap: pretty; }
 .track.is-live > li.is-now::after { transition: width .9s cubic-bezier(.22,1,.36,1); }
 @media (prefers-reduced-motion: reduce) { .track.is-live > li.is-now::before, .track.is-live > li.is-now::after { transition: none; } }
 
+/* Agent run: the first time the card comes into view it works like an AI agent. A scan reads the card, a trace runs
+   round its edge, the badge becomes a live log (plan, then one tool call per month), and each call resolves its month */
+.now__badge { position: relative; }
+.now__log { position: absolute; inset: 0; padding: inherit; white-space: nowrap; overflow: hidden; opacity: 0; transition: opacity .25s ease; }
+.now__log::after { content: "▍"; margin-left: 1px; animation: agent-caret .7s steps(1) infinite; }
+.now.agent-run .now__badge { color: transparent; }
+.now.agent-run .now__log { opacity: 1; color: var(--x-ink); }
+.now__scan, .now__trace { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+.now__scan { height: 38%; background: linear-gradient(to bottom, transparent, color-mix(in srgb, #e05bef 12%, transparent) 70%, color-mix(in srgb, #e05bef 30%, transparent) 98%, transparent); transform: translateY(-110%); }
+.now.agent-run .now__scan { animation: agent-scan 1.15s cubic-bezier(.45,0,.3,1) forwards; }
+.now__trace rect { fill: none; stroke: url(#agent-grad); stroke-width: 2; }
+.now__trace .t-path { stroke-dasharray: 100 100; stroke-dashoffset: 100; opacity: .55; }
+.now__trace .t-comet { stroke-width: 3; stroke-dasharray: 9 91; stroke-linecap: round; filter: drop-shadow(0 0 4px #e05bef); }
+.now.agent-run .now__trace .t-path { animation: agent-trace 1.6s cubic-bezier(.4,0,.2,1) forwards, agent-fade .6s ease 2s forwards; }
+.now.agent-run .now__trace .t-comet { animation: agent-comet 1.6s cubic-bezier(.4,0,.2,1) forwards, agent-fade .4s ease 1.5s forwards; }
+/* months wait, blurred, until their tool call returns; then they sharpen and their line fills */
+.now.agent-run .track > li:not(.now__stage) { border-image: none; }
+.now.agent-run .track > li:not(.now__stage)::after { content: ""; position: absolute; top: -2px; left: 0; height: 2px; background: var(--x-grad); transform: scaleX(0); transform-origin: left; }
+.now.agent-run .track > li.is-done::after { width: 100%; }
+.now.agent-run .track > li.is-fetched::after { transform: none; transition: transform .7s cubic-bezier(.22,1,.36,1); }
+.now.agent-run .track > li.is-now:not(.is-fetched)::before { opacity: 0; transform: scale(.3); }
+.now.agent-run .track > li.is-now.is-fetched::before { transition: opacity .3s ease .5s, transform .4s cubic-bezier(.34,1.56,.64,1) .5s; }
+.now.agent-run .track > li:not(.now__stage) .track__btn { transition: opacity .5s ease, filter .5s ease; }
+.now.agent-run .track > li:not(.now__stage):not(.is-fetched) .track__btn { opacity: .28; filter: blur(3px); }
+.now.agent-done .kicker .dot { animation: agent-ping .9s ease-out; }
+@keyframes agent-scan { to { transform: translateY(290%); } }
+@keyframes agent-trace { to { stroke-dashoffset: 0; } }
+@keyframes agent-comet { from { stroke-dashoffset: 9; } to { stroke-dashoffset: -91; } }
+@keyframes agent-fade { to { opacity: 0; } }
+@keyframes agent-caret { 50% { opacity: 0; } }
+@keyframes agent-ping { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--x-ink) 45%, transparent); } 100% { box-shadow: 0 0 0 12px transparent; } }
+
 /* October and November are buttons: a click or tap plays that month's scene below */
 .track__btn {
   display: block; width: 100%; padding: 0; border: 0; background: none;

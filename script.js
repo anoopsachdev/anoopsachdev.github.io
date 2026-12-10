@@ -597,6 +597,53 @@ document.querySelectorAll(".project, .now").forEach((el) => {
   }));
 })();
 
+// Xebia card, agent run: the first time it is properly on screen the card behaves like an AI agent.
+// It reads itself (scan + edge trace), plans, then "calls a tool" per month; each call resolves that month.
+(() => {
+  const card = document.querySelector(".now"), badge = card && card.querySelector(".now__badge");
+  if (!card || !badge || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const months = [...card.querySelectorAll(".track > li:not(.now__stage)")];
+  const log = document.createElement("span"); log.className = "now__log"; log.setAttribute("aria-hidden", "true"); badge.appendChild(log);
+  const scan = document.createElement("div"); scan.className = "now__scan"; scan.setAttribute("aria-hidden", "true");
+  const NS = "http://www.w3.org/2000/svg", trace = document.createElementNS(NS, "svg");
+  trace.setAttribute("class", "now__trace"); trace.setAttribute("aria-hidden", "true");
+  trace.innerHTML = '<defs><linearGradient id="agent-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff6d73"/><stop offset=".55" stop-color="#e05bef"/><stop offset="1" stop-color="#6a00ff"/></linearGradient></defs><rect class="t-path" pathLength="100"/><rect class="t-comet" pathLength="100"/>';
+  card.append(scan, trace);
+  const sizeTrace = () => {
+    const w = card.offsetWidth, h = card.offsetHeight;
+    trace.setAttribute("viewBox", `0 0 ${w} ${h}`);
+    trace.querySelectorAll("rect").forEach((r) => { r.setAttribute("x", 1); r.setAttribute("y", 1); r.setAttribute("width", w - 2); r.setAttribute("height", h - 2); r.setAttribute("rx", 15); });
+  };
+  const timers = [];
+  const at = (ms, fn) => timers.push(setTimeout(fn, ms));
+  const type = (text) => { let i = 0; clearInterval(type.t); type.t = setInterval(() => { log.textContent = text.slice(0, ++i); if (i >= text.length) clearInterval(type.t); }, 16); };
+  const name = (li) => li.querySelector(".track__btn span").textContent.split(" · ")[0].toLowerCase();
+  const run = () => {
+    sizeTrace();
+    card.classList.add("agent-run");
+    type(`agent › plan · ${months.length} steps`);
+    months.forEach((li, i) => {
+      const t0 = 520 + i * 560;
+      at(t0, () => type(`› fetch(${name(li)})`));
+      at(t0 + 300, () => {
+        li.classList.add("is-fetched");
+        const day = (li.querySelector(".track__btn span").textContent.match(/day \d+ of \d+/) || [])[0];
+        type(`› ${name(li)} ${day ? "· " + day.replace(" of ", "/") : "✓"}`);
+      });
+    });
+    const end = 520 + months.length * 560 + 450;
+    at(end, () => type("› done ✓"));
+    at(end + 450, () => {
+      card.classList.remove("agent-run"); card.classList.add("agent-done");
+      months.forEach((li) => li.classList.remove("is-fetched"));
+      log.textContent = "";
+    });
+    at(end + 1500, () => card.classList.remove("agent-done"));
+  };
+  const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); run(); } }, { threshold: 0.45 });
+  io.observe(card);
+})();
+
 // Contact form: sends through Web3Forms when the form has an access key; otherwise it opens
 // the visitor's mail app with everything filled in, so it always reaches me
 (() => {
