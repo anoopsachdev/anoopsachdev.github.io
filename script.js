@@ -580,7 +580,7 @@ document.querySelectorAll(".project, .now").forEach((el) => {
 
 // Xebia card, agent run: the first time the card is properly on screen, one sparkle orb glides through
 // October, November and December in a single smooth pass, filling each progress line as it goes; each month
-// sharpens as the orb reaches it, a glow sweeps the card once, and the badge goes "Thinking…" → "Up to date".
+// takes its colour as the orb reaches it (the day counting up), a glow sweeps the card once, and the badge goes "Thinking…" → "Up to date".
 // About 1.6s, once per visit; nothing with reduced motion
 (() => {
   const card = document.querySelector(".now"), badge = card && card.querySelector(".now__badge");
@@ -630,7 +630,7 @@ document.querySelectorAll(".project, .now").forEach((el) => {
       else if (hopBefore) { const k = Math.min(at(s.end), at(s.start) + .03); kf.push({ transform: `translate(${s.x0}px, ${s.y}px) scale(.5)`, opacity: 0, offset: at(s.start) }); kf.push({ transform: `translate(${xAt(k)}px, ${s.y}px) scale(1)`, opacity: 1, offset: k }); }
       kf.push({ transform: `translate(${s.x1}px, ${s.y}px) scale(1)`, opacity: 1, offset: at(s.end) });
       if (i < segs.length - 1 && legs[i].hop) kf.push({ transform: `translate(${s.x1}px, ${s.y}px) scale(.5)`, opacity: 0, offset: Math.min(at(s.end) + .02, at(segs[i + 1].start)) });
-      // the line fills behind the orb, and the month sharpens as it arrives
+      // the line fills behind the orb, and the month takes its colour as it arrives
       const t0 = START + TRAVEL * at(s.start), d = TRAVEL * (at(s.end) - at(s.start));
       try { s.li.animate([{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], { duration: d, delay: t0, easing: "linear", fill: "both", pseudoElement: "::after" }); } catch (e) {}
       setTimeout(() => s.li.classList.add("is-fetched"), t0 + 40);
@@ -638,6 +638,24 @@ document.querySelectorAll(".project, .now").forEach((el) => {
     orb.animate(kf, { duration: TRAVEL, delay: START, easing: "linear", fill: "forwards" }); // steady pace, so each line fills exactly under it
     const day = (months.map(label).join(" ").match(/day (\d+) of (\d+)/) || []);
     const end = START + TRAVEL;
+    // the current month's day counts up from its first day as the orb enters it, landing just after the orb stops
+    const nowSeg = segs.find((s) => s.li.classList.contains("is-now")), nowLabel = nowSeg && nowSeg.li.querySelector(".track__btn span");
+    const stage = nowSeg && FDE_PROGRAMME.stages.find((st) => nowSeg.li.querySelector(`[aria-controls="scene-${st.id}"]`));
+    if (nowLabel && stage && day[1]) {
+      const final = nowLabel.textContent, to = +day[1];
+      const from = Math.min(to, Math.round((Date.parse(stage.start) - Date.parse(FDE_PROGRAMME.start)) / 864e5) + 1);
+      const t0 = START + TRAVEL * at(nowSeg.start), dur = end + 300 - t0;
+      nowLabel.textContent = final.replace(/day \d+/, `day ${from}`); // waits, grey, on the month's first day
+      setTimeout(() => {
+        const begin = performance.now();
+        const tick = (now) => {
+          const k = Math.min(1, (now - begin) / dur), n = Math.round(from + (to - from) * (1 - (1 - k) ** 3));
+          nowLabel.textContent = final.replace(/day \d+/, `day ${n}`);
+          if (k < 1) requestAnimationFrame(tick); else nowLabel.textContent = final;
+        };
+        requestAnimationFrame(tick);
+      }, t0);
+    }
     setTimeout(() => { say(day[1] ? `Up to date · day ${day[1]}/${day[2]}` : "All three months reviewed"); orb.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, fill: "forwards" }); }, end);
     setTimeout(() => {
       card.classList.remove("agent-run"); card.classList.add("agent-done");
