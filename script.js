@@ -515,11 +515,67 @@ document.querySelectorAll(".project, .now").forEach((el) => {
 });
 
 // Fade sections in as they scroll into view
-const revealables = document.querySelectorAll(".now, .research, .section__head, .project, .about__grid, .skills, .gallery, .timeline, .stats");
-const io = new IntersectionObserver((entries) => {
-  for (const e of entries) if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-}, { threshold: 0.12 });
-revealables.forEach((el) => { el.classList.add("reveal"); io.observe(el); });
+// Scroll choreography: each block resolves into place once, the first time it comes on screen.
+// data-r picks the move: tilt for the big cards, photo for pictures, row for list rows, rise for the rest.
+(() => {
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const groups = [
+    [".now, .research, .project", "tilt"],
+    [".section__head, .contact", "rise"],
+    [".about__grid > *, .filters, .coursework, .subhead, .stats > div, .skills > div, .certs > li", "rise"],
+    [".gallery figure", "photo"],
+    [".timeline > li", "row"],
+  ];
+  // Section titles: the words rise one after another; the full title stays the accessible name
+  document.querySelectorAll(".section__head h2, .contact h2").forEach((h) => {
+    const text = h.textContent.trim();
+    h.setAttribute("aria-label", text);
+    h.classList.add("r-words");
+    h.textContent = "";
+    text.split(/\s+/).forEach((word, i) => {
+      const w = document.createElement("span"), inner = document.createElement("span");
+      w.className = "w"; w.setAttribute("aria-hidden", "true"); w.style.setProperty("--wi", i);
+      inner.textContent = word; w.appendChild(inner); h.append(w, " ");
+    });
+  });
+  document.querySelectorAll(".section__head .kicker, .contact > .kicker").forEach((k) => k.classList.add("r-type"));
+
+  // The highlight numbers count up to their exact value, keeping their decimals, sign and unit
+  // Screen readers get the real number once; only the visible digits count up
+  document.querySelectorAll(".stats b").forEach((b) => {
+    const real = b.textContent, shown = document.createElement("span"), heard = document.createElement("span");
+    shown.setAttribute("aria-hidden", "true"); shown.textContent = real;
+    heard.className = "r-sr"; heard.textContent = real;
+    b.replaceChildren(shown, heard);
+  });
+  const countUp = (b) => {
+    b = b.querySelector("[aria-hidden]") || b;
+    const m = b.textContent.match(/^([+-]?)(\d+(?:\.\d+)?)(.*)$/);
+    if (!m || still) return;
+    const [, sign, num, unit] = m, end = parseFloat(num), dp = (num.split(".")[1] || "").length, t0 = performance.now(), dur = 1100;
+    const tick = (t) => {
+      const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      b.textContent = sign + (end * e).toFixed(dp) + unit;
+      if (k < 1) requestAnimationFrame(tick); else b.textContent = sign + num + unit;
+    };
+    requestAnimationFrame(tick);
+  };
+
+  const io = new IntersectionObserver((entries) => {
+    // Whatever comes on screen together plays as one gesture, in page order, a beat apart
+    entries.filter((e) => e.isIntersecting).forEach((e, i) => {
+      const el = e.target;
+      el.style.setProperty("--rd", `${Math.min(i, 6) * 80}ms`);
+      el.classList.add("in");
+      io.unobserve(el);
+      const num = el.matches(".stats > div") && el.querySelector("b");
+      if (num) setTimeout(() => countUp(num), Math.min(i, 6) * 80);
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+  groups.forEach(([sel, kind]) => document.querySelectorAll(sel).forEach((el) => {
+    el.classList.add("reveal"); el.dataset.r = kind; io.observe(el);
+  }));
+})();
 
 // Highlight the nav link for the section on screen
 const links = [...document.querySelectorAll(".nav__links a")];
