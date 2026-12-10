@@ -1077,6 +1077,8 @@ html:not(.is-touch) .project:hover .project__card { border-color: var(--accent);
 .chip--text { padding-left: 13px; }
 .chip svg { flex: none; width: 15px; height: 15px; fill: currentColor; color: color-mix(in srgb, var(--ink) 75%, transparent); transition: color .25s ease; }
 .chip small { font-size: 12px; color: var(--muted); }
+/* generic line icons (Lucide, ISC) for concepts with no brand logo: SQL, REST APIs */
+.chip svg.chip__glyph { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .chip { --brand: var(--bl, var(--accent)); }
 :root[data-theme="dark"] .chip { --brand: var(--bd, var(--accent)); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .chip { --brand: var(--bd, var(--accent)); } }
