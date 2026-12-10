@@ -1036,8 +1036,8 @@ html:not(.is-touch) .project:hover .project__card { border-color: var(--accent);
 .reveal.in .r-words .w > span { animation: r-word .7s cubic-bezier(.2,.75,.2,1) calc(var(--rd, 0s) + .18s + var(--wi) * 55ms) backwards; }
 @keyframes r-word { from { transform: translateY(105%); } }
 
-/* Numbers in the highlights count up to their real value; tabular figures keep the width steady */
-.stats b { font-variant-numeric: tabular-nums; }
+/* Numbers in the highlights count up to their real value (script.js); they keep their usual look */
+.stats b span { font: inherit; color: inherit; } /* the number's own spans keep its big serif look, not the small caption style of .stats span */
 .r-sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* The big cards straighten up as they scroll in, tied to the scroll itself, where the browser supports it.
