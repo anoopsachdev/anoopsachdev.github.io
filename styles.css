@@ -942,6 +942,7 @@ html.study-open { overflow: hidden; }
 /* Two independent stacks, so expanding a card only moves the cards below it in the same column */
 .projects__cols { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
 .projects__col { display: flex; flex-direction: column; gap: 20px; }
+.projects.is-filtered .projects__col { display: contents; } /* filtered: remaining cards flow left to right, no empty column */
 .project__card {
   background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
   padding: 28px; display: flex; flex-direction: column; transform-origin: 50% 0;

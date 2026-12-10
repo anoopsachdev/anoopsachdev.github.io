@@ -22,6 +22,8 @@ filterButtons.forEach((btn) => btn.addEventListener("click", () => {
   const f = btn.dataset.filter;
   filterButtons.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
   projects.forEach((p) => { p.hidden = f !== "all" && !p.dataset.tags.split(" ").includes(f); });
+  // While filtered, the two columns dissolve so the cards that are left fill from the left
+  document.querySelector(".projects").classList.toggle("is-filtered", f !== "all");
 }));
 
 // Hero photos: three cutouts on one stage. They change on their own every few seconds, pausing
