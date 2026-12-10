@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=112">
+  <link rel="stylesheet" href="styles.css?v=113">
 </head>
 <body>
   <header class="nav">
@@ -884,16 +884,19 @@
       <!-- Write to me from here. Sends through Web3Forms once data-key holds the access key;
            without a key, Send opens the visitor's mail app with the message filled in -->
       <form class="cform" data-key="" data-to="anoopsinghsachdev@gmail.com" novalidate>
-        <p class="cform__lead">Or write to me here</p>
-        <div class="cform__row">
-          <label class="cform__field"><span>Name</span><input name="name" type="text" autocomplete="name" required maxlength="80"></label>
-          <label class="cform__field"><span>Email</span><input name="email" type="email" autocomplete="email" required maxlength="120"></label>
+        <div class="cform__head">
+          <h3 class="cform__title">Send me a message</h3>
+          <p class="cform__note">I'll reply by email.</p>
         </div>
-        <label class="cform__field"><span>Message</span><textarea name="message" rows="4" required maxlength="3000"></textarea></label>
+        <div class="cform__row">
+          <label class="cform__field"><span>Name</span><input name="name" type="text" autocomplete="name" required maxlength="80" placeholder="Your name"></label>
+          <label class="cform__field"><span>Email</span><input name="email" type="email" autocomplete="email" required maxlength="120" placeholder="you@company.com"></label>
+        </div>
+        <label class="cform__field"><span>Message</span><textarea name="message" rows="4" required maxlength="3000" placeholder="What would you like to talk about?"></textarea></label>
         <input class="cform__trap" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="cform__foot">
           <p class="cform__status" role="status" aria-live="polite"></p>
-          <button class="btn btn--solid cform__send" type="submit">Send <span aria-hidden="true">→</span></button>
+          <button class="cform__send" type="submit">Send <span aria-hidden="true">→</span></button>
         </div>
       </form>
       <ul class="socials socials--center">
@@ -1303,6 +1306,6 @@
     </nav>
   </footer>
 
-  <script src="script.js?v=63"></script>
+  <script src="script.js?v=64"></script>
 </body>
 </html>

@@ -245,15 +245,6 @@ function connectStory(cue, sheet) {
     line.style.strokeDashoffset = len - l;
     marks.forEach((m, i) => { if (l >= m - 1) { nodes[i].classList.add("is-hit"); beats[i].classList.add("is-in"); } });
   };
-  const sheetParts = () => [...sheet.children].filter((el) => !el.classList.contains("story__close"));
-  // The card's box, expressed as a clip and a shift of the open sheet
-  const cardFrame = () => {
-    const from = card.querySelector(".project__card").getBoundingClientRect(), to = sheet.getBoundingClientRect();
-    const w = Math.min(from.width, to.width), h = Math.min(from.height, to.height);
-    const x = (to.width - w) / 2, y = (to.height - h) / 2;
-    const dx = from.left + from.width / 2 - (to.left + to.width / 2), dy = from.top + from.height / 2 - (to.top + to.height / 2);
-    return { clipPath: `inset(${y}px ${x}px ${y}px ${x}px round 16px)`, transform: `translate(${dx}px, ${dy}px)` };
-  };
   const backdrop = (from, to, duration) => {
     try { sheet.animate([{ opacity: from }, { opacity: to }], { duration, easing: "ease", pseudoElement: "::backdrop", fill: "forwards" }); } catch (e) {}
   };
@@ -273,18 +264,15 @@ function connectStory(cue, sheet) {
     line.style.transition = "stroke-dashoffset .9s cubic-bezier(.22, 1, .36, 1)";
     if (calm) { line.style.transition = "none"; return draw(); }
     backdrop(0, 1, 420);
-    // The sheet grows out of the card that was clicked, the same way the capstone study does
-    // The sheet itself stays solid so it reads as the card expanding; its words fade in once there is room
-    sheet.animate([{ ...cardFrame() }, { clipPath: "inset(0px 0px 0px 0px round 0px)", transform: "translate(0px, 0px)" }],
-      { duration: 640, easing: EASE });
-    sheetParts().forEach((el) => el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320, delay: 260, easing: "ease", fill: "backwards" }));
-    setTimeout(draw, 420);
+    sheet.animate([{ transform: fromBelow.matches ? "translateY(100%)" : "translateX(100%)" }, { transform: "none" }],
+      { duration: 620, easing: EASE });
+    setTimeout(draw, 380);
   };
   const close = () => {
     if (!sheet.open || sheet.dataset.closing) return;
     const done = () => {
       sheet.close(); delete sheet.dataset.closing;
-      sheet.getAnimations({ subtree: true }).forEach((an) => an.cancel());
+      sheet.getAnimations().forEach((an) => an.cancel());
       card.classList.remove("is-lifted");
       // The preview stays expanded only if the pointer is still on the card when the sheet closes
       const r = card.getBoundingClientRect();
@@ -297,14 +285,8 @@ function connectStory(cue, sheet) {
     sheet.dataset.closing = "1";
     html.classList.remove("story-open");
     backdrop(1, 0, 380);
-    // Back into the card if it is still on screen, otherwise away to the edge it sits on
-    const r = card.querySelector(".project__card").getBoundingClientRect();
-    const cardVisible = r.bottom > 0 && r.top < innerHeight;
-    const to = cardVisible ? { ...cardFrame(), opacity: 0 } : { transform: fromBelow.matches ? "translateY(100%)" : "translateX(100%)" };
-    const from = cardVisible ? { clipPath: "inset(0px 0px 0px 0px round 0px)", transform: "translate(0px, 0px)", opacity: 1 } : { transform: "none" };
-    if (cardVisible) sheetParts().forEach((el) => el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, easing: "ease", fill: "forwards" }));
-    sheet.animate(cardVisible ? [from, { ...to, opacity: 1, offset: 0.85 }, to] : [from, to],
-      { duration: cardVisible ? 480 : 420, delay: cardVisible ? 90 : 0, easing: cardVisible ? EASE : "cubic-bezier(.5, 0, .75, 0)", fill: "forwards" }).onfinish = done;
+    sheet.animate([{ transform: "none" }, { transform: fromBelow.matches ? "translateY(100%)" : "translateX(100%)" }],
+      { duration: 420, easing: "cubic-bezier(.5, 0, .75, 0)", fill: "forwards" }).onfinish = done;
   };
 
   cue.addEventListener("click", (e) => { e.stopPropagation(); open(); });
@@ -619,6 +601,8 @@ document.querySelectorAll(".project, .now").forEach((el) => {
   const type = (text) => { let i = 0; clearInterval(type.t); type.t = setInterval(() => { log.textContent = text.slice(0, ++i); if (i >= text.length) clearInterval(type.t); }, 16); };
   const name = (li) => li.querySelector(".track__btn span").textContent.split(" · ")[0].toLowerCase();
   const run = () => {
+    card.classList.remove("agent-run", "agent-done"); months.forEach((li) => li.classList.remove("is-fetched"));
+    void card.offsetWidth; // restart the CSS animations from the top
     sizeTrace();
     card.classList.add("agent-run");
     type(`agent › plan · ${months.length} steps`);
@@ -640,7 +624,16 @@ document.querySelectorAll(".project, .now").forEach((el) => {
     });
     at(end + 1500, () => card.classList.remove("agent-done"));
   };
-  const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); run(); } }, { threshold: 0.45 });
+  // Runs whenever the card comes (back) into view: once more than half of it is on screen, and again
+  // only after it has fully left the screen, so it never restarts while being read
+  let armed = true, busy = false;
+  const io = new IntersectionObserver(([e]) => {
+    if (e.intersectionRatio === 0) { armed = true; return; }
+    if (armed && !busy && e.intersectionRatio >= 0.55) {
+      armed = false; busy = true; run();
+      at(520 + months.length * 560 + 1500, () => { busy = false; });
+    }
+  }, { threshold: [0, 0.55] });
   io.observe(card);
 })();
 
