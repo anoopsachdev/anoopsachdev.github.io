@@ -1108,9 +1108,15 @@ html:not(.is-touch) .project:hover .project__card { border-color: var(--accent);
 @keyframes r-chip { from { opacity: 0; transform: translateY(6px) scale(.94); } }
 .coursework { display: grid; grid-template-columns: 240px 1fr; gap: 10px 28px; align-items: start; padding: 24px 0 8px; }
 .coursework h4 { margin: 4px 0 0; font: 400 22px/1.2 var(--serif); color: var(--ink); }
-.tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-.tags li { padding: 6px 11px; border-radius: 8px; font-size: 13.5px; line-height: 1.25; color: var(--muted); background: color-mix(in srgb, var(--ink) 4.5%, transparent); }
-.coursework.reveal.in .tags li { animation: r-chip .45s cubic-bezier(.2,.7,.2,1) calc(var(--rd, 0s) + 120ms + var(--ci) * 30ms) backwards; }
+.courses { display: grid; gap: 10px; padding-top: 6px; }
+.courses p { margin: 0; display: grid; grid-template-columns: 130px 1fr; gap: 14px; align-items: baseline; }
+.courses__label { font: 500 11px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+/* each dot sits in the gap before its subject; the list is pulled left by one gap and clipped, so a dot that
+   would start a line is hidden and no line ever begins or ends with a dot */
+.courses__list { display: flex; flex-wrap: wrap; row-gap: 2px; margin-left: -22px; clip-path: inset(-6px -6px -6px 22px); font-size: 15px; line-height: 1.6; color: color-mix(in srgb, var(--ink) 82%, var(--bg)); }
+.courses__list > span { position: relative; margin-left: 22px; white-space: nowrap; }
+.courses__list > span::before { content: ""; position: absolute; left: -13px; top: 50%; width: 4px; height: 4px; margin-top: -2px; border-radius: 50%; background: color-mix(in srgb, var(--accent) 70%, transparent); }
+@media (max-width: 760px) { .courses p { grid-template-columns: 1fr; gap: 4px; } }
 @media (max-width: 760px) { .coursework { grid-template-columns: 1fr; gap: 12px; } .coursework h4 { font-size: 20px; } }
 
 /* JOURNEY */
