@@ -969,6 +969,27 @@ html:not(.is-touch) .project:hover .project__card { border-color: var(--accent);
 .skills div { padding: 24px 24px 24px 0; border-bottom: 1px solid var(--line); }
 .skills h4 { margin: 0 0 6px; font: 500 12px var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--accent); }
 .skills p { margin: 0; }
+/* Toolkit as chips: logo + name in the page's ink, the brand colour comes through on hover.
+   Tools and concepts with no logo (SQL, SHAP...) are the same chip without the icon */
+.chips { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 7px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px 5px 9px; border: 1px solid var(--line); border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 70%, transparent); font-size: 13.5px; line-height: 1.25; color: var(--ink);
+  transition: border-color .25s ease, transform .25s cubic-bezier(.2,.7,.2,1), box-shadow .25s ease;
+}
+.chip svg { flex: none; width: 15px; height: 15px; fill: currentColor; color: color-mix(in srgb, var(--ink) 78%, transparent); transition: color .25s ease; }
+.chip small { font-size: 12px; color: var(--muted); }
+.chip--text { padding-left: 11px; } /* no logo, same weight: SQL is not a lesser skill */
+.chip { --brand: var(--bl, var(--accent)); }
+:root[data-theme="dark"] .chip { --brand: var(--bd, var(--accent)); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .chip { --brand: var(--bd, var(--accent)); } }
+@media (hover: hover) {
+  .chip:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--brand) 55%, var(--line)); box-shadow: 0 8px 18px -12px color-mix(in srgb, var(--brand) 60%, transparent); }
+  .chip:hover svg { color: var(--brand); }
+}
+/* when a group scrolls in, its chips load one after another */
+.skills > .reveal.in .chip { animation: r-chip .45s cubic-bezier(.2,.7,.2,1) calc(var(--rd, 0s) + 120ms + var(--ci) * 40ms) backwards; }
+@keyframes r-chip { from { opacity: 0; transform: translateY(6px) scale(.94); } }
 .coursework { margin: 26px 0 0; color: var(--muted); font-size: 15px; }
 .coursework span { font: 500 12px var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--ink); margin-right: 10px; }
 
