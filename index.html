@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=133">
+  <link rel="stylesheet" href="styles.css?v=131">
 </head>
 <body>
   <header class="nav">
@@ -849,13 +849,22 @@
           <li class="chip" style="--ci:6;--bl:#000000;--bd:var(--ink)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.503.131 1.891 5.678a.84.84 0 0 0-.42.726v11.188c0 .3.162.575.42.724l9.609 5.55a1 1 0 0 0 .998 0l9.61-5.55a.84.84 0 0 0 .42-.724V6.404a.84.84 0 0 0-.42-.726L12.497.131a1.01 1.01 0 0 0-.996 0M2.657 6.338h18.55c.263 0 .43.287.297.515L12.23 22.918c-.062.107-.229.064-.229-.06V12.335a.59.59 0 0 0-.295-.51l-9.11-5.257c-.109-.063-.064-.23.061-.23"/></svg><span>Cursor</span></li>
         </ul></div>
       </div>
-      <!-- Coursework: a final row in the same style; subjects as readable text in two groups, quieter than the tool chips -->
+      <!-- Coursework: a final row in the same style; subjects as quiet tags, so they read as what I studied, not tools -->
       <div class="coursework">
         <h4>Coursework</h4>
-        <div class="courses">
-          <p><span class="courses__label">Data &amp; AI</span><span class="courses__list"><span>Machine Learning</span><span>Artificial Intelligence</span><span>Probability &amp; Statistics</span><span>Data Engineering</span><span>Cloud &amp; DevOps</span></span></p>
-          <p><span class="courses__label">CS foundations</span><span class="courses__list"><span>Data Structures</span><span>Algorithms</span><span>DBMS</span><span>Operating Systems</span><span>Software Engineering</span><span>OOP</span></span></p>
-        </div>
+        <ul class="tags">
+          <li style="--ci:0">Machine Learning</li>
+          <li style="--ci:1">Artificial Intelligence</li>
+          <li style="--ci:2">Probability &amp; Statistics</li>
+          <li style="--ci:3">Data Engineering</li>
+          <li style="--ci:4">Cloud &amp; DevOps</li>
+          <li style="--ci:5">Data Structures</li>
+          <li style="--ci:6">Algorithms</li>
+          <li style="--ci:7">DBMS</li>
+          <li style="--ci:8">Operating Systems</li>
+          <li style="--ci:9">Software Engineering</li>
+          <li style="--ci:10">OOP</li>
+        </ul>
       </div>
     </section>
 
