@@ -629,16 +629,10 @@ document.querySelectorAll(".project, .now").forEach((el) => {
     at(t + 2100, () => card.classList.remove("agent-done"));
     return t + 2100;
   };
-  // Runs once more than half the card is on screen, and again only after it has fully left the screen
-  let armed = true, busy = false;
+  // Plays once per visit, the first time more than half of the card is on screen
   const io = new IntersectionObserver(([e]) => {
-    if (e.intersectionRatio === 0) { armed = true; return; }
-    if (armed && !busy && e.intersectionRatio >= 0.55) {
-      armed = false; busy = true;
-      const total = run();
-      setTimeout(() => { busy = false; }, total);
-    }
-  }, { threshold: [0, 0.55] });
+    if (e.intersectionRatio >= 0.55) { io.disconnect(); run(); }
+  }, { threshold: [0.55] });
   io.observe(card);
 })();
 
