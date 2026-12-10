@@ -579,9 +579,10 @@ document.querySelectorAll(".project, .now").forEach((el) => {
   }));
 })();
 
-// Xebia card, agent run: whenever the card comes into view it works like an AI agent. A gradient glow
-// circles it, a sparkle orb travels the progress line and fills it month by month, each month sharpens
-// as the orb reaches it, and the badge shimmers from "Thinking…" to where the programme is today
+// Xebia card, agent run: the first time the card is properly on screen it works like an agent calling
+// tools in parallel. A quick glow sweeps the card, three sparkle orbs race along the three progress lines
+// at once, each month snaps into focus as its call returns, and the badge goes "Calling 3 tools…" → "3/3".
+// About 1.5s, once per visit; nothing with reduced motion
 (() => {
   const card = document.querySelector(".now"), badge = card && card.querySelector(".now__badge");
   if (!card || !badge || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -590,47 +591,34 @@ document.querySelectorAll(".project, .now").forEach((el) => {
   cueWatch.unobserve(card);
   const log = document.createElement("span"); log.className = "now__log"; log.setAttribute("aria-hidden", "true"); badge.appendChild(log);
   const aura = document.createElement("div"); aura.className = "now__aura"; aura.setAttribute("aria-hidden", "true");
-  const orb = document.createElement("span"); orb.className = "now__orb"; orb.setAttribute("aria-hidden", "true");
-  card.append(aura, orb);
-  const timers = []; const at = (ms, fn) => timers.push(setTimeout(fn, ms));
+  const orbs = months.map(() => { const o = document.createElement("span"); o.className = "now__orb"; o.setAttribute("aria-hidden", "true"); return o; });
+  card.append(aura, ...orbs);
   const say = (t) => { log.textContent = "✦ " + t; };
-  const label = (li) => li.querySelector(".track__btn span").textContent;
-  const monthName = (li) => label(li).split(" · ")[0];
+  const EASE = "cubic-bezier(.3,0,.2,1)";
   const run = () => {
-    timers.forEach(clearTimeout); timers.length = 0;
-    card.classList.remove("agent-run", "agent-done"); months.forEach((li) => li.classList.remove("is-fetched"));
-    void card.offsetWidth;
     card.classList.add("agent-run");
-    say("Thinking…");
+    say(`Calling ${months.length} tools…`);
     const box = card.getBoundingClientRect();
-    let t = 650; const EASE = "cubic-bezier(.45,0,.25,1)";
+    let last = 0;
     months.forEach((li, i) => {
       const r = li.getBoundingClientRect(), x0 = r.left - box.left, y = r.top - box.top - 1;
       const fill = li.classList.contains("is-now") ? Math.max(0.06, parseFloat(li.style.getPropertyValue("--fill")) || 0) : 1;
-      const dur = Math.round(520 + 380 * fill), x1 = x0 + r.width * fill;
-      at(t, () => {
-        say(`Reviewing ${monthName(li)}…`);
-        orb.animate([{ transform: `translate(${x0}px, ${y}px) scale(.4)`, opacity: 0 }, { transform: `translate(${x0 + 8}px, ${y}px) scale(1)`, opacity: 1, offset: .12 },
-          { transform: `translate(${x1}px, ${y}px) scale(1)`, opacity: 1 }], { duration: dur, easing: EASE, fill: "forwards" });
-        try { li.animate([{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], { duration: dur, easing: EASE, fill: "forwards", pseudoElement: "::after" }); } catch (e) {}
-      });
-      at(t + dur * 0.45, () => li.classList.add("is-fetched"));
-      t += dur + 120;
+      const delay = 180 + i * 70, dur = Math.round(420 + 300 * fill), x1 = x0 + r.width * fill;
+      orbs[i].animate([{ transform: `translate(${x0}px, ${y}px) scale(.3)`, opacity: 0 }, { transform: `translate(${x0 + 6}px, ${y}px) scale(1)`, opacity: 1, offset: .1 },
+        { transform: `translate(${x1}px, ${y}px) scale(1)`, opacity: 1, offset: .85 }, { transform: `translate(${x1}px, ${y}px) scale(.4)`, opacity: 0 }],
+        { duration: dur + 160, delay, easing: EASE, fill: "backwards" });
+      try { li.animate([{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], { duration: dur, delay, easing: EASE, fill: "both", pseudoElement: "::after" }); } catch (e) {}
+      setTimeout(() => li.classList.add("is-fetched"), delay + dur * 0.6);
+      last = Math.max(last, delay + dur);
     });
-    const day = (months.map(label).join(" ").match(/day (\d+) of (\d+)/) || []);
-    at(t, () => {
-      say(day[1] ? `Up to date · day ${day[1]}/${day[2]}` : "All three months reviewed");
-      orb.animate([{ opacity: 1 }, { opacity: 0, transform: getComputedStyle(orb).transform + " scale(.3)" }], { duration: 500, easing: "ease", fill: "forwards" });
-    });
-    at(t + 1100, () => {
+    setTimeout(() => say(`${months.length}/${months.length} complete`), last);
+    setTimeout(() => {
       card.classList.remove("agent-run"); card.classList.add("agent-done");
       months.forEach((li) => { li.classList.remove("is-fetched"); li.getAnimations({ subtree: true }).forEach((an) => { if (an.effect && an.effect.pseudoElement) an.cancel(); }); });
-      orb.getAnimations().forEach((an) => an.cancel());
       log.textContent = "";
-    });
-    at(t + 1200, () => playCue(card));
-    at(t + 2100, () => card.classList.remove("agent-done"));
-    return t + 2100;
+      playCue(card);
+    }, last + 450);
+    setTimeout(() => card.classList.remove("agent-done"), last + 1300);
   };
   // Plays once per visit, the first time more than half of the card is on screen
   const io = new IntersectionObserver(([e]) => {

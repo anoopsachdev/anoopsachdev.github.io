@@ -238,9 +238,9 @@ p, dd, .skills p { text-wrap: pretty; }
 .track.is-live > li.is-now::after { transition: width .9s cubic-bezier(.22,1,.36,1); }
 @media (prefers-reduced-motion: reduce) { .track.is-live > li.is-now::before, .track.is-live > li.is-now::after { transition: none; } }
 
-/* Agent run: whenever the card comes into view it behaves like an AI agent at work. A soft gradient glow
-   circles the card, a sparkle orb travels the progress line month by month and fills it behind itself,
-   each month sharpens as the orb passes, and the badge shimmers through "Thinking…" to a result */
+/* Agent run: the first time the card is on screen it works like an agent calling tools in parallel. A glow
+   sweeps the card once, three sparkle orbs race along the three progress lines at the same time and fill them,
+   each month sharpens as its call returns, and the badge shimmers "Calling 3 tools…" then "3/3 complete" */
 @property --agent-a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
 .now__badge { position: relative; }
 .now__log { position: absolute; inset: 0; padding: inherit; white-space: nowrap; overflow: hidden; opacity: 0; transition: opacity .3s ease;
@@ -248,11 +248,11 @@ p, dd, .skills p { text-wrap: pretty; }
   -webkit-background-clip: text; background-clip: text; color: transparent; }
 .now.agent-run .now__badge { color: transparent; }
 .now.agent-run .now__log { opacity: 1; animation: agent-shimmer 1.4s linear infinite; }
-.now__aura { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 2; opacity: 0; transition: opacity .6s ease;
+.now__aura { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 2; opacity: 0; transition: opacity .35s ease;
   padding: 2px; background: conic-gradient(from var(--agent-a), #ff6d73, #e05bef, #6a00ff, #e05bef, #ff6d73);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
 .now__aura::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 28px color-mix(in srgb, #e05bef 35%, transparent); }
-.now.agent-run .now__aura { opacity: 1; animation: agent-spin 2.6s linear infinite; }
+.now.agent-run .now__aura { opacity: 1; animation: agent-spin 1.2s cubic-bezier(.4,0,.2,1) 1 both; }
 .now__orb { position: absolute; left: 0; top: 0; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; pointer-events: none; z-index: 3; opacity: 0;
   background: radial-gradient(circle at 35% 35%, #fff, #e05bef 45%, #6a00ff); box-shadow: 0 0 0 4px color-mix(in srgb, #e05bef 22%, transparent), 0 0 18px 4px color-mix(in srgb, #e05bef 55%, transparent); }
 /* months wait, softly blurred, until the agent reaches them; their line fills behind the orb */
@@ -261,7 +261,7 @@ p, dd, .skills p { text-wrap: pretty; }
 .now.agent-run .track > li.is-done::after { width: 100%; }
 .now.agent-run .track > li.is-now::before { opacity: 0; transform: scale(.3); transition: opacity .3s ease, transform .4s cubic-bezier(.34,1.56,.64,1); }
 .now.agent-run .track > li.is-now.is-fetched::before { opacity: 1; transform: none; }
-.now.agent-run .track > li:not(.now__stage) .track__btn { transition: opacity .6s ease, filter .6s ease; }
+.now.agent-run .track > li:not(.now__stage) .track__btn { transition: opacity .35s ease, filter .35s ease; }
 .now.agent-run .track > li:not(.now__stage):not(.is-fetched) .track__btn { opacity: .35; filter: blur(2.5px); }
 .now.agent-done .kicker .dot { animation: agent-ping .9s ease-out; }
 @keyframes agent-shimmer { from { background-position: 110% 0; } to { background-position: -110% 0; } }
