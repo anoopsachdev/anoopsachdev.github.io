@@ -238,36 +238,34 @@ p, dd, .skills p { text-wrap: pretty; }
 .track.is-live > li.is-now::after { transition: width .9s cubic-bezier(.22,1,.36,1); }
 @media (prefers-reduced-motion: reduce) { .track.is-live > li.is-now::before, .track.is-live > li.is-now::after { transition: none; } }
 
-/* Agent run: the first time the card comes into view it works like an AI agent. A scan reads the card, a trace runs
-   round its edge, the badge becomes a live log (plan, then one tool call per month), and each call resolves its month */
+/* Agent run: whenever the card comes into view it behaves like an AI agent at work. A soft gradient glow
+   circles the card, a sparkle orb travels the progress line month by month and fills it behind itself,
+   each month sharpens as the orb passes, and the badge shimmers through "Thinking…" to a result */
+@property --agent-a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
 .now__badge { position: relative; }
-.now__log { position: absolute; inset: 0; padding: inherit; white-space: nowrap; overflow: hidden; opacity: 0; transition: opacity .25s ease; }
-.now__log::after { content: "▍"; margin-left: 1px; animation: agent-caret .7s steps(1) infinite; }
+.now__log { position: absolute; inset: 0; padding: inherit; white-space: nowrap; overflow: hidden; opacity: 0; transition: opacity .3s ease;
+  background: linear-gradient(90deg, var(--x-ink) 0%, #e05bef 35%, #ff9fd0 50%, #e05bef 65%, var(--x-ink) 100%); background-size: 220% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent; }
 .now.agent-run .now__badge { color: transparent; }
-.now.agent-run .now__log { opacity: 1; color: var(--x-ink); }
-.now__scan, .now__trace { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
-.now__scan { height: 38%; background: linear-gradient(to bottom, transparent, color-mix(in srgb, #e05bef 12%, transparent) 70%, color-mix(in srgb, #e05bef 30%, transparent) 98%, transparent); transform: translateY(-110%); }
-.now.agent-run .now__scan { animation: agent-scan 1.15s cubic-bezier(.45,0,.3,1) forwards; }
-.now__trace rect { fill: none; stroke: url(#agent-grad); stroke-width: 2; }
-.now__trace .t-path { stroke-dasharray: 100 100; stroke-dashoffset: 100; opacity: .55; }
-.now__trace .t-comet { stroke-width: 3; stroke-dasharray: 9 91; stroke-linecap: round; filter: drop-shadow(0 0 4px #e05bef); }
-.now.agent-run .now__trace .t-path { animation: agent-trace 1.6s cubic-bezier(.4,0,.2,1) forwards, agent-fade .6s ease 2s forwards; }
-.now.agent-run .now__trace .t-comet { animation: agent-comet 1.6s cubic-bezier(.4,0,.2,1) forwards, agent-fade .4s ease 1.5s forwards; }
-/* months wait, blurred, until their tool call returns; then they sharpen and their line fills */
+.now.agent-run .now__log { opacity: 1; animation: agent-shimmer 1.4s linear infinite; }
+.now__aura { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 2; opacity: 0; transition: opacity .6s ease;
+  padding: 2px; background: conic-gradient(from var(--agent-a), #ff6d73, #e05bef, #6a00ff, #e05bef, #ff6d73);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+.now__aura::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 28px color-mix(in srgb, #e05bef 35%, transparent); }
+.now.agent-run .now__aura { opacity: 1; animation: agent-spin 2.6s linear infinite; }
+.now__orb { position: absolute; left: 0; top: 0; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; pointer-events: none; z-index: 3; opacity: 0;
+  background: radial-gradient(circle at 35% 35%, #fff, #e05bef 45%, #6a00ff); box-shadow: 0 0 0 4px color-mix(in srgb, #e05bef 22%, transparent), 0 0 18px 4px color-mix(in srgb, #e05bef 55%, transparent); }
+/* months wait, softly blurred, until the agent reaches them; their line fills behind the orb */
 .now.agent-run .track > li:not(.now__stage) { border-image: none; }
 .now.agent-run .track > li:not(.now__stage)::after { content: ""; position: absolute; top: -2px; left: 0; height: 2px; background: var(--x-grad); transform: scaleX(0); transform-origin: left; }
 .now.agent-run .track > li.is-done::after { width: 100%; }
-.now.agent-run .track > li.is-fetched::after { transform: none; transition: transform .7s cubic-bezier(.22,1,.36,1); }
-.now.agent-run .track > li.is-now:not(.is-fetched)::before { opacity: 0; transform: scale(.3); }
-.now.agent-run .track > li.is-now.is-fetched::before { transition: opacity .3s ease .5s, transform .4s cubic-bezier(.34,1.56,.64,1) .5s; }
-.now.agent-run .track > li:not(.now__stage) .track__btn { transition: opacity .5s ease, filter .5s ease; }
-.now.agent-run .track > li:not(.now__stage):not(.is-fetched) .track__btn { opacity: .28; filter: blur(3px); }
+.now.agent-run .track > li.is-now::before { opacity: 0; transform: scale(.3); transition: opacity .3s ease, transform .4s cubic-bezier(.34,1.56,.64,1); }
+.now.agent-run .track > li.is-now.is-fetched::before { opacity: 1; transform: none; }
+.now.agent-run .track > li:not(.now__stage) .track__btn { transition: opacity .6s ease, filter .6s ease; }
+.now.agent-run .track > li:not(.now__stage):not(.is-fetched) .track__btn { opacity: .35; filter: blur(2.5px); }
 .now.agent-done .kicker .dot { animation: agent-ping .9s ease-out; }
-@keyframes agent-scan { to { transform: translateY(290%); } }
-@keyframes agent-trace { to { stroke-dashoffset: 0; } }
-@keyframes agent-comet { from { stroke-dashoffset: 9; } to { stroke-dashoffset: -91; } }
-@keyframes agent-fade { to { opacity: 0; } }
-@keyframes agent-caret { 50% { opacity: 0; } }
+@keyframes agent-shimmer { from { background-position: 110% 0; } to { background-position: -110% 0; } }
+@keyframes agent-spin { to { --agent-a: 360deg; } }
 @keyframes agent-ping { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--x-ink) 45%, transparent); } 100% { box-shadow: 0 0 0 12px transparent; } }
 
 /* October and November are buttons: a click or tap plays that month's scene below */
@@ -1062,11 +1060,13 @@ html:not(.is-touch) .project:hover .project__card { border-color: var(--accent);
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .certs a:hover .cert__logo { color: color-mix(in srgb, var(--brand) 55%, #fff); } }
 
 /* SKILLS */
-/* Toolkit: one full-width card per area, stacked as rows; label on top, its tools underneath */
-.skills { display: grid; gap: 14px; }
-.skills > div { display: flex; flex-direction: column; gap: 14px; padding: 20px 24px 22px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); transition: border-color .3s ease, box-shadow .3s ease; }
-@media (hover: hover) { .skills > div:hover { border-color: color-mix(in srgb, var(--accent) 30%, var(--line)); box-shadow: 0 18px 36px -28px rgb(0 0 0 / .35); } }
-.skills h4 { margin: 0; display: flex; align-items: center; gap: 10px; font: 500 12px var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--accent); }
+/* Toolkit: an editorial list. No boxes: each area is a row between hairlines, with a numbered serif title
+   (like the page's own numbered sections) and its tools underneath */
+.skills { display: grid; counter-reset: sk; border-bottom: 1px solid var(--line); }
+.skills > div { counter-increment: sk; display: grid; grid-template-columns: 240px 1fr; gap: 10px 28px; align-items: start; padding: 24px 12px 26px; margin: 0 -12px; border-top: 1px solid var(--line); border-radius: 12px; transition: background .3s ease; }
+@media (hover: hover) { .skills > div:hover { background: color-mix(in srgb, var(--accent) 4%, transparent); } }
+.skills h4 { margin: 4px 0 0; display: flex; align-items: baseline; gap: 12px; font: 400 22px/1.2 var(--serif); letter-spacing: 0; text-transform: none; color: var(--ink); }
+.skills h4::before { content: counter(sk, decimal-leading-zero); font: 500 11px var(--mono); letter-spacing: .06em; color: var(--accent); }
 .skills p { margin: 0; }
 /* Toolkit as chips: logo + name in the page's ink, the brand colour comes through on hover.
    Tools and concepts with no logo (SQL, SHAP...) are the same chip without the icon */
@@ -1515,4 +1515,4 @@ html.story-open { overflow: hidden; }
   .timeline li { grid-template-columns: 1fr; gap: 4px; }
   .stats b { font-size: 24px; }
 }
-@media (max-width: 600px) { .skills > div { padding: 18px; } }
+@media (max-width: 760px) { .skills > div { grid-template-columns: 1fr; gap: 12px; padding: 20px 8px 22px; margin: 0 -8px; } .skills h4 { font-size: 20px; } }

@@ -579,59 +579,64 @@ document.querySelectorAll(".project, .now").forEach((el) => {
   }));
 })();
 
-// Xebia card, agent run: the first time it is properly on screen the card behaves like an AI agent.
-// It reads itself (scan + edge trace), plans, then "calls a tool" per month; each call resolves that month.
+// Xebia card, agent run: whenever the card comes into view it works like an AI agent. A gradient glow
+// circles it, a sparkle orb travels the progress line and fills it month by month, each month sharpens
+// as the orb reaches it, and the badge shimmers from "Thinking…" to where the programme is today
 (() => {
   const card = document.querySelector(".now"), badge = card && card.querySelector(".now__badge");
   if (!card || !badge || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const months = [...card.querySelectorAll(".track > li:not(.now__stage)")];
   const log = document.createElement("span"); log.className = "now__log"; log.setAttribute("aria-hidden", "true"); badge.appendChild(log);
-  const scan = document.createElement("div"); scan.className = "now__scan"; scan.setAttribute("aria-hidden", "true");
-  const NS = "http://www.w3.org/2000/svg", trace = document.createElementNS(NS, "svg");
-  trace.setAttribute("class", "now__trace"); trace.setAttribute("aria-hidden", "true");
-  trace.innerHTML = '<defs><linearGradient id="agent-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff6d73"/><stop offset=".55" stop-color="#e05bef"/><stop offset="1" stop-color="#6a00ff"/></linearGradient></defs><rect class="t-path" pathLength="100"/><rect class="t-comet" pathLength="100"/>';
-  card.append(scan, trace);
-  const sizeTrace = () => {
-    const w = card.offsetWidth, h = card.offsetHeight;
-    trace.setAttribute("viewBox", `0 0 ${w} ${h}`);
-    trace.querySelectorAll("rect").forEach((r) => { r.setAttribute("x", 1); r.setAttribute("y", 1); r.setAttribute("width", w - 2); r.setAttribute("height", h - 2); r.setAttribute("rx", 15); });
-  };
-  const timers = [];
-  const at = (ms, fn) => timers.push(setTimeout(fn, ms));
-  const type = (text) => { let i = 0; clearInterval(type.t); type.t = setInterval(() => { log.textContent = text.slice(0, ++i); if (i >= text.length) clearInterval(type.t); }, 16); };
-  const name = (li) => li.querySelector(".track__btn span").textContent.split(" · ")[0].toLowerCase();
+  const aura = document.createElement("div"); aura.className = "now__aura"; aura.setAttribute("aria-hidden", "true");
+  const orb = document.createElement("span"); orb.className = "now__orb"; orb.setAttribute("aria-hidden", "true");
+  card.append(aura, orb);
+  const timers = []; const at = (ms, fn) => timers.push(setTimeout(fn, ms));
+  const say = (t) => { log.textContent = "✦ " + t; };
+  const label = (li) => li.querySelector(".track__btn span").textContent;
+  const monthName = (li) => label(li).split(" · ")[0];
   const run = () => {
+    timers.forEach(clearTimeout); timers.length = 0;
     card.classList.remove("agent-run", "agent-done"); months.forEach((li) => li.classList.remove("is-fetched"));
-    void card.offsetWidth; // restart the CSS animations from the top
-    sizeTrace();
+    void card.offsetWidth;
     card.classList.add("agent-run");
-    type(`agent › plan · ${months.length} steps`);
+    say("Thinking…");
+    const box = card.getBoundingClientRect();
+    let t = 650; const EASE = "cubic-bezier(.45,0,.25,1)";
     months.forEach((li, i) => {
-      const t0 = 520 + i * 560;
-      at(t0, () => type(`› fetch(${name(li)})`));
-      at(t0 + 300, () => {
-        li.classList.add("is-fetched");
-        const day = (li.querySelector(".track__btn span").textContent.match(/day \d+ of \d+/) || [])[0];
-        type(`› ${name(li)} ${day ? "· " + day.replace(" of ", "/") : "✓"}`);
+      const r = li.getBoundingClientRect(), x0 = r.left - box.left, y = r.top - box.top - 1;
+      const fill = li.classList.contains("is-now") ? Math.max(0.06, parseFloat(li.style.getPropertyValue("--fill")) || 0) : 1;
+      const dur = Math.round(520 + 380 * fill), x1 = x0 + r.width * fill;
+      at(t, () => {
+        say(`Reviewing ${monthName(li)}…`);
+        orb.animate([{ transform: `translate(${x0}px, ${y}px) scale(.4)`, opacity: 0 }, { transform: `translate(${x0 + 8}px, ${y}px) scale(1)`, opacity: 1, offset: .12 },
+          { transform: `translate(${x1}px, ${y}px) scale(1)`, opacity: 1 }], { duration: dur, easing: EASE, fill: "forwards" });
+        try { li.animate([{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], { duration: dur, easing: EASE, fill: "forwards", pseudoElement: "::after" }); } catch (e) {}
       });
+      at(t + dur * 0.45, () => li.classList.add("is-fetched"));
+      t += dur + 120;
     });
-    const end = 520 + months.length * 560 + 450;
-    at(end, () => type("› done ✓"));
-    at(end + 450, () => {
+    const day = (months.map(label).join(" ").match(/day (\d+) of (\d+)/) || []);
+    at(t, () => {
+      say(day[1] ? `Up to date · day ${day[1]}/${day[2]}` : "All three months reviewed");
+      orb.animate([{ opacity: 1 }, { opacity: 0, transform: getComputedStyle(orb).transform + " scale(.3)" }], { duration: 500, easing: "ease", fill: "forwards" });
+    });
+    at(t + 1100, () => {
       card.classList.remove("agent-run"); card.classList.add("agent-done");
-      months.forEach((li) => li.classList.remove("is-fetched"));
+      months.forEach((li) => { li.classList.remove("is-fetched"); li.getAnimations({ subtree: true }).forEach((an) => { if (an.effect && an.effect.pseudoElement) an.cancel(); }); });
+      orb.getAnimations().forEach((an) => an.cancel());
       log.textContent = "";
     });
-    at(end + 1500, () => card.classList.remove("agent-done"));
+    at(t + 2100, () => card.classList.remove("agent-done"));
+    return t + 2100;
   };
-  // Runs whenever the card comes (back) into view: once more than half of it is on screen, and again
-  // only after it has fully left the screen, so it never restarts while being read
+  // Runs once more than half the card is on screen, and again only after it has fully left the screen
   let armed = true, busy = false;
   const io = new IntersectionObserver(([e]) => {
     if (e.intersectionRatio === 0) { armed = true; return; }
     if (armed && !busy && e.intersectionRatio >= 0.55) {
-      armed = false; busy = true; run();
-      at(520 + months.length * 560 + 1500, () => { busy = false; });
+      armed = false; busy = true;
+      const total = run();
+      setTimeout(() => { busy = false; }, total);
     }
   }, { threshold: [0, 0.55] });
   io.observe(card);
