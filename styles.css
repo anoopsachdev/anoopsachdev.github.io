@@ -238,9 +238,9 @@ p, dd, .skills p { text-wrap: pretty; }
 .track.is-live > li.is-now::after { transition: width .9s cubic-bezier(.22,1,.36,1); }
 @media (prefers-reduced-motion: reduce) { .track.is-live > li.is-now::before, .track.is-live > li.is-now::after { transition: none; } }
 
-/* Agent run: the first time the card is on screen it works like an agent calling tools in parallel. A glow
-   sweeps the card once, three sparkle orbs race along the three progress lines at the same time and fill them,
-   each month sharpens as its call returns, and the badge shimmers "Calling 3 tools…" then "3/3 complete" */
+/* Agent run: the first time the card is on screen one sparkle orb glides through the three months in a single
+   pass, filling each progress line as it goes; months sharpen as it reaches them, a glow sweeps the card once,
+   and the badge shimmers "Thinking…" then "Up to date" */
 @property --agent-a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
 .now__badge { position: relative; }
 .now__log { position: absolute; inset: 0; padding: inherit; white-space: nowrap; overflow: hidden; opacity: 0; transition: opacity .3s ease;
@@ -252,7 +252,7 @@ p, dd, .skills p { text-wrap: pretty; }
   padding: 2px; background: conic-gradient(from var(--agent-a), #ff6d73, #e05bef, #6a00ff, #e05bef, #ff6d73);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
 .now__aura::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 28px color-mix(in srgb, #e05bef 35%, transparent); }
-.now.agent-run .now__aura { opacity: 1; animation: agent-spin 1.2s cubic-bezier(.4,0,.2,1) 1 both; }
+.now.agent-run .now__aura { opacity: 1; animation: agent-spin 1.5s cubic-bezier(.4,0,.2,1) 1 both; }
 .now__orb { position: absolute; left: 0; top: 0; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; pointer-events: none; z-index: 3; opacity: 0;
   background: radial-gradient(circle at 35% 35%, #fff, #e05bef 45%, #6a00ff); box-shadow: 0 0 0 4px color-mix(in srgb, #e05bef 22%, transparent), 0 0 18px 4px color-mix(in srgb, #e05bef 55%, transparent); }
 /* months wait, softly blurred, until the agent reaches them; their line fills behind the orb */

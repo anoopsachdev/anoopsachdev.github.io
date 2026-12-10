@@ -389,7 +389,6 @@ if (now) {
 // A month told in beats steps through them, one narration line each; the others play once.
 // Tapping again, or anywhere on the picture while it plays, ends it early
 const stillMotion = matchMedia("(prefers-reduced-motion: reduce)");
-const monthsPlayed = () => { try { return JSON.parse(sessionStorage.getItem("monthsPlayed") || "[]"); } catch { return []; } };
 document.querySelectorAll(".scene").forEach((fig) => {
   const tap = fig.querySelector(".tap");
   if (!tap) return;
@@ -412,11 +411,7 @@ document.querySelectorAll(".scene").forEach((fig) => {
     stop();
     void fig.getBoundingClientRect(); // so a replay starts from the beginning
     fig.setAttribute("data-play", "");
-    fig.classList.add("is-played"); // the twinkle cue has done its job
-    try {
-      const seen = monthsPlayed();
-      if (!seen.includes(fig.id)) sessionStorage.setItem("monthsPlayed", JSON.stringify([...seen, fig.id]));
-    } catch {}
+    fig.classList.add("is-played"); // the wiggle and twinkle cues have done their job until the next page load
     if (!beats.length) { timers.push(setTimeout(stop, Number(tap.dataset.ms) || 6500)); return; }
     // Reduced motion: the last beat, still, with every line of the story; the next tap clears it
     if (stillMotion.matches) { fig.classList.add("is-still"); setBeat(beats.length); lines.forEach((li) => li.classList.add("is-on")); return; }
@@ -424,7 +419,6 @@ document.querySelectorAll(".scene").forEach((fig) => {
     beats.forEach((ms, i) => { timers.push(setTimeout(() => setBeat(i + 1), at)); at += ms; });
     timers.push(setTimeout(stop, at));
   };
-  if (monthsPlayed().includes(fig.id)) fig.classList.add("is-played");
   tap.addEventListener("click", (e) => { e.stopPropagation(); playing() ? stop() : play(); });
   tap.addEventListener("keydown", (e) => {
     if (e.key === "Enter" || e.key === " ") { e.preventDefault(); playing() ? stop() : play(); }
@@ -579,10 +573,10 @@ document.querySelectorAll(".project, .now").forEach((el) => {
   }));
 })();
 
-// Xebia card, agent run: the first time the card is properly on screen it works like an agent calling
-// tools in parallel. A quick glow sweeps the card, three sparkle orbs race along the three progress lines
-// at once, each month snaps into focus as its call returns, and the badge goes "Calling 3 tools…" → "3/3".
-// About 1.5s, once per visit; nothing with reduced motion
+// Xebia card, agent run: the first time the card is properly on screen, one sparkle orb glides through
+// October, November and December in a single smooth pass, filling each progress line as it goes; each month
+// sharpens as the orb reaches it, a glow sweeps the card once, and the badge goes "Thinking…" → "Up to date".
+// About 1.6s, once per visit; nothing with reduced motion
 (() => {
   const card = document.querySelector(".now"), badge = card && card.querySelector(".now__badge");
   if (!card || !badge || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -591,34 +585,52 @@ document.querySelectorAll(".project, .now").forEach((el) => {
   cueWatch.unobserve(card);
   const log = document.createElement("span"); log.className = "now__log"; log.setAttribute("aria-hidden", "true"); badge.appendChild(log);
   const aura = document.createElement("div"); aura.className = "now__aura"; aura.setAttribute("aria-hidden", "true");
-  const orbs = months.map(() => { const o = document.createElement("span"); o.className = "now__orb"; o.setAttribute("aria-hidden", "true"); return o; });
-  card.append(aura, ...orbs);
+  const orb = document.createElement("span"); orb.className = "now__orb"; orb.setAttribute("aria-hidden", "true");
+  card.append(aura, orb);
   const say = (t) => { log.textContent = "✦ " + t; };
-  const EASE = "cubic-bezier(.3,0,.2,1)";
+  const label = (li) => li.querySelector(".track__btn span").textContent;
   const run = () => {
     card.classList.add("agent-run");
-    say(`Calling ${months.length} tools…`);
+    say("Thinking…");
     const box = card.getBoundingClientRect();
-    let last = 0;
-    months.forEach((li, i) => {
-      const r = li.getBoundingClientRect(), x0 = r.left - box.left, y = r.top - box.top - 1;
-      const fill = li.classList.contains("is-now") ? Math.max(0.06, parseFloat(li.style.getPropertyValue("--fill")) || 0) : 1;
-      const delay = 180 + i * 70, dur = Math.round(420 + 300 * fill), x1 = x0 + r.width * fill;
-      orbs[i].animate([{ transform: `translate(${x0}px, ${y}px) scale(.3)`, opacity: 0 }, { transform: `translate(${x0 + 6}px, ${y}px) scale(1)`, opacity: 1, offset: .1 },
-        { transform: `translate(${x1}px, ${y}px) scale(1)`, opacity: 1, offset: .85 }, { transform: `translate(${x1}px, ${y}px) scale(.4)`, opacity: 0 }],
-        { duration: dur + 160, delay, easing: EASE, fill: "backwards" });
-      try { li.animate([{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], { duration: dur, delay, easing: EASE, fill: "both", pseudoElement: "::after" }); } catch (e) {}
-      setTimeout(() => li.classList.add("is-fetched"), delay + dur * 0.6);
-      last = Math.max(last, delay + dur);
+    // each month's stretch of line, in reading order
+    const segs = months.map((li) => {
+      const r = li.getBoundingClientRect(), fill = li.classList.contains("is-now") ? Math.max(0.06, parseFloat(li.style.getPropertyValue("--fill")) || 0) : 1;
+      return { li, x0: r.left - box.left, x1: r.left - box.left + r.width * fill, y: r.top - box.top - 1 };
     });
-    setTimeout(() => say(`${months.length}/${months.length} complete`), last);
+    // one continuous path: along a line, across the gap to the next one (a quick hop when it is on a new row)
+    const HOP = 70; let dist = 0; const legs = [];
+    segs.forEach((s, i) => {
+      if (i) { const p = segs[i - 1], same = Math.abs(p.y - s.y) < 4; legs.push({ hop: !same, from: dist, len: same ? s.x0 - p.x1 : HOP }); dist += legs[legs.length - 1].len; }
+      s.start = dist; dist += s.x1 - s.x0; s.end = dist;
+    });
+    const START = 200, TRAVEL = 1150, at = (d) => d / dist;
+    const kf = [{ transform: `translate(${segs[0].x0}px, ${segs[0].y}px) scale(.3)`, opacity: 0, offset: 0 }];
+    segs.forEach((s, i) => {
+      const hopBefore = i && legs[i - 1].hop;
+      // the orb's position at any keyframe follows the same steady pace as the line it fills
+      const xAt = (k) => s.x0 + (k * dist - s.start);
+      if (i === 0) { const k = Math.min(.04, at(s.end) / 2); kf.push({ transform: `translate(${xAt(k)}px, ${s.y}px) scale(1)`, opacity: 1, offset: k }); }
+      else if (hopBefore) { const k = Math.min(at(s.end), at(s.start) + .03); kf.push({ transform: `translate(${s.x0}px, ${s.y}px) scale(.5)`, opacity: 0, offset: at(s.start) }); kf.push({ transform: `translate(${xAt(k)}px, ${s.y}px) scale(1)`, opacity: 1, offset: k }); }
+      kf.push({ transform: `translate(${s.x1}px, ${s.y}px) scale(1)`, opacity: 1, offset: at(s.end) });
+      if (i < segs.length - 1 && legs[i].hop) kf.push({ transform: `translate(${s.x1}px, ${s.y}px) scale(.5)`, opacity: 0, offset: Math.min(at(s.end) + .02, at(segs[i + 1].start)) });
+      // the line fills behind the orb, and the month sharpens as it arrives
+      const t0 = START + TRAVEL * at(s.start), d = TRAVEL * (at(s.end) - at(s.start));
+      try { s.li.animate([{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], { duration: d, delay: t0, easing: "linear", fill: "both", pseudoElement: "::after" }); } catch (e) {}
+      setTimeout(() => s.li.classList.add("is-fetched"), t0 + 40);
+    });
+    orb.animate(kf, { duration: TRAVEL, delay: START, easing: "linear", fill: "forwards" }); // steady pace, so each line fills exactly under it
+    const day = (months.map(label).join(" ").match(/day (\d+) of (\d+)/) || []);
+    const end = START + TRAVEL;
+    setTimeout(() => { say(day[1] ? `Up to date · day ${day[1]}/${day[2]}` : "All three months reviewed"); orb.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, fill: "forwards" }); }, end);
     setTimeout(() => {
       card.classList.remove("agent-run"); card.classList.add("agent-done");
       months.forEach((li) => { li.classList.remove("is-fetched"); li.getAnimations({ subtree: true }).forEach((an) => { if (an.effect && an.effect.pseudoElement) an.cancel(); }); });
+      orb.getAnimations().forEach((an) => an.cancel());
       log.textContent = "";
       playCue(card);
-    }, last + 450);
-    setTimeout(() => card.classList.remove("agent-done"), last + 1300);
+    }, end + 450);
+    setTimeout(() => card.classList.remove("agent-done"), end + 1400);
   };
   // Plays once per visit, the first time more than half of the card is on screen
   const io = new IntersectionObserver(([e]) => {
