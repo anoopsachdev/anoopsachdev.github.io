@@ -780,6 +780,38 @@ p, dd, .skills p { text-wrap: pretty; }
 .viz-label { font: 600 13px var(--mono); fill: var(--ink); }
 .viz-caption { font: 12px var(--mono); fill: var(--muted); }
 @keyframes viz-flow { to { stroke-dashoffset: -20; } }
+/* Capstone card: the figure computes itself as you scroll in, like a paper's figure. Axes draw, every point
+   starts in one grey blob, the overhead and drone points separate into their clusters, the centroids appear
+   and the drift arrow draws between them. Tied to the scroll where supported; played once otherwise */
+.r-axes path { fill: none; stroke: color-mix(in srgb, var(--muted) 45%, transparent); stroke-width: 1; }
+.r-fig { font: 500 9.5px var(--mono); letter-spacing: .04em; fill: var(--muted); }
+.research { view-timeline: --cap block; }
+.research__visual :is(.viz-over rect, .viz-uav circle) { transform-box: view-box; }
+.research__visual .viz-centroid, .research__visual .viz-drift { transform-box: fill-box; }
+.research__visual .viz-centroid { transform-origin: center; }
+.research__visual .viz-drift { transform-origin: 0% 100%; }
+@keyframes viz-gather { from { transform: translate(var(--dx, 0), var(--dy, 0)); opacity: .45; fill: var(--muted); } }
+@keyframes viz-pop { 0% { transform: scale(0); } 70% { transform: scale(1.25); } 100% { transform: none; } }
+@keyframes viz-draw { from { transform: scale(0); opacity: 0; } }
+@keyframes viz-in { from { opacity: 0; } }
+@keyframes viz-axis { from { stroke-dasharray: 100; stroke-dashoffset: 100; } to { stroke-dasharray: 100; stroke-dashoffset: 0; } }
+@supports (animation-timeline: view()) {
+  .research__visual .r-axes path { animation: viz-axis linear both; animation-timeline: --cap; animation-range: entry 0% entry 70%; }
+  .research__visual .viz-over rect { animation: viz-gather linear both; animation-timeline: --cap; animation-range: entry 20% cover 38%; }
+  .research__visual .viz-uav circle { animation: viz-gather linear both; animation-timeline: --cap; animation-range: entry 35% cover 42%; }
+  .research__visual .viz-centroid { animation: viz-pop linear both; animation-timeline: --cap; animation-range: cover 36% cover 44%; }
+  .research__visual .viz-drift { animation: viz-flow 1.6s linear infinite, viz-draw linear both; animation-timeline: auto, --cap; animation-range: normal, cover 42% cover 50%; }
+  .research__visual :is(.viz-label, .r-fig) { animation: viz-in linear both; animation-timeline: --cap; animation-range: cover 46% cover 52%; }
+}
+@supports not (animation-timeline: view()) {
+  .research.in .research__visual .r-axes path { animation: viz-axis .6s ease both; }
+  .research.in .research__visual .viz-over rect { animation: viz-gather .9s cubic-bezier(.2,.7,.2,1) .3s both; }
+  .research.in .research__visual .viz-uav circle { animation: viz-gather .9s cubic-bezier(.2,.7,.2,1) .45s both; }
+  .research.in .research__visual .viz-centroid { animation: viz-pop .45s ease 1.25s both; }
+  .research.in .research__visual .viz-drift { animation: viz-flow 1.6s linear infinite, viz-draw .5s ease 1.55s both; }
+  .research.in .research__visual :is(.viz-label, .r-fig) { animation: viz-in .4s ease 1.9s both; }
+}
+@media (prefers-reduced-motion: reduce) { .research__visual * { animation: none !important; } }
 
 /* Panels: a card opens into one of these (capstone and projects share the frame) */
 .panel {

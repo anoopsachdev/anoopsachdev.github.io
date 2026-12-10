@@ -637,6 +637,18 @@ document.querySelectorAll(".project, .now").forEach((el) => {
   io.observe(card);
 })();
 
+// Capstone card figure: each point gets the offset back to one shared blob in the middle, so the
+// scroll can play the clusters separating (see "Capstone card" in styles.css)
+document.querySelectorAll(".research__visual .research__viz").forEach((svg) => {
+  const cx = 128, cy = 96;
+  svg.querySelectorAll(".viz-over rect, .viz-uav circle").forEach((el, i) => {
+    const b = el.getBBox(), x = b.x + b.width / 2, y = b.y + b.height / 2;
+    const jx = Math.sin(i * 12.9898) * 9, jy = Math.cos(i * 78.233) * 7;
+    el.style.setProperty("--dx", `${(cx - x + jx).toFixed(1)}px`);
+    el.style.setProperty("--dy", `${(cy - y + jy).toFixed(1)}px`);
+  });
+});
+
 // Contact form: sends through Web3Forms when the form has an access key; otherwise it opens
 // the visitor's mail app with everything filled in, so it always reaches me
 (() => {
