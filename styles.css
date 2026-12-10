@@ -1182,21 +1182,21 @@ html:not(.is-touch) .project:hover .project__card { border-color: var(--accent);
 /* Journey photos, like a travel film: the frame fades up, the photo settles from a slow zoom,
    the caption slides in after it, and while you scroll the photo drifts a little inside its frame.
    These use scale/translate, so the hover zoom (transform) still works on top */
-.gallery img { scale: 1.08; }
-.reveal.in[data-r="photo"] img { animation: r-settle 1.6s cubic-bezier(.16,.84,.3,1) var(--rd, 0s) backwards; }
+.gallery img { scale: 1.04; }
+.reveal.in[data-r="photo"] img { animation: r-settle 1.3s cubic-bezier(.2,.7,.2,1) var(--rd, 0s) backwards; }
 .reveal.in[data-r="photo"] figcaption { animation: r-cap .6s cubic-bezier(.2,.7,.2,1) calc(var(--rd, 0s) + .7s) backwards; }
-@keyframes r-settle { from { scale: 1.32; filter: saturate(.6) brightness(1.08); } }
+@keyframes r-settle { from { scale: 1.14; } }
 @keyframes r-cap { from { opacity: 0; translate: -10px 0; } }
 @supports (animation-timeline: view()) {
   .gallery figure { view-timeline: --photo block; }
   .gallery img { animation: r-drift linear both; animation-timeline: --photo; animation-range: cover 0% cover 100%; }
-  .reveal.in[data-r="photo"] img { animation: r-settle 1.6s cubic-bezier(.16,.84,.3,1) var(--rd, 0s) backwards, r-drift linear both; animation-timeline: auto, --photo; animation-range: normal, cover 0% cover 100%; }
-  @keyframes r-drift { from { translate: 0 -3.5%; } to { translate: 0 3.5%; } }
+  .reveal.in[data-r="photo"] img { animation: r-settle 1.3s cubic-bezier(.2,.7,.2,1) var(--rd, 0s) backwards, r-drift linear both; animation-timeline: auto, --photo; animation-range: normal, cover 0% cover 100%; }
+  @keyframes r-drift { from { translate: 0 -1.5%; } to { translate: 0 1.5%; } }
 }
 .reveal.in[data-r="row"] { animation-name: r-row; animation-duration: .6s; }
 @keyframes r-rise { from { opacity: 0; transform: translateY(22px); filter: blur(4px); } }
 @keyframes r-tilt { from { opacity: 0; transform: perspective(1100px) rotateX(9deg) translateY(34px) scale(.97); } }
-@keyframes r-photo { from { opacity: 0; transform: translateY(26px); } }
+@keyframes r-photo { from { opacity: 0; transform: translateY(12px); } }
 @keyframes r-row { from { opacity: 0; transform: translateX(-16px); } }
 
 /* Section titles: the mono kicker types in, then the words rise out of a mask one after another */
