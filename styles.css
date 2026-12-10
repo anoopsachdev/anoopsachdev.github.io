@@ -46,9 +46,35 @@ b, strong { font-weight: 600; }
 }
 .nav__brand { font: 600 22px var(--serif); text-decoration: none; }
 .nav__brand span { color: var(--accent); }
-.nav__links { display: flex; gap: 22px; margin-left: auto; }
-.nav__links a { text-decoration: none; font-size: 14px; color: var(--muted); transition: color .2s; }
-.nav__links a:hover, .nav__links a.active { color: var(--ink); }
+/* Menu: one round button like the theme toggle; it opens a small card of numbered sections */
+.nav .theme-toggle { margin-left: auto; }
+.menu { position: relative; display: grid; margin-left: -12px; } /* sits beside the theme toggle as a pair */
+.menu__toggle {
+  position: relative; display: block; width: 36px; height: 36px; padding: 0; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer;
+  transition: border-color .2s ease;
+}
+.menu__toggle:hover, .menu__toggle[aria-expanded="true"] { border-color: color-mix(in srgb, var(--ink) 35%, var(--line)); }
+.menu__toggle i { position: absolute; left: 11px; right: 11px; height: 1.6px; border-radius: 2px; background: currentColor; transition: transform .35s cubic-bezier(.22,1,.36,1), top .35s cubic-bezier(.22,1,.36,1); }
+.menu__toggle i:first-child { top: 14px; } .menu__toggle i:last-child { top: 20px; }
+.menu__toggle[aria-expanded="true"] i { top: 17px; left: 11px; }
+.menu__toggle[aria-expanded="true"] i:first-child { transform: rotate(45deg); }
+.menu__toggle[aria-expanded="true"] i:last-child { transform: rotate(-45deg); }
+.menu__panel {
+  position: absolute; right: 0; top: calc(100% + 12px); min-width: 210px; padding: 8px; display: grid;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 24px 48px -28px rgb(0 0 0 / .45);
+  transform-origin: calc(100% - 18px) -12px; opacity: 0; visibility: hidden; transform: translateY(-6px) scale(.96);
+  transition: opacity .2s ease, transform .3s cubic-bezier(.22,1,.36,1), visibility 0s linear .3s;
+}
+.menu.is-open .menu__panel { opacity: 1; visibility: visible; transform: none; transition: opacity .2s ease, transform .35s cubic-bezier(.22,1,.36,1), visibility 0s; }
+.nav__links a { display: flex; align-items: baseline; gap: 12px; padding: 9px 12px; border-radius: 10px; text-decoration: none; font-size: 15px; color: var(--muted); transition: color .2s, background .2s; }
+.nav__links a::before { content: attr(data-n); font: 500 11px var(--mono); letter-spacing: .04em; color: var(--accent); opacity: .75; }
+.nav__links a:hover, .nav__links a:focus-visible { color: var(--ink); background: color-mix(in srgb, var(--ink) 5%, transparent); outline: none; }
+.nav__links a.active { color: var(--ink); }
+.nav__links a.active::after { content: ""; width: 6px; height: 6px; margin-left: auto; align-self: center; border-radius: 50%; background: var(--accent); }
+/* the sections arrive one after another as the card opens */
+.menu.is-open .nav__links a { animation: menu-item .35s cubic-bezier(.22,1,.36,1) calc(var(--i, 0) * 35ms + 40ms) backwards; }
+@keyframes menu-item { from { opacity: 0; transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) { .menu__panel, .menu__toggle i { transition: none; } .menu.is-open .nav__links a { animation: none; } }
 .theme-toggle {
   border: 1px solid var(--line); background: var(--surface); color: var(--ink);
   width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
@@ -1389,8 +1415,6 @@ html.story-open { overflow: hidden; }
   .profile .facts { margin: 0; grid-template-columns: 1fr; }
   .profile .facts div { padding: 4px 0; border-bottom: 0; }
   .profile .facts dd { font-size: 14.5px; }
-  .nav__links { display: none; }
-  .nav .theme-toggle { margin-left: auto; }
   .section { padding-top: 72px; }
   .project__card { padding: 22px; }
   .project--feature h3 { font-size: 30px; }

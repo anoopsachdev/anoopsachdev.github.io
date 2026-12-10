@@ -595,6 +595,33 @@ document.querySelectorAll(".project, .now").forEach((el) => {
   }));
 })();
 
+// Menu: the button opens the card of sections; picking one, clicking elsewhere or Esc closes it
+(() => {
+  const menu = document.querySelector(".menu"), btn = menu && menu.querySelector(".menu__toggle");
+  if (!btn) return;
+  const items = [...menu.querySelectorAll(".nav__links a")];
+  items.forEach((a, i) => a.style.setProperty("--i", i));
+  const set = (open, focus) => {
+    menu.classList.toggle("is-open", open);
+    btn.setAttribute("aria-expanded", String(open));
+    btn.setAttribute("aria-label", open ? "Close menu" : "Menu");
+    if (open && focus) items[0].focus({ preventScroll: true });
+  };
+  btn.addEventListener("click", (e) => set(!menu.classList.contains("is-open"), e.detail === 0));
+  items.forEach((a) => a.addEventListener("click", () => set(false)));
+  document.addEventListener("click", (e) => { if (!menu.contains(e.target)) set(false); });
+  document.addEventListener("keydown", (e) => {
+    if (!menu.classList.contains("is-open")) return;
+    if (e.key === "Escape") { set(false); btn.focus(); }
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      const i = items.indexOf(document.activeElement), n = items.length;
+      const next = i < 0 ? (e.key === "ArrowDown" ? 0 : n - 1) : (i + (e.key === "ArrowDown" ? 1 : n - 1)) % n;
+      items[next].focus();
+    }
+  });
+})();
+
 // Highlight the nav link for the section on screen
 const links = [...document.querySelectorAll(".nav__links a")];
 const spy = new IntersectionObserver((entries) => {
