@@ -963,6 +963,12 @@ html:not(.is-touch) .project:hover .project__card { border-color: var(--accent);
 .mini a:hover, .certs a:hover { border-color: var(--accent); background: var(--surface); }
 .mini b, .certs b { display: block; font-weight: 600; }
 .mini span, .certs span { font-size: 13.5px; color: var(--muted); }
+/* a quiet provider logo in each certificate's corner; it takes the provider's colour on hover */
+.certs a, .certs div { position: relative; padding-right: 44px; }
+.cert__logo { position: absolute; top: 16px; right: 16px; width: 18px; height: 18px; fill: currentColor; color: color-mix(in srgb, var(--muted) 70%, transparent); transition: color .25s ease; }
+.certs a:hover .cert__logo { color: var(--brand); }
+:root[data-theme="dark"] .certs a:hover .cert__logo { color: color-mix(in srgb, var(--brand) 55%, #fff); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .certs a:hover .cert__logo { color: color-mix(in srgb, var(--brand) 55%, #fff); } }
 
 /* SKILLS */
 .skills { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); }
