@@ -257,6 +257,7 @@ p, dd, .skills p { text-wrap: pretty; }
 .now.agent-run .track > li.is-now::before { opacity: 0; transform: scale(.3); transition: opacity .3s ease, transform .4s cubic-bezier(.34,1.56,.64,1); }
 .now.agent-run .track > li.is-now.is-fetched::before { opacity: 1; transform: none; }
 .now.agent-run .track > li:not(.now__stage) .track__btn { transition: opacity .35s ease, filter .35s ease; }
+.now.agent-run .track__btn { cursor: progress; } /* months open once the run ends; until then, a "nearly ready" cursor */
 .now.agent-run .track > li:not(.now__stage):not(.is-fetched) .track__btn { opacity: .35; filter: blur(2.5px); }
 .now.agent-done .kicker .dot { animation: agent-ping .9s ease-out; }
 /* from the first version: a soft scan line reads down the card and a glowing comet races once round its edge */

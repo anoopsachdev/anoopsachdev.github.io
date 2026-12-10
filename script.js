@@ -359,7 +359,12 @@ if (now) {
   const monthBtns = [...now.querySelectorAll(".track__btn")];
   const canHover = hoverable;
   let current = null, timer;
+  // While the agent run plays, nothing opens or closes (it would move what the run measured at its start);
+  // the last thing pointed at or clicked is held and opens the moment the run ends
+  let held;
+  now.addEventListener("agentdone", () => { if (held !== undefined) { const id = held; held = undefined; show(id); } });
   const show = (id) => {
+    if (now.classList.contains("agent-run")) { held = id; return; }
     current = id;
     now.classList.toggle("is-showing", Boolean(id));
     if (id) now.dataset.scene = id;
@@ -636,6 +641,7 @@ document.querySelectorAll(".project, .now").forEach((el) => {
     setTimeout(() => { say(day[1] ? `Up to date · day ${day[1]}/${day[2]}` : "All three months reviewed"); orb.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, fill: "forwards" }); }, end);
     setTimeout(() => {
       card.classList.remove("agent-run"); card.classList.add("agent-done");
+      card.dispatchEvent(new Event("agentdone"));
       months.forEach((li) => { li.classList.remove("is-fetched"); li.getAnimations({ subtree: true }).forEach((an) => { if (an.effect && an.effect.pseudoElement) an.cancel(); }); });
       orb.getAnimations().forEach((an) => an.cancel());
       log.textContent = "";
