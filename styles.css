@@ -250,7 +250,7 @@ p, dd, .skills p { text-wrap: pretty; }
 .now.agent-run .now__log { opacity: 1; animation: agent-shimmer 1.4s linear infinite; }
 .now__orb { position: absolute; left: 0; top: 0; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; pointer-events: none; z-index: 3; opacity: 0;
   background: radial-gradient(circle at 35% 35%, #fff, #e05bef 45%, #6a00ff); box-shadow: 0 0 0 4px color-mix(in srgb, #e05bef 22%, transparent), 0 0 18px 4px color-mix(in srgb, #e05bef 55%, transparent); }
-/* months wait, softly blurred, until the agent reaches them; their line fills behind the orb */
+/* their line fills behind the orb as the agent reaches each month */
 .now.agent-run .track > li:not(.now__stage) { border-image: none; }
 .now.agent-run .track > li:not(.now__stage)::after { content: ""; position: absolute; top: -2px; left: 0; height: 2px; background: var(--x-grad); transform: scaleX(0); transform-origin: left; }
 .now.agent-run .track > li.is-done::after { width: 100%; }
