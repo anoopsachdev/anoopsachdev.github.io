@@ -1062,8 +1062,16 @@ html:not(.is-touch) .project:hover .project__card { border-color: var(--accent);
 /* SKILLS */
 /* Toolkit: an editorial list. No boxes: each area is a row between hairlines, with a serif title and its tools */
 .skills { display: grid; border-bottom: 1px solid var(--line); }
-.skills > div { display: grid; grid-template-columns: 240px 1fr; gap: 10px 28px; align-items: start; padding: 24px 12px 26px; margin: 0 -12px; border-top: 1px solid var(--line); border-radius: 12px; transition: background .3s ease; }
-@media (hover: hover) { .skills > div:hover { background: color-mix(in srgb, var(--accent) 4%, transparent); } }
+.skills > div { position: relative; display: grid; grid-template-columns: 240px 1fr; gap: 10px 28px; align-items: start; padding: 24px 18px 26px; margin: 0 -18px; border-top: 1px solid var(--line); border-radius: 14px; transition: background .35s ease, box-shadow .35s ease, border-color .35s ease; }
+.skills > div::before { content: ""; position: absolute; left: 0; top: 18px; bottom: 18px; width: 3px; border-radius: 3px; background: var(--accent); transform: scaleY(0); transition: transform .35s cubic-bezier(.22,1,.36,1); }
+.skills h4 { transition: transform .35s cubic-bezier(.22,1,.36,1); }
+/* hover: the row lifts into a soft card with an accent bar, and its title steps in */
+@media (hover: hover) {
+  .skills > div:hover { background: var(--surface); border-top-color: transparent; box-shadow: 0 1px 0 var(--line), 0 18px 40px -26px rgb(0 0 0 / .28); }
+  .skills > div:hover + div { border-top-color: transparent; }
+  .skills > div:hover::before { transform: scaleY(1); }
+  .skills > div:hover h4 { transform: translateX(6px); }
+}
 .skills h4 { margin: 4px 0 0; display: flex; align-items: baseline; gap: 12px; font: 400 22px/1.2 var(--serif); letter-spacing: 0; text-transform: none; color: var(--ink); }
 .skills p { margin: 0; }
 /* Toolkit as chips: logo + name in the page's ink, the brand colour comes through on hover.
@@ -1529,5 +1537,5 @@ html.story-open { overflow: hidden; }
   .timeline li { grid-template-columns: 1fr; gap: 4px; }
   .stats b { font-size: 24px; }
 }
-@media (max-width: 760px) { .skills > div { grid-template-columns: 1fr; gap: 12px; padding: 20px 8px 22px; margin: 0 -8px; } .skills h4 { font-size: 20px; } }
+@media (max-width: 760px) { .skills > div { grid-template-columns: 1fr; gap: 12px; padding: 20px 12px 22px; margin: 0 -12px; } .skills h4 { font-size: 20px; } }
 @media (prefers-reduced-motion: reduce) { .gallery img { animation: none !important; } }
