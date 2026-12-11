@@ -861,7 +861,7 @@ p, dd, .skills p { text-wrap: pretty; }
 .research__stats span { display: block; font-size: 14px; line-height: 1.45; color: var(--muted); margin-top: 4px; }
 /* The paper: a project-card style mono link, given weight as a bordered button in the capstone maroon */
 .study__paper-row { display: flex; align-items: center; justify-content: space-between; gap: 14px 28px; margin-top: 22px; }
-.study__scope { margin: 0; font-size: 14px; color: var(--muted); max-width: 34em; }
+.study__scope { margin: 0; font-size: 13px; line-height: 1.55; color: color-mix(in srgb, var(--muted) 90%, var(--surface)); max-width: 36em; }
 .study__paper { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 16px; border: 1.5px solid var(--t-ink); border-radius: 10px; font: 600 13px var(--mono); color: var(--t-ink); text-decoration: none; transition: background .2s, color .2s, transform .15s; }
 .study__paper-arrow { transition: transform .25s ease; }
 .study__paper:hover, .study__paper:focus-visible { background: var(--t-ink); color: var(--bg); transform: translateY(-2px); }
