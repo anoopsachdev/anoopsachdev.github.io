@@ -859,12 +859,19 @@ p, dd, .skills p { text-wrap: pretty; }
 .research__stats li { padding-top: 10px; border-top: 2px solid var(--line); }
 .research__stats b { display: block; font: 400 24px/1.2 var(--serif); color: var(--t-ink); }
 .research__stats span { display: block; font-size: 14px; line-height: 1.45; color: var(--muted); margin-top: 4px; }
-.research__paper { position: relative; z-index: 1; font: 500 12.5px var(--mono); color: var(--n-kicker); text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 1px; }
+.research__foot:has(.research__paper) { justify-content: flex-start; gap: 6px 10px; }
+.research__sep { font: 500 12.5px var(--mono); color: var(--muted); }
+.research__paper { position: relative; z-index: 1; font: 500 12.5px var(--mono); color: var(--n-kicker); text-decoration: none; padding: 4px 2px; margin: -4px -2px; }
 .research__paper:hover { color: var(--n-ink); }
-.study__scope { margin: 14px 0 0; font-size: 14px; color: var(--muted); }
-.study__paper { margin-top: 14px; border-color: var(--t-ink); color: var(--t-ink); text-align: center; max-width: 100%; }
-.study__paper:hover { background: var(--t-ink); color: var(--bg); }
-@media (max-width: 560px) { .study__paper { display: block; } }
+@media (max-width: 560px) { .research__paper { padding: 10px 6px; margin: -10px -6px; } }
+.study__scope { margin: 18px 0 0; font-size: 14px; color: var(--muted); }
+.study__paper { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 10px; padding: 14px 18px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); text-decoration: none; transition: border-color .2s; }
+.study__paper-text { display: flex; flex-direction: column; gap: 2px; }
+.study__paper-text b { font-size: 16px; font-weight: 600; }
+.study__paper-text small { font-size: 13px; color: var(--muted); }
+.study__paper-arrow { font-size: 18px; color: var(--muted); transition: color .2s, transform .2s; }
+.study__paper:hover, .study__paper:focus-visible { border-color: var(--t-ink); }
+.study__paper:hover .study__paper-arrow, .study__paper:focus-visible .study__paper-arrow { color: var(--t-ink); transform: translate(2px, -2px); }
 .research__stack { margin: 22px 0 0; padding-top: 14px; border-top: 1px solid var(--line); font: 12.5px var(--mono); color: var(--muted); }
 .study__more { margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--line); }
 /* thapar.edu headings carry a short gold rule */
