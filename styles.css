@@ -859,11 +859,19 @@ p, dd, .skills p { text-wrap: pretty; }
 .research__stats li { padding-top: 10px; border-top: 2px solid var(--line); }
 .research__stats b { display: block; font: 400 24px/1.2 var(--serif); color: var(--t-ink); }
 .research__stats span { display: block; font-size: 14px; line-height: 1.45; color: var(--muted); margin-top: 4px; }
-.research__paper { position: relative; z-index: 1; font: 500 12.5px var(--mono); color: var(--n-kicker); text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 1px; }
-.research__paper:hover { color: var(--n-ink); }
-.study__scope { margin: 18px 0 0; font-size: 14px; color: var(--muted); }
-.study__paper { margin-top: 18px; text-align: center; max-width: 100%; }
-@media (max-width: 560px) { .study__paper { display: block; } }
+.research__foot:has(.research__paper) { justify-content: flex-start; gap: 6px 10px; }
+.research__sep { font: 500 12.5px var(--mono); color: var(--n-muted, var(--muted)); }
+.research__paper { position: relative; z-index: 1; font: 500 12.5px var(--mono); color: var(--n-kicker); text-decoration: none; }
+.research__paper:hover { text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 560px) { .research__paper { padding: 10px 6px; margin: -10px -6px; } }
+/* The paper: a project-card style mono link, given weight as a bordered button in the capstone maroon */
+.study__paper-row { display: flex; align-items: center; justify-content: space-between; gap: 14px 28px; margin-top: 22px; }
+.study__scope { margin: 0; font-size: 14px; color: var(--muted); max-width: 34em; }
+.study__paper { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 16px; border: 1.5px solid var(--t-ink); border-radius: 10px; font: 600 13px var(--mono); color: var(--t-ink); text-decoration: none; transition: background .2s, color .2s, transform .15s; }
+.study__paper-arrow { transition: transform .25s ease; }
+.study__paper:hover, .study__paper:focus-visible { background: var(--t-ink); color: var(--bg); transform: translateY(-2px); }
+.study__paper:hover .study__paper-arrow { transform: translate(2px, -2px); }
+@media (max-width: 700px) { .study__paper-row { flex-direction: column; align-items: stretch; } .study__paper { display: block; text-align: center; padding: 12px 10px; font-size: 12px; } .study__paper-arrow { display: inline-block; } }
 .research__stack { margin: 22px 0 0; padding-top: 14px; border-top: 1px solid var(--line); font: 12.5px var(--mono); color: var(--muted); }
 .study__more { margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--line); }
 /* thapar.edu headings carry a short gold rule */
@@ -1490,22 +1498,22 @@ html.story-open { overflow: hidden; }
 /* CUE HINTS — the first time a card comes into view on each page load, its "Read the story" / "What I built" cue gets one soft sweep of
    light and a thin underline that draws in and fades, so readers know there's more behind it. The sweep moves toward the text
    colour (darker in light mode, brighter in dark mode), so contrast never drops. */
-.project .project__cue, .now .track__cue {
+.project .project__cue, .now .track__cue, .research .research__paper {
   background: linear-gradient(100deg, currentColor 0 38%, var(--ink) 50%, currentColor 62% 100%) 100% 0 / 300% 100%;
   -webkit-background-clip: text; background-clip: text;
 }
-.project.cue-play .project__cue, .now.cue-play .track__cue { animation: cue-sweep 1.8s ease .35s 1 both; }
+.project.cue-play .project__cue, .now.cue-play .track__cue, .research.cue-play .research__paper { animation: cue-sweep 1.8s ease .35s 1 both; }
 @keyframes cue-sweep { from { background-position: 100% 0; -webkit-text-fill-color: transparent; } 99% { background-position: 0 0; -webkit-text-fill-color: transparent; } to { -webkit-text-fill-color: currentColor; } }
 .project .project__cue, .now .track__cue { position: relative; }
-.project .project__cue::after, .now .track__cue::after {
+.project .project__cue::after, .now .track__cue::after, .research .research__paper::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 1.5px; border-radius: 1px;
   background: currentColor; -webkit-text-fill-color: initial; transform: scaleX(0); transform-origin: left; opacity: 0;
 }
-.project.cue-play .project__cue::after, .now.cue-play .track__cue::after { animation: cue-line 2.2s cubic-bezier(.22,1,.36,1) .35s 1 both; }
+.project.cue-play .project__cue::after, .now.cue-play .track__cue::after, .research.cue-play .research__paper::after { animation: cue-line 2.2s cubic-bezier(.22,1,.36,1) .35s 1 both; }
 @keyframes cue-line { 0% { transform: scaleX(0); opacity: 1; } 45% { transform: scaleX(1); opacity: 1; } 80% { opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
-.project.cue-static .project__cue::after { transform: scaleX(1); opacity: 1; }
+.project.cue-static .project__cue::after, .research.cue-static .research__paper::after { transform: scaleX(1); opacity: 1; }
 @media (prefers-reduced-motion: reduce) {
-  .project.cue-play .project__cue, .now.cue-play .track__cue, .project.cue-play .project__cue::after, .now.cue-play .track__cue::after { animation: none; }
+  .project.cue-play .project__cue, .now.cue-play .track__cue, .project.cue-play .project__cue::after, .now.cue-play .track__cue::after, .research.cue-play .research__paper, .research.cue-play .research__paper::after { animation: none; }
 }
 
 /* RESPONSIVE */
