@@ -1493,12 +1493,14 @@ html.story-open { overflow: hidden; }
 /* CUE HINTS — the first time a card comes into view on each page load, its "Read the story" / "What I built" cue gets one soft sweep of
    light and a thin underline that draws in and fades, so readers know there's more behind it. The sweep moves toward the text
    colour (darker in light mode, brighter in dark mode), so contrast never drops. */
+.project .project__cue, .now .track__cue {
   background: linear-gradient(100deg, currentColor 0 38%, var(--ink) 50%, currentColor 62% 100%) 100% 0 / 300% 100%;
   -webkit-background-clip: text; background-clip: text;
 }
 .project.cue-play .project__cue, .now.cue-play .track__cue { animation: cue-sweep 1.8s ease .35s 1 both; }
 @keyframes cue-sweep { from { background-position: 100% 0; -webkit-text-fill-color: transparent; } 99% { background-position: 0 0; -webkit-text-fill-color: transparent; } to { -webkit-text-fill-color: currentColor; } }
 .project .project__cue, .now .track__cue { position: relative; }
+.project .project__cue::after, .now .track__cue::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 1.5px; border-radius: 1px;
   background: currentColor; -webkit-text-fill-color: initial; transform: scaleX(0); transform-origin: left; opacity: 0;
 }
