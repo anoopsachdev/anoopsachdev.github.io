@@ -859,6 +859,12 @@ p, dd, .skills p { text-wrap: pretty; }
 .research__stats li { padding-top: 10px; border-top: 2px solid var(--line); }
 .research__stats b { display: block; font: 400 24px/1.2 var(--serif); color: var(--t-ink); }
 .research__stats span { display: block; font-size: 14px; line-height: 1.45; color: var(--muted); margin-top: 4px; }
+.research__paper { position: relative; z-index: 1; font: 500 12.5px var(--mono); color: var(--n-kicker); text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 1px; }
+.research__paper:hover { color: var(--n-ink); }
+.study__scope { margin: 14px 0 0; font-size: 14px; color: var(--muted); }
+.study__paper { margin-top: 14px; border-color: var(--t-ink); color: var(--t-ink); text-align: center; max-width: 100%; }
+.study__paper:hover { background: var(--t-ink); color: var(--bg); }
+@media (max-width: 560px) { .study__paper { display: block; } }
 .research__stack { margin: 22px 0 0; padding-top: 14px; border-top: 1px solid var(--line); font: 12.5px var(--mono); color: var(--muted); }
 .study__more { margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--line); }
 /* thapar.edu headings carry a short gold rule */
