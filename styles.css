@@ -859,10 +859,7 @@ p, dd, .skills p { text-wrap: pretty; }
 .research__stats li { padding-top: 10px; border-top: 2px solid var(--line); }
 .research__stats b { display: block; font: 400 24px/1.2 var(--serif); color: var(--t-ink); }
 .research__stats span { display: block; font-size: 14px; line-height: 1.45; color: var(--muted); margin-top: 4px; }
-.research__foot:has(.research__paper) { justify-content: flex-start; gap: 6px 10px; }
-.research__sep { font: 500 12.5px var(--mono); color: var(--n-muted, var(--muted)); }
 .research__paper { position: relative; z-index: 1; font: 500 12.5px var(--mono); color: var(--n-kicker); text-decoration: none; }
-.research__paper:hover { text-decoration: underline; text-underline-offset: 4px; }
 @media (max-width: 560px) { .research__paper { padding: 10px 6px; margin: -10px -6px; } }
 /* The paper: a project-card style mono link, given weight as a bordered button in the capstone maroon */
 .study__paper-row { display: flex; align-items: center; justify-content: space-between; gap: 14px 28px; margin-top: 22px; }
@@ -1502,18 +1499,23 @@ html.story-open { overflow: hidden; }
   background: linear-gradient(100deg, currentColor 0 38%, var(--ink) 50%, currentColor 62% 100%) 100% 0 / 300% 100%;
   -webkit-background-clip: text; background-clip: text;
 }
-.project.cue-play .project__cue, .now.cue-play .track__cue, .research.cue-play .research__paper { animation: cue-sweep 1.8s ease .35s 1 both; }
+.project.cue-play .project__cue, .now.cue-play .track__cue { animation: cue-sweep 1.8s ease .35s 1 both; }
 @keyframes cue-sweep { from { background-position: 100% 0; -webkit-text-fill-color: transparent; } 99% { background-position: 0 0; -webkit-text-fill-color: transparent; } to { -webkit-text-fill-color: currentColor; } }
 .project .project__cue, .now .track__cue { position: relative; }
 .project .project__cue::after, .now .track__cue::after, .research .research__paper::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 1.5px; border-radius: 1px;
   background: currentColor; -webkit-text-fill-color: initial; transform: scaleX(0); transform-origin: left; opacity: 0;
 }
-.project.cue-play .project__cue::after, .now.cue-play .track__cue::after, .research.cue-play .research__paper::after { animation: cue-line 2.2s cubic-bezier(.22,1,.36,1) .35s 1 both; }
+.project.cue-play .project__cue::after, .now.cue-play .track__cue::after { animation: cue-line 2.2s cubic-bezier(.22,1,.36,1) .35s 1 both; }
+/* The capstone card's Paper link plays the same sweep and underline, but only on hover */
+.research .research__paper::after { transition: transform .45s cubic-bezier(.22,1,.36,1); opacity: 1; }
+.research .research__paper:is(:hover, :focus-visible) { animation: cue-sweep 1s ease 1 both; }
+.research .research__paper:is(:hover, :focus-visible)::after { transform: scaleX(1); }
 @keyframes cue-line { 0% { transform: scaleX(0); opacity: 1; } 45% { transform: scaleX(1); opacity: 1; } 80% { opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
-.project.cue-static .project__cue::after, .research.cue-static .research__paper::after { transform: scaleX(1); opacity: 1; }
+.project.cue-static .project__cue::after { transform: scaleX(1); opacity: 1; }
 @media (prefers-reduced-motion: reduce) {
-  .project.cue-play .project__cue, .now.cue-play .track__cue, .project.cue-play .project__cue::after, .now.cue-play .track__cue::after, .research.cue-play .research__paper, .research.cue-play .research__paper::after { animation: none; }
+  .project.cue-play .project__cue, .now.cue-play .track__cue, .project.cue-play .project__cue::after, .now.cue-play .track__cue::after { animation: none; }
+  .research__paper:hover::after { transition: none; }
 }
 
 /* RESPONSIVE */

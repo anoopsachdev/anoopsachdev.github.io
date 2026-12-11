@@ -510,7 +510,7 @@ const cueWatch = new IntersectionObserver((entries) => {
   for (const e of entries) if (e.isIntersecting) { playCue(e.target); cueWatch.unobserve(e.target); }
 }, { threshold: 0.6 });
 const alreadyRead = readStories();
-document.querySelectorAll(".project, .now, .research").forEach((el) => {
+document.querySelectorAll(".project, .now").forEach((el) => {
   const story = el.querySelector("[data-story]");
   if (!story || !alreadyRead.includes(story.dataset.story)) cueWatch.observe(el);
 });
