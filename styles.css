@@ -1180,6 +1180,18 @@ html:not(.is-touch) .project:hover .project__card { border-color: var(--accent);
 .cform__send { border: 0; cursor: pointer; font: inherit; font-weight: 500; padding: 11px 22px; border-radius: 999px; background: var(--accent); color: var(--bg); transition: transform .2s ease, filter .2s ease; }
 .cform__send:hover { transform: translateY(-1px); filter: brightness(1.08); }
 .cform__send[disabled] { opacity: .6; cursor: progress; }
+/* Laptops: the words on the left, vertically centred beside the form on the right, so the whole section fits one screen.
+   Same elements, only placed on a grid; narrower screens keep the centred stack above */
+@media (min-width: 960px) {
+  .contact { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 540px); grid-template-rows: 1fr repeat(5, auto) 1fr; column-gap: 72px; text-align: left; padding-bottom: 80px; }
+  .contact > * { grid-column: 1; }
+  .contact > .kicker { grid-row: 2; }
+  .contact h2 { grid-row: 3; margin: 0 0 16px; }
+  .contact > p:not(.kicker) { grid-row: 4; margin: 0 0 24px; max-width: 26em; }
+  .contact__mail { grid-row: 5; justify-self: start; font-size: clamp(22px, 2.3vw, 30px); }
+  .contact > .socials { grid-row: 6; justify-content: flex-start; margin-top: 26px; }
+  .contact > .cform { grid-column: 2; grid-row: 1 / -1; margin: 0; max-width: none; }
+}
 @media (max-width: 600px) { .cform { padding: 18px; } .cform__row { grid-template-columns: 1fr; } .cform__foot { flex-direction: column-reverse; align-items: stretch; } .cform__send { width: 100%; } }
 
 .footer {
